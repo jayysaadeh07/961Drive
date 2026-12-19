@@ -4,6 +4,16 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## Unreleased
 
+## 1.7.0 — 2026-10-04
+
+- New result screen after an exam: “Congrats! You passed” or how many more you needed, the score ring with pass mark and time, accuracy per section, and your answers (wrong ones first) in red and green.
+- New home logo: the cedar and car shape in your accent color, centered and bigger.
+- Every page now has the back button and title on one row, like Settings.
+- The filter buttons in exam history, exam details and Progress no longer send you back to the top.
+- In light mode, the “Next question” button is clearly gray until you pick an answer.
+- If time runs out before you answer anything, you get a “Retake the exam” button.
+- Reminders card: the frame around the selected time and the shadow of the selected button are no longer cut off.
+
 ## 1.6.1 — 2026-10-04
 
 - Settings: the language, appearance, reminder and color buttons now stay in the same order in every language, and the switch always works the same way.
