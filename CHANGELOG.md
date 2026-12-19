@@ -4,6 +4,13 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## Unreleased
 
+## 1.4.1 — 2026-10-03
+
+- New, bigger app icon: a Lebanese cedar and a car that fill the icon.
+- Back on the home screen now leaves the app with one press.
+- The readiness ring no longer re-animates every time you return home, only when your score changes.
+- Tap the version number in Settings to see this changelog.
+
 ## 1.4.0 — 2026-10-03
 
 - New home screen: My stats, then Mock exam, then Learning, then Practice.

@@ -484,6 +484,18 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(var(--sa
 .quick.q2 .qk{flex-direction:row;justify-content:center;gap:8px;padding:14px 10px}
 .quick.q2 .qk b{font-size:18px}
 .lescard{margin-bottom:0}
+/* ---- v1.4.1: changelog ---- */
+button.ver{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;padding:10px;border-radius:14px}
+button.ver span{color:var(--brand);font-size:13px}
+button.ver:active{transform:scale(.97)}
+.clv{padding:14px 2px;border-bottom:1px solid var(--line)}
+.clv:last-child{border-bottom:0}
+.clh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.clh b{font:800 18px/1 system-ui,sans-serif}
+.clh small{color:var(--mute);font-size:13px;margin-inline-start:auto}
+.clnow{padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--brand);font-size:12.5px;font-weight:700}
+.clv ul{margin:0;padding-inline-start:20px}
+.clv li{margin:5px 0;font-size:15.5px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -534,9 +546,9 @@ Object.assign(T.fr,{title:'Permis de conduire libanais',sub:'Entraînez-vous, é
 T.ar.mins=s=>{const m=Math.floor(s/60),r=s%60;return (m?arN(m,AM):'')+(r?(m?' و':'')+r+' ثانية':'')};
 T.en.mins=s=>{const m=Math.floor(s/60),r=s%60;return (m?m+' min':'')+(r?(m?' ':'')+r+' s':'')};
 T.fr.mins=s=>{const m=Math.floor(s/60),r=s%60;return (m?m+' min':'')+(r?(m?' ':'')+r+' s':'')};
-Object.assign(T.ar,{readyTitle:'جاهزيتك للامتحان',readyNone:'ابدأ أول امتحان تجريبي لمعرفة مستواك',readyOk:'أنت جاهز! حافظ على مستواك',readyGap:g=>'ينقصك \u2066'+g+'%\u2069 للنجاح',readyAvg:n=>n===1?'آخر امتحان':'معدل آخر '+n+' امتحانات',readyNeed:'النجاح من \u206680%\u2069',weakest:'الأضعف',accShort:a=>'دقّتك \u2066'+a+'%\u2069',exitAgain:'ارجع مرة أخرى للخروج من التطبيق',practiceTitle:'تدرّب حسب القسم',advanced:'خيارات متقدمة',twiceWrong:'أخطأت فيه مرتين',progress:'تقدّمي',progSub:'نتائج امتحاناتك التجريبية وأين تحتاج إلى التركيز.',progEmpty:'أكمل امتحاناً تجريبياً لترى تقدّمك هنا.',kExams:'امتحانات',kPassed:'نجحت فيها',kAvg5:'معدل آخر 5',kBest:'أفضل نتيجة',trendTitle:'نتائجك الأخيرة',trendNote:n=>'عدد الامتحانات المعروضة: '+n+' • الخط المتقطّع = علامة النجاح 80%',secTitle:'دقّتك في كل قسم',weakTip:(c,a)=>'أضعف قسم لديك: '+c+' ('+a+'%). ركّز عليه.',practiceWeak:c=>'تدرّب على '+c,histTitle:'سجل الامتحانات',clearHist:'مسح سجل النتائج',backup:'نسخة احتياطية',backupHelp:'احفظ أخطاءك والمفضلة ونتائجك في ملف، واسترجعها على جهاز آخر أو بعد مسح المتصفح.',backupSave:'حفظ نسخة احتياطية',backupLoad:'استرجاع من ملف',backupDone:'تم حفظ النسخة الاحتياطية',backupBad:'هذا الملف ليس نسخة احتياطية صالحة',restoreTitle:'استرجاع النسخة؟',restoreText:'سيتم استبدال تقدّمك الحالي بما في الملف.',restoreYes:'استرجاع'});
-Object.assign(T.en,{readyTitle:'Exam readiness',readyNone:'Take your first mock exam to see your level',readyOk:'You’re ready! Keep it up',readyGap:g=>g+'% more to pass',readyAvg:n=>n===1?'Last exam':'Average of last '+n+' exams',readyNeed:'Pass mark 80%',weakest:'Weakest',accShort:a=>'Accuracy '+a+'%',exitAgain:'Go back again to exit the app',practiceTitle:'Practice by section',advanced:'Advanced options',twiceWrong:'Wrong twice',progress:'My progress',progSub:'Your mock exam results and where to focus.',progEmpty:'Finish a mock exam to see your progress here.',kExams:'Exams',kPassed:'Passed',kAvg5:'Last 5 average',kBest:'Best score',trendTitle:'Your recent scores',trendNote:n=>'Last '+n+' exams • dashed line = 80% pass mark',secTitle:'Accuracy by section',weakTip:(c,a)=>'Your weakest section: '+c+' ('+a+'%). Focus on it.',practiceWeak:c=>'Practice '+c,histTitle:'Exam history',clearHist:'Clear results history',backup:'Backup',backupHelp:'Save your mistakes, favorites and results to a file, and restore them on another device or after clearing the browser.',backupSave:'Save backup',backupLoad:'Restore from file',backupDone:'Backup saved',backupBad:'This file is not a valid backup',restoreTitle:'Restore backup?',restoreText:'Your current progress will be replaced by the file.',restoreYes:'Restore'});
-Object.assign(T.fr,{readyTitle:'Votre niveau',readyNone:'Passez un premier examen blanc pour voir votre niveau',readyOk:'Vous êtes prêt ! Continuez',readyGap:g=>'Encore '+g+' % pour réussir',readyAvg:n=>n===1?'Dernier examen':'Moyenne des '+n+' derniers examens',readyNeed:'Réussite à 80 %',weakest:'Le plus faible',accShort:a=>'Précision '+a+' %',exitAgain:'Revenez encore en arrière pour quitter l’application',practiceTitle:'S’entraîner par section',advanced:'Options avancées',twiceWrong:'Ratée deux fois',progress:'Ma progression',progSub:'Vos résultats aux examens blancs et où vous concentrer.',progEmpty:'Terminez un examen blanc pour voir votre progression ici.',kExams:'Examens',kPassed:'Réussis',kAvg5:'Moyenne des 5 derniers',kBest:'Meilleur score',trendTitle:'Vos derniers scores',trendNote:n=>n+' derniers examens • ligne pointillée = seuil de 80 %',secTitle:'Précision par section',weakTip:(c,a)=>'Votre section la plus faible : '+c+' ('+a+' %). Concentrez-vous dessus.',practiceWeak:c=>'S’entraîner : '+c,histTitle:'Historique des examens',clearHist:'Effacer l’historique',backup:'Sauvegarde',backupHelp:'Enregistrez vos erreurs, favoris et résultats dans un fichier, puis restaurez-les sur un autre appareil ou après avoir vidé le navigateur.',backupSave:'Enregistrer une sauvegarde',backupLoad:'Restaurer depuis un fichier',backupDone:'Sauvegarde enregistrée',backupBad:'Ce fichier n’est pas une sauvegarde valide',restoreTitle:'Restaurer la sauvegarde ?',restoreText:'Votre progression actuelle sera remplacée par celle du fichier.',restoreYes:'Restaurer'});
+Object.assign(T.ar,{whatsNew:'ما الجديد؟',changelog:'سجل التغييرات',current:'الحالي',readyTitle:'جاهزيتك للامتحان',readyNone:'ابدأ أول امتحان تجريبي لمعرفة مستواك',readyOk:'أنت جاهز! حافظ على مستواك',readyGap:g=>'ينقصك \u2066'+g+'%\u2069 للنجاح',readyAvg:n=>n===1?'آخر امتحان':'معدل آخر '+n+' امتحانات',readyNeed:'النجاح من \u206680%\u2069',weakest:'الأضعف',accShort:a=>'دقّتك \u2066'+a+'%\u2069',exitAgain:'ارجع مرة أخرى للخروج من التطبيق',practiceTitle:'تدرّب حسب القسم',advanced:'خيارات متقدمة',twiceWrong:'أخطأت فيه مرتين',progress:'تقدّمي',progSub:'نتائج امتحاناتك التجريبية وأين تحتاج إلى التركيز.',progEmpty:'أكمل امتحاناً تجريبياً لترى تقدّمك هنا.',kExams:'امتحانات',kPassed:'نجحت فيها',kAvg5:'معدل آخر 5',kBest:'أفضل نتيجة',trendTitle:'نتائجك الأخيرة',trendNote:n=>'عدد الامتحانات المعروضة: '+n+' • الخط المتقطّع = علامة النجاح 80%',secTitle:'دقّتك في كل قسم',weakTip:(c,a)=>'أضعف قسم لديك: '+c+' ('+a+'%). ركّز عليه.',practiceWeak:c=>'تدرّب على '+c,histTitle:'سجل الامتحانات',clearHist:'مسح سجل النتائج',backup:'نسخة احتياطية',backupHelp:'احفظ أخطاءك والمفضلة ونتائجك في ملف، واسترجعها على جهاز آخر أو بعد مسح المتصفح.',backupSave:'حفظ نسخة احتياطية',backupLoad:'استرجاع من ملف',backupDone:'تم حفظ النسخة الاحتياطية',backupBad:'هذا الملف ليس نسخة احتياطية صالحة',restoreTitle:'استرجاع النسخة؟',restoreText:'سيتم استبدال تقدّمك الحالي بما في الملف.',restoreYes:'استرجاع'});
+Object.assign(T.en,{whatsNew:'What’s new?',changelog:'Changelog',current:'Current',readyTitle:'Exam readiness',readyNone:'Take your first mock exam to see your level',readyOk:'You’re ready! Keep it up',readyGap:g=>g+'% more to pass',readyAvg:n=>n===1?'Last exam':'Average of last '+n+' exams',readyNeed:'Pass mark 80%',weakest:'Weakest',accShort:a=>'Accuracy '+a+'%',exitAgain:'Go back again to exit the app',practiceTitle:'Practice by section',advanced:'Advanced options',twiceWrong:'Wrong twice',progress:'My progress',progSub:'Your mock exam results and where to focus.',progEmpty:'Finish a mock exam to see your progress here.',kExams:'Exams',kPassed:'Passed',kAvg5:'Last 5 average',kBest:'Best score',trendTitle:'Your recent scores',trendNote:n=>'Last '+n+' exams • dashed line = 80% pass mark',secTitle:'Accuracy by section',weakTip:(c,a)=>'Your weakest section: '+c+' ('+a+'%). Focus on it.',practiceWeak:c=>'Practice '+c,histTitle:'Exam history',clearHist:'Clear results history',backup:'Backup',backupHelp:'Save your mistakes, favorites and results to a file, and restore them on another device or after clearing the browser.',backupSave:'Save backup',backupLoad:'Restore from file',backupDone:'Backup saved',backupBad:'This file is not a valid backup',restoreTitle:'Restore backup?',restoreText:'Your current progress will be replaced by the file.',restoreYes:'Restore'});
+Object.assign(T.fr,{whatsNew:'Quoi de neuf ?',changelog:'Historique des versions',current:'Actuelle',readyTitle:'Votre niveau',readyNone:'Passez un premier examen blanc pour voir votre niveau',readyOk:'Vous êtes prêt ! Continuez',readyGap:g=>'Encore '+g+' % pour réussir',readyAvg:n=>n===1?'Dernier examen':'Moyenne des '+n+' derniers examens',readyNeed:'Réussite à 80 %',weakest:'Le plus faible',accShort:a=>'Précision '+a+' %',exitAgain:'Revenez encore en arrière pour quitter l’application',practiceTitle:'S’entraîner par section',advanced:'Options avancées',twiceWrong:'Ratée deux fois',progress:'Ma progression',progSub:'Vos résultats aux examens blancs et où vous concentrer.',progEmpty:'Terminez un examen blanc pour voir votre progression ici.',kExams:'Examens',kPassed:'Réussis',kAvg5:'Moyenne des 5 derniers',kBest:'Meilleur score',trendTitle:'Vos derniers scores',trendNote:n=>n+' derniers examens • ligne pointillée = seuil de 80 %',secTitle:'Précision par section',weakTip:(c,a)=>'Votre section la plus faible : '+c+' ('+a+' %). Concentrez-vous dessus.',practiceWeak:c=>'S’entraîner : '+c,histTitle:'Historique des examens',clearHist:'Effacer l’historique',backup:'Sauvegarde',backupHelp:'Enregistrez vos erreurs, favoris et résultats dans un fichier, puis restaurez-les sur un autre appareil ou après avoir vidé le navigateur.',backupSave:'Enregistrer une sauvegarde',backupLoad:'Restaurer depuis un fichier',backupDone:'Sauvegarde enregistrée',backupBad:'Ce fichier n’est pas une sauvegarde valide',restoreTitle:'Restaurer la sauvegarde ?',restoreText:'Votre progression actuelle sera remplacée par celle du fichier.',restoreYes:'Restaurer'});
 
 Object.assign(T.ar,{pdfSec:'ملفات PDF',orgPdf:'الدليل المنظَّم',orgNote:'مرتّب في 3 أقسام مع تمييز الإجابة • 42 صفحة',origPdf:'الملف الأصلي',origNote:'كتيّب الدراسة كما هو • 32 صفحة',openPdf:'فتح'});
 Object.assign(T.en,{pdfSec:'PDF files',orgPdf:'Organized guide',orgNote:'Sorted into 3 sections, answers highlighted • 45 pages',origPdf:'Original file',origNote:'The study manual as it is • 35 pages',openPdf:'Open'});
@@ -611,7 +623,24 @@ const FSZ={phone:[.85,.88,.92,.96,1,1.06,1.12,1.18,1.25],wide:[.9,.98,1.06,1.13,
 const fsZoom=v=>(wide()?FSZ.wide:FSZ.phone)[v-1];
 addEventListener('resize',()=>{const z=String(fsZoom(fsLevel())),r=document.documentElement;if(r.style.zoom!==z){r.style.zoom=z;r.style.setProperty('--z',z)}});
 mq.addEventListener&&mq.addEventListener('change',()=>{if(ap.mode==='system')applyAppearance()});
-const APP_VERSION='1.4.0';
+const APP_VERSION='1.4.1';
+const CHANGES={
+ar:[
+['1.4.1','3 تشرين الأول 2026',['أيقونة جديدة أكبر وأوضح: أرزة لبنانية وسيارة تملآن الأيقونة.','زر الرجوع في الصفحة الرئيسية يخرج من التطبيق بضغطة واحدة.','دائرة الجاهزية لم تعد تتحرك في كل مرة تعود فيها إلى الصفحة الرئيسية، بل فقط عندما تتغيّر نتيجتك.','اضغط على رقم الإصدار في الإعدادات لرؤية سجل التغييرات.']],
+['1.4.0','3 تشرين الأول 2026',['صفحة رئيسية جديدة: إحصائياتي، ثم الامتحان التجريبي، ثم التعلّم، ثم التدريب.','دائرة "جاهزيتك للامتحان" تعرض معدل آخر 3 امتحانات وكم ينقصك للنجاح.','بطاقات الأقسام تعرض دقّتك، وعلامة "الأضعف" على القسم الذي تحتاج إليه أكثر.','شعار 961Drive مع الأرزة في أعلى الصفحة.']],
+['1.3.1','3 تشرين الأول 2026',['اسم التطبيق الجديد: 961Drive.','زر الرجوع في أندرويد يعود داخل التطبيق بدل إغلاقه.','العنوان لم يعد قريباً من الكاميرا، ولا يظهر المحتوى خلف شريط الحالة.','إصلاح الشريط الأحمر في "دقّتك في كل قسم"، وألوان جديدة: أخضر وأصفر وأحمر.','فتح ملفات PDF مباشرة في عارض PDF.','إصلاح الأزرار المقطوعة عند تكبير الخط.']],
+['1.3.0','3 تشرين الأول 2026',['أول نسخة من تطبيق أندرويد.','أيقونة الأرزة والسيارة.','مشاركة ملفات PDF والنسخة الاحتياطية من التطبيق.']]],
+en:[
+['1.4.1','3 Oct 2026',['New, bigger app icon: a Lebanese cedar and a car that fill the icon.','Back on the home screen now leaves the app with one press.','The readiness ring no longer re-animates every time you return home, only when your score changes.','Tap the version number in Settings to see this changelog.']],
+['1.4.0','3 Oct 2026',['New home screen: My stats, then Mock exam, then Learning, then Practice.','“Exam readiness” ring shows your last 3 exams’ average and how far you are from passing.','Section cards show your accuracy, with a “Weakest” tag on the section to focus on.','961Drive logo with the cedar at the top.']],
+['1.3.1','3 Oct 2026',['New app name: 961Drive.','Android back goes back inside the app instead of closing it.','The title is no longer next to the camera, and content no longer shows behind the status bar.','Fixed the red bar in “Accuracy by section”; bars are now teal, amber or red.','PDFs open directly in a PDF viewer.','Fixed buttons cut off at large text sizes.']],
+['1.3.0','3 Oct 2026',['First Android app.','Cedar-and-car app icon.','Share PDFs and backups from the app.']]],
+fr:[
+['1.4.1','3 oct. 2026',['Nouvelle icône plus grande : un cèdre libanais et une voiture qui remplissent l’icône.','Le bouton Retour sur l’accueil quitte l’application en un seul appui.','Le cercle de préparation ne se ré-anime plus à chaque retour à l’accueil, seulement quand votre score change.','Touchez le numéro de version dans les Paramètres pour voir cet historique.']],
+['1.4.0','3 oct. 2026',['Nouvel accueil : Mes stats, puis Examen blanc, puis Apprentissage, puis Entraînement.','Le cercle « Votre niveau » montre la moyenne de vos 3 derniers examens et l’écart avec la réussite.','Les cartes de section affichent votre précision, avec l’étiquette « Le plus faible ».','Logo 961Drive avec le cèdre en haut.']],
+['1.3.1','3 oct. 2026',['Nouveau nom : 961Drive.','Le bouton Retour d’Android revient en arrière dans l’application au lieu de la fermer.','Le titre n’est plus collé à la caméra et le contenu n’apparaît plus derrière la barre d’état.','Barre rouge corrigée dans « Précision par section » ; barres en vert, ambre ou rouge.','Les PDF s’ouvrent directement dans un lecteur PDF.','Boutons coupés corrigés avec un grand texte.']],
+['1.3.0','3 oct. 2026',['Première application Android.','Icône cèdre et voiture.','Partage des PDF et des sauvegardes depuis l’application.']]]
+};
 const SECT=['Law','Safety','Signs'],SEC_PER_Q=30,DEF={Law:10,Safety:10,Signs:10,rep:30,prev:true,prevN:9,dup:false,dupN:3,veh:'car',ord:'sec',so:['Law','Safety','Signs']};
 let S={list:[],i:0,ok:0,bad:0,wrong:[],ans:{},shuffle:true,mode:'practice',need:24,deadline:0,maxI:0,timeUp:false,unans:0,un:[]};
 let screen='home',lastPct=0,armed=false,tt,armT,tmr=null;
@@ -726,6 +755,13 @@ function openModal(title,text,noLbl,yesLbl,onYes){
   $('myes').onclick=()=>{closeOv(true);onYes()};
   openOv($('modal'));$('mno').focus();
 }
+function openChangelog(){
+  const lg=CHANGES[L]||CHANGES.en;
+  $('dt').textContent=t().changelog;$('dx').innerHTML=ic('x');$('dx').setAttribute('aria-label',t().close);
+  $('db').innerHTML=lg.map((v,i)=>`<section class="clv fresh" style="--d:${Math.min(i,6)*40}ms"><div class="clh"><b dir="ltr">${v[0]}</b>${v[0]===APP_VERSION?`<span class="clnow">${t().current}</span>`:''}<small>${v[1]}</small></div><ul>${v[2].map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('');
+  $('db').scrollTop=0;
+  openOv($('drawer'));$('dx').focus();
+}
 function openCur(){
   const items=curWrong();
   $('dt').textContent=t().curTitle;$('dx').innerHTML=ic('x');$('dx').setAttribute('aria-label',t().close);
@@ -750,14 +786,12 @@ window.addEventListener('popstate',()=>{
 });
 
 /* Android app: the system back gesture/button goes back inside the app instead of closing it */
-let exitArm=0;
 function nativeBack(){
   if(history.state&&history.state.qz){history.back();return}
   if(ovEl){closeOv();return}
   if(screen!=='home'){home();return}
-  const P=window.Capacitor.Plugins;
-  if(Date.now()-exitArm<2000){P.App.exitApp();return}
-  exitArm=Date.now();toast(t().exitAgain);
+  const A=window.Capacitor.Plugins.App;
+  if(A.minimizeApp)A.minimizeApp().catch(()=>A.exitApp());else A.exitApp();
 }
 function initNative(){
   try{const P=window.Capacitor&&window.Capacitor.Plugins;if(isNative()&&P&&P.App)P.App.addListener('backButton',nativeBack)}catch(e){}
@@ -780,15 +814,16 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tmr)tick(
 /* ---------- home ---------- */
 function secAcc(){const s={};SECT.forEach(c=>s[c]=[0,0]);hist.forEach(h=>SECT.forEach(c=>{if(h.sec&&h.sec[c]){s[c][0]+=h.sec[c][0];s[c][1]+=h.sec[c][1]}}));const r={};SECT.forEach(c=>r[c]=s[c][1]?Math.round(s[c][0]/s[c][1]*100):null);return r}
 const CEDAR='<svg class="cedar" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--brand)"/><path fill="var(--brand-ink)" d="M16 5l4.5 5h-2.2l4.7 5h-2.6l5.1 5.6H6.5L11.6 15H9l4.7-5h-2.2zM14.6 21h2.8v5.5h-2.8z"/></svg>';
+let ringLast=null;
 function home(){
   screen='home';app.className='';stopTimer();closeAll();popEntry();
   const tot=examTotal(),last=hist.slice(-3),rd=last.length?Math.round(last.reduce((a,h)=>a+pctOf(h),0)/last.length):null,
     ok=rd!==null&&rd>=80,acc=secAcc(),withD=SECT.filter(c=>acc[c]!==null),weak=withD.length>1?withD.slice().sort((a,b)=>acc[a]-acc[b])[0]:null,
-    R=34,C=2*Math.PI*R,dash=rd===null?0:C*rd/100;
+    R=34,C=2*Math.PI*R,dash=rd===null?0:C*rd/100,from=ringLast===null?0:C*ringLast/100;
   app.innerHTML=`<div class="htop"><div class="brand2" dir="ltr">${CEDAR}<span><b>961<i>Drive</i></b><h1 dir="${L==='ar'?'rtl':'ltr'}">${t().title}</h1></span></div><button class="ib" id="gear" type="button" aria-label="${t().settings}">${ic('gear')}</button></div>
   <div class="sect first">${t().secStats}</div>
   <button class="rdy rcard" id="progBtn" type="button" aria-label="${t().progress}">
-    <span class="ring ${ok?'ok':''}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${R}" class="rt"/>${rd===null?'':`<circle cx="40" cy="40" r="${R}" class="rf" style="stroke-dasharray:${dash} ${C}"/>`}</svg><b>${rd===null?'—':rd+'%'}</b></span>
+    <span class="ring ${ok?'ok':''}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${R}" class="rt"/>${rd===null?'':`<circle cx="40" cy="40" r="${R}" class="rf" id="rf" style="stroke-dasharray:${from} ${C}"/>`}</svg><b>${rd===null?'—':rd+'%'}</b></span>
     <span class="rtx"><small>${t().readyTitle}</small><b>${rd===null?t().readyNone:ok?t().readyOk:t().readyGap(80-rd)}</b><em>${rd===null?t().readyNeed:t().readyAvg(last.length)+' • '+t().readyNeed}</em></span>
     ${ic(L==='ar'?'back':'fwd','chev')}
   </button>
@@ -810,6 +845,8 @@ function home(){
   <label class="row"><span>${t().shuffle}</span><span class="tg"><input type="checkbox" id="sh" ${S.shuffle?'checked':''}><i></i></span></label>
 `;
   enter();window.scrollTo(0,0);
+  if(rd!==null&&from!==dash)requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=$('rf');if(f)f.style.strokeDasharray=dash+' '+C}));
+  ringLast=rd;
   $('gear').onclick=()=>settingsPage();
   const go=l=>{S.shuffle=$('sh').checked;S.mode='practice';start(S.shuffle?shuf(l):l)};
   app.querySelectorAll('.card').forEach(b=>b.onclick=()=>go(pool(b.dataset.c,PV)));
@@ -835,9 +872,10 @@ function settingsPage(anim){
   <section class="panel"><div class="pt">${t().accent}</div><div class="dots">${Object.keys(ACC).map(k=>`<button type="button" class="dot ${ap.accent===k?'on':''}" data-k="a" data-v="${k}" style="background:${ACC[k][0]}" aria-label="${t().themes[k]}" aria-pressed="${ap.accent===k}">${ic('check')}</button>`).join('')}</div></section>`;
   app.insertAdjacentHTML('beforeend',`<section class="panel"><div class="pt">${t().backup}</div><p class="note" style="margin:-4px 0 12px">${t().backupHelp}</p>
   <div class="exb"><button class="pri" id="bkS" type="button">${ic('download')}${t().backupSave}</button></div>
-  <div class="exb" style="margin-top:10px"><button class="pri sec" id="bkL" type="button">${ic('upload')}${t().backupLoad}</button></div><input type="file" id="bkF" accept=".json,application/json" hidden></section><p class="ver">${t().version} ${APP_VERSION}</p>`);
+  <div class="exb" style="margin-top:10px"><button class="pri sec" id="bkL" type="button">${ic('upload')}${t().backupLoad}</button></div><input type="file" id="bkF" accept=".json,application/json" hidden></section><button class="ver" id="verBtn" type="button">${t().version} ${APP_VERSION}<span>${t().whatsNew}</span></button>`);
   if(anim!==false)enter();
   $('sb').onclick=home;
+  $('verBtn').onclick=openChangelog;
   $('bkS').onclick=saveBackup;$('bkL').onclick=()=>$('bkF').click();$('bkF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)loadBackup(f)};
   const fz=$('fsz'),fsShow=v=>{$('fsv').textContent=t().fsNames[v-1]+' · '+v;fz.setAttribute('aria-valuetext',t().fsNames[v-1]);app.querySelectorAll('.fdots i').forEach((d,i)=>d.classList.toggle('on',i<v))};
   fsShow(fsLevel());
