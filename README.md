@@ -64,7 +64,11 @@ For a signed build, open the `android` directory in Android Studio. Choose **Bui
 
 ## Credits and rights
 
-Built by [Jay](https://github.com/jayysaadeh07) with Capacitor 8 and Java. Screenshots show the web interface at phone size.
+**Created by [Jay](https://github.com/jayysaadeh07)**, a Digital Media student from Lebanon 🇱🇧
+
+Jay designed and developed 961Drive with assistance from Anthropic’s [Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5).
+
+Built with Capacitor 8 and Java. Screenshots show the web interface at phone size.
 
 The [MIT licence](LICENSE) covers original project code. The questions, answer translations, road sign artwork and PDF guides come from school-supplied study materials and adaptations, shared here with permission. Their respective owners retain their rights. Check permission separately before reusing that content. No government endorsement is implied.
 
