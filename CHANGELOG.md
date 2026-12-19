@@ -4,6 +4,15 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## Unreleased
 
+## 1.3.1 — 2026-10-03
+
+- New app name: 961Drive.
+- Android back goes back inside the app instead of closing it.
+- The title is no longer next to the camera, and content no longer shows behind the status bar.
+- Fixed the red bar in “Accuracy by section”; bars are now teal, amber or red.
+- PDFs open directly in a PDF viewer.
+- Fixed buttons cut off at large text sizes.
+
 ## 1.3.0 — 2026-10-03
 
 - First Android app.
