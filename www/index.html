@@ -104,8 +104,8 @@ header.c h1{margin:4px 0 0}
 .ringbox{position:relative;width:180px;height:180px;margin:10px auto 4px}
 .ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ringbox circle{fill:none;stroke-width:10;stroke-linecap:round}
-.rt{stroke:var(--line)}
-.rf{stroke:var(--c,var(--brand));stroke-dasharray:326.7;animation:ring 1s .15s cubic-bezier(.3,.8,.3,1) both}
+.ringbox .rt{stroke:var(--line)}
+.ringbox .rf{stroke:var(--c,var(--brand));stroke-dasharray:326.7;animation:ring 1s .15s cubic-bezier(.3,.8,.3,1) both}
 .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:700;color:var(--c,var(--brand))}
 .mid{text-align:center;color:var(--mute);margin-bottom:6px}
 .out{text-align:center;margin:6px 0 16px;font-size:22px;color:var(--c)}
@@ -228,10 +228,10 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .lq img{display:block;width:76px;height:76px;object-fit:contain;margin:0 0 8px;padding:3px;background:#fff;border:1px solid var(--line);border-radius:10px}
 .les .bm{width:42px;height:42px;border-radius:12px}
 .lopts{margin-top:8px}
-.lo .k{flex:none;min-width:1.2em;color:var(--mute);font-weight:700}
-.lo.ok{background:var(--ok-bg);color:var(--ok);font-weight:700}
-.lo.ok .k{color:var(--ok)}
-.lo svg{flex:none;width:1.15em;height:1.15em;margin-top:.2em;margin-inline-start:auto;stroke-width:2.6}
+.lopts .lo .k{flex:none;min-width:1.2em;color:var(--mute);font-weight:700}
+.lopts .lo.ok{background:var(--ok-bg);color:var(--ok);font-weight:700}
+.lopts .lo.ok .k{color:var(--ok)}
+.lopts .lo svg{flex:none;width:1.15em;height:1.15em;margin-top:.2em;margin-inline-start:auto;stroke-width:2.6}
 @media (hover:hover){.lescard:hover{border-color:var(--brand);transform:translateY(-2px)}}
 /* v1.2 */
 :root[dir=rtl] .vseg{direction:rtl}
@@ -250,7 +250,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .opt{display:flex;align-items:center;text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--sh);animation:rise .3s var(--d,0ms) backwards;transition:transform .15s,border-color .2s,background-color .2s;min-height:68px;padding:14px 16px;gap:14px;font-size:clamp(19px,2.2vw,21px);line-height:1.5}
 .opt .l{display:grid;place-items:center;flex:none;border-radius:50%;background:var(--surface);color:var(--mute);font-weight:700;transition:background .2s,color .2s;width:36px;height:36px;font-size:16px}
 .lq{flex:1;min-width:0;font-weight:700;line-height:1.5;overflow-wrap:anywhere;font-size:18px}
-.lo{display:flex;align-items:flex-start;gap:10px;margin-top:6px;padding:7px 10px;border-radius:10px;line-height:1.45;font-size:17px}
+.lopts .lo{display:flex;align-items:flex-start;gap:10px;margin-top:6px;padding:7px 10px;border-radius:10px;line-height:1.45;font-size:17px}
 /* v1.1 home section headings */
 .sect{display:flex;align-items:center;gap:8px;margin:20px 2px 10px;color:var(--ink);font-size:18px;font-weight:700}
 .sect::before{content:"";flex:none;width:4px;height:18px;border-radius:2px;background:var(--brand)}
@@ -496,6 +496,42 @@ button.ver:active{transform:scale(.97)}
 .clnow{padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--brand);font-size:12.5px;font-weight:700}
 .clv ul{margin:0;padding-inline-start:20px}
 .clv li{margin:5px 0;font-size:15.5px;line-height:1.5}
+/* ---- v1.5.0 ---- */
+button.tm{min-height:36px;cursor:pointer}
+.tm .tmp{opacity:.65;margin-inline-start:2px}
+button.tm:active{transform:scale(.95)}
+.sbadge{justify-content:space-between}
+.sbadge>span:first-child{display:flex;align-items:center;gap:8px}
+.sect.sbadge::before{display:none}
+.sbadge>span:first-child::before{content:"";flex:none;width:4px;height:18px;border-radius:2px;background:var(--brand)}
+.stk{display:inline-flex;align-items:center;gap:5px;padding:4px 12px 4px 10px;border-radius:99px;background:color-mix(in srgb,#ff8a1f 16%,var(--card));color:#ff8a1f;font-size:14px}
+.stk svg{width:18px;height:18px}
+.stk b{font:800 16px/1 system-ui,sans-serif}
+.stk small{color:var(--ink);font-weight:700;font-size:13.5px}
+:root[data-theme=dark] .stk{color:#ffad5c}
+.cdb{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 6px;padding:11px 14px;border-radius:14px;background:var(--soft);color:var(--brand);font-weight:700;font-size:15.5px;text-align:start}
+.cdb svg{flex:none;width:20px;height:20px}
+.cdb.hot{background:var(--bad-bg);color:var(--bad)}
+.cdb:active{transform:scale(.98)}
+.revc{margin-bottom:10px}
+.revc .rvn{flex:none;display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:99px;background:var(--brand);color:var(--brand-ink);font:800 16px/1 system-ui,sans-serif;margin-inline-start:auto}
+.revc.off{box-shadow:none}
+.revc.off .tile{background:var(--surface);color:var(--mute)}
+.revc .rvok{flex:none;color:var(--ok);margin-inline-start:auto;width:22px;height:22px}
+.exd{display:flex;gap:10px;align-items:stretch}
+.dinp{flex:1;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--mute)}
+.dinp input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:700 17px/1.2 system-ui,sans-serif;color-scheme:light dark}
+.dinp input:focus{outline:none}
+.dinp:focus-within{border-color:var(--brand)}
+.exd .sq{height:auto;min-height:52px}
+.rtimes{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.panel .pt svg{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-inline-end:6px}
+.pri.share{margin:4px 0 12px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff}
+.rtimes{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.dinp{padding:0 12px}
+.dinp input{font-size:16px;text-align:center}
+.revc small{white-space:normal;overflow:visible;text-overflow:clip}
+.seg button[data-rn]{font:800 17px/1 system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -546,9 +582,9 @@ Object.assign(T.fr,{title:'Permis de conduire libanais',sub:'Entraînez-vous, é
 T.ar.mins=s=>{const m=Math.floor(s/60),r=s%60;return (m?arN(m,AM):'')+(r?(m?' و':'')+r+' ثانية':'')};
 T.en.mins=s=>{const m=Math.floor(s/60),r=s%60;return (m?m+' min':'')+(r?(m?' ':'')+r+' s':'')};
 T.fr.mins=s=>{const m=Math.floor(s/60),r=s%60;return (m?m+' min':'')+(r?(m?' ':'')+r+' s':'')};
-Object.assign(T.ar,{whatsNew:'ما الجديد؟',changelog:'سجل التغييرات',current:'الحالي',readyTitle:'جاهزيتك للامتحان',readyNone:'ابدأ أول امتحان تجريبي لمعرفة مستواك',readyOk:'أنت جاهز! حافظ على مستواك',readyGap:g=>'ينقصك \u2066'+g+'%\u2069 للنجاح',readyAvg:n=>n===1?'آخر امتحان':'معدل آخر '+n+' امتحانات',readyNeed:'النجاح من \u206680%\u2069',weakest:'الأضعف',accShort:a=>'دقّتك \u2066'+a+'%\u2069',exitAgain:'ارجع مرة أخرى للخروج من التطبيق',practiceTitle:'تدرّب حسب القسم',advanced:'خيارات متقدمة',twiceWrong:'أخطأت فيه مرتين',progress:'تقدّمي',progSub:'نتائج امتحاناتك التجريبية وأين تحتاج إلى التركيز.',progEmpty:'أكمل امتحاناً تجريبياً لترى تقدّمك هنا.',kExams:'امتحانات',kPassed:'نجحت فيها',kAvg5:'معدل آخر 5',kBest:'أفضل نتيجة',trendTitle:'نتائجك الأخيرة',trendNote:n=>'عدد الامتحانات المعروضة: '+n+' • الخط المتقطّع = علامة النجاح 80%',secTitle:'دقّتك في كل قسم',weakTip:(c,a)=>'أضعف قسم لديك: '+c+' ('+a+'%). ركّز عليه.',practiceWeak:c=>'تدرّب على '+c,histTitle:'سجل الامتحانات',clearHist:'مسح سجل النتائج',backup:'نسخة احتياطية',backupHelp:'احفظ أخطاءك والمفضلة ونتائجك في ملف، واسترجعها على جهاز آخر أو بعد مسح المتصفح.',backupSave:'حفظ نسخة احتياطية',backupLoad:'استرجاع من ملف',backupDone:'تم حفظ النسخة الاحتياطية',backupBad:'هذا الملف ليس نسخة احتياطية صالحة',restoreTitle:'استرجاع النسخة؟',restoreText:'سيتم استبدال تقدّمك الحالي بما في الملف.',restoreYes:'استرجاع'});
-Object.assign(T.en,{whatsNew:'What’s new?',changelog:'Changelog',current:'Current',readyTitle:'Exam readiness',readyNone:'Take your first mock exam to see your level',readyOk:'You’re ready! Keep it up',readyGap:g=>g+'% more to pass',readyAvg:n=>n===1?'Last exam':'Average of last '+n+' exams',readyNeed:'Pass mark 80%',weakest:'Weakest',accShort:a=>'Accuracy '+a+'%',exitAgain:'Go back again to exit the app',practiceTitle:'Practice by section',advanced:'Advanced options',twiceWrong:'Wrong twice',progress:'My progress',progSub:'Your mock exam results and where to focus.',progEmpty:'Finish a mock exam to see your progress here.',kExams:'Exams',kPassed:'Passed',kAvg5:'Last 5 average',kBest:'Best score',trendTitle:'Your recent scores',trendNote:n=>'Last '+n+' exams • dashed line = 80% pass mark',secTitle:'Accuracy by section',weakTip:(c,a)=>'Your weakest section: '+c+' ('+a+'%). Focus on it.',practiceWeak:c=>'Practice '+c,histTitle:'Exam history',clearHist:'Clear results history',backup:'Backup',backupHelp:'Save your mistakes, favorites and results to a file, and restore them on another device or after clearing the browser.',backupSave:'Save backup',backupLoad:'Restore from file',backupDone:'Backup saved',backupBad:'This file is not a valid backup',restoreTitle:'Restore backup?',restoreText:'Your current progress will be replaced by the file.',restoreYes:'Restore'});
-Object.assign(T.fr,{whatsNew:'Quoi de neuf ?',changelog:'Historique des versions',current:'Actuelle',readyTitle:'Votre niveau',readyNone:'Passez un premier examen blanc pour voir votre niveau',readyOk:'Vous êtes prêt ! Continuez',readyGap:g=>'Encore '+g+' % pour réussir',readyAvg:n=>n===1?'Dernier examen':'Moyenne des '+n+' derniers examens',readyNeed:'Réussite à 80 %',weakest:'Le plus faible',accShort:a=>'Précision '+a+' %',exitAgain:'Revenez encore en arrière pour quitter l’application',practiceTitle:'S’entraîner par section',advanced:'Options avancées',twiceWrong:'Ratée deux fois',progress:'Ma progression',progSub:'Vos résultats aux examens blancs et où vous concentrer.',progEmpty:'Terminez un examen blanc pour voir votre progression ici.',kExams:'Examens',kPassed:'Réussis',kAvg5:'Moyenne des 5 derniers',kBest:'Meilleur score',trendTitle:'Vos derniers scores',trendNote:n=>n+' derniers examens • ligne pointillée = seuil de 80 %',secTitle:'Précision par section',weakTip:(c,a)=>'Votre section la plus faible : '+c+' ('+a+' %). Concentrez-vous dessus.',practiceWeak:c=>'S’entraîner : '+c,histTitle:'Historique des examens',clearHist:'Effacer l’historique',backup:'Sauvegarde',backupHelp:'Enregistrez vos erreurs, favoris et résultats dans un fichier, puis restaurez-les sur un autre appareil ou après avoir vidé le navigateur.',backupSave:'Enregistrer une sauvegarde',backupLoad:'Restaurer depuis un fichier',backupDone:'Sauvegarde enregistrée',backupBad:'Ce fichier n’est pas une sauvegarde valide',restoreTitle:'Restaurer la sauvegarde ?',restoreText:'Votre progression actuelle sera remplacée par celle du fichier.',restoreYes:'Restaurer'});
+Object.assign(T.ar,{pauseExam:'إيقاف مؤقت',pausedTitle:'الامتحان متوقف مؤقتاً',pausedText:x=>'الوقت المتبقي: '+x+'. لا يُحتسب الوقت أثناء الإيقاف.',resume:'متابعة الامتحان',streakT:'أيام تدريب متتالية',streakDays:n=>n===1?'يوم':n===2?'يومان':n<=10?'أيام':'يوماً',cdPast:'بالتوفيق في امتحانك! 🍀',cdToday:'امتحانك اليوم! بالتوفيق 🍀',cdTomorrow:'امتحانك بكرا! راجع أخطاءك اليوم',cdLeft:n=>'باقي '+n+' '+(n<=10?'أيام':'يوماً')+' على امتحانك',revTitle:'مراجعة اليوم',revDue:n=>n===1?'سؤال واحد حان وقت مراجعته':n+' أسئلة أخطأت فيها حان وقت مراجعتها',revNone:d=>d?'لا مراجعة اليوم ✅ • التالية بعد '+(d===1?'يوم':d===2?'يومين':d+' أيام'):'لا مراجعة اليوم ✅',revEmpty:'أي سؤال تخطئ فيه سيعود هنا للمراجعة بعد يوم، ثم 3 أيام، ثم 7 أيام.',exDateT:'موعد امتحانك',exDateHelp:'أدخل تاريخ امتحان الرخصة لترى العدّ التنازلي في الصفحة الرئيسية.',shareRes:'شارك نتيجتك',sharePass:'نجحت في الامتحان التجريبي!',shareFoot:'رخصة السوق اللبنانية • 961Drive',shareText:p=>'نجحت بـ '+p+'% في امتحان رخصة السوق التجريبي على 961Drive 🇱🇧🚗',remT:'تذكير بالتدرّب',remHelp:'كم مرة في اليوم؟ رسالة مختلفة كل مرة، ولا تذكير في اليوم الذي تدرّبت فيه.',remOff:'إيقاف',remN:n=>n+'×',remTimes:'وقت التذكير',remBattery:'إذا لم تصلك التذكيرات: الإعدادات ← التطبيقات ← 961Drive ← البطارية ← غير مقيّد.',remDenied:'لم يُسمح بالإشعارات. فعّلها من إعدادات الهاتف.',remOn:n=>'تم! ستصلك '+(n===1?'رسالة واحدة':n===2?'رسالتان':'3 رسائل')+' يومياً',whatsNew:'ما الجديد؟',changelog:'سجل التغييرات',current:'الحالي',readyTitle:'جاهزيتك للامتحان',readyNone:'ابدأ أول امتحان تجريبي لمعرفة مستواك',readyOk:'أنت جاهز! حافظ على مستواك',readyGap:g=>'ينقصك \u2066'+g+'%\u2069 للنجاح',readyAvg:n=>n===1?'آخر امتحان':'معدل آخر '+n+' امتحانات',readyNeed:'النجاح من \u206680%\u2069',weakest:'الأضعف',accShort:a=>'دقّتك \u2066'+a+'%\u2069',exitAgain:'ارجع مرة أخرى للخروج من التطبيق',practiceTitle:'تدرّب حسب القسم',advanced:'خيارات متقدمة',twiceWrong:'أخطأت فيه مرتين',progress:'تقدّمي',progSub:'نتائج امتحاناتك التجريبية وأين تحتاج إلى التركيز.',progEmpty:'أكمل امتحاناً تجريبياً لترى تقدّمك هنا.',kExams:'امتحانات',kPassed:'نجحت فيها',kAvg5:'معدل آخر 5',kBest:'أفضل نتيجة',trendTitle:'نتائجك الأخيرة',trendNote:n=>'عدد الامتحانات المعروضة: '+n+' • الخط المتقطّع = علامة النجاح 80%',secTitle:'دقّتك في كل قسم',weakTip:(c,a)=>'أضعف قسم لديك: '+c+' ('+a+'%). ركّز عليه.',practiceWeak:c=>'تدرّب على '+c,histTitle:'سجل الامتحانات',clearHist:'مسح سجل النتائج',backup:'نسخة احتياطية',backupHelp:'احفظ أخطاءك والمفضلة ونتائجك في ملف، واسترجعها على جهاز آخر أو بعد مسح المتصفح.',backupSave:'حفظ نسخة احتياطية',backupLoad:'استرجاع من ملف',backupDone:'تم حفظ النسخة الاحتياطية',backupBad:'هذا الملف ليس نسخة احتياطية صالحة',restoreTitle:'استرجاع النسخة؟',restoreText:'سيتم استبدال تقدّمك الحالي بما في الملف.',restoreYes:'استرجاع'});
+Object.assign(T.en,{pauseExam:'Pause',pausedTitle:'Exam paused',pausedText:x=>'Time left: '+x+'. The clock is stopped while paused.',resume:'Resume exam',streakT:'Days of practice in a row',streakDays:n=>n===1?'day':'days',cdPast:'Good luck with your exam! 🍀',cdToday:'Your exam is today! Good luck 🍀',cdTomorrow:'Your exam is tomorrow! Review your mistakes today',cdLeft:n=>n+' days until your exam',revTitle:'Today’s review',revDue:n=>n===1?'1 question is due for review':n+' questions you got wrong are due for review',revNone:d=>d?'Nothing to review today ✅ • next in '+d+(d===1?' day':' days'):'Nothing to review today ✅',revEmpty:'Questions you get wrong come back here after 1 day, then 3, then 7.',exDateT:'Your exam date',exDateHelp:'Enter the date of your driving test to see a countdown on the home screen.',shareRes:'Share your result',sharePass:'I passed the mock exam!',shareFoot:'Lebanese Driving License • 961Drive',shareText:p=>'I scored '+p+'% on the Lebanese driving license mock exam with 961Drive 🇱🇧🚗',remT:'Study reminders',remHelp:'How many times a day? A different message each time, and no reminder on days you already practised.',remOff:'Off',remN:n=>n+'×',remTimes:'Reminder time',remBattery:'Not getting reminders? Settings → Apps → 961Drive → Battery → Unrestricted.',remDenied:'Notifications are not allowed. Turn them on in your phone settings.',remOn:n=>'Done! You’ll get '+n+(n===1?' reminder':' reminders')+' a day',whatsNew:'What’s new?',changelog:'Changelog',current:'Current',readyTitle:'Exam readiness',readyNone:'Take your first mock exam to see your level',readyOk:'You’re ready! Keep it up',readyGap:g=>g+'% more to pass',readyAvg:n=>n===1?'Last exam':'Average of last '+n+' exams',readyNeed:'Pass mark 80%',weakest:'Weakest',accShort:a=>'Accuracy '+a+'%',exitAgain:'Go back again to exit the app',practiceTitle:'Practice by section',advanced:'Advanced options',twiceWrong:'Wrong twice',progress:'My progress',progSub:'Your mock exam results and where to focus.',progEmpty:'Finish a mock exam to see your progress here.',kExams:'Exams',kPassed:'Passed',kAvg5:'Last 5 average',kBest:'Best score',trendTitle:'Your recent scores',trendNote:n=>'Last '+n+' exams • dashed line = 80% pass mark',secTitle:'Accuracy by section',weakTip:(c,a)=>'Your weakest section: '+c+' ('+a+'%). Focus on it.',practiceWeak:c=>'Practice '+c,histTitle:'Exam history',clearHist:'Clear results history',backup:'Backup',backupHelp:'Save your mistakes, favorites and results to a file, and restore them on another device or after clearing the browser.',backupSave:'Save backup',backupLoad:'Restore from file',backupDone:'Backup saved',backupBad:'This file is not a valid backup',restoreTitle:'Restore backup?',restoreText:'Your current progress will be replaced by the file.',restoreYes:'Restore'});
+Object.assign(T.fr,{pauseExam:'Pause',pausedTitle:'Examen en pause',pausedText:x=>'Temps restant : '+x+'. Le chrono est arrêté pendant la pause.',resume:'Reprendre l’examen',streakT:'Jours d’entraînement d’affilée',streakDays:n=>n===1?'jour':'jours',cdPast:'Bonne chance pour votre examen ! 🍀',cdToday:'Votre examen est aujourd’hui ! Bonne chance 🍀',cdTomorrow:'Votre examen est demain ! Révisez vos erreurs aujourd’hui',cdLeft:n=>'Plus que '+n+' jours avant votre examen',revTitle:'Révision du jour',revDue:n=>n===1?'1 question à réviser':n+' questions ratées à réviser',revNone:d=>d?'Rien à réviser aujourd’hui ✅ • prochaine dans '+d+(d===1?' jour':' jours'):'Rien à réviser aujourd’hui ✅',revEmpty:'Les questions ratées reviennent ici après 1 jour, puis 3, puis 7.',exDateT:'Date de votre examen',exDateHelp:'Indiquez la date de votre examen pour voir un compte à rebours sur l’accueil.',shareRes:'Partager mon résultat',sharePass:'J’ai réussi l’examen blanc !',shareFoot:'Permis de conduire libanais • 961Drive',shareText:p=>'J’ai obtenu '+p+' % à l’examen blanc du permis libanais avec 961Drive 🇱🇧🚗',remT:'Rappels d’entraînement',remHelp:'Combien de fois par jour ? Un message différent à chaque fois, et pas de rappel les jours où vous vous êtes déjà entraîné.',remOff:'Non',remN:n=>n+'×',remTimes:'Heure du rappel',remBattery:'Pas de rappels ? Paramètres → Applications → 961Drive → Batterie → Sans restriction.',remDenied:'Les notifications ne sont pas autorisées. Activez-les dans les réglages du téléphone.',remOn:n=>'C’est fait ! '+n+(n===1?' rappel':' rappels')+' par jour',whatsNew:'Quoi de neuf ?',changelog:'Historique des versions',current:'Actuelle',readyTitle:'Votre niveau',readyNone:'Passez un premier examen blanc pour voir votre niveau',readyOk:'Vous êtes prêt ! Continuez',readyGap:g=>'Encore '+g+' % pour réussir',readyAvg:n=>n===1?'Dernier examen':'Moyenne des '+n+' derniers examens',readyNeed:'Réussite à 80 %',weakest:'Le plus faible',accShort:a=>'Précision '+a+' %',exitAgain:'Revenez encore en arrière pour quitter l’application',practiceTitle:'S’entraîner par section',advanced:'Options avancées',twiceWrong:'Ratée deux fois',progress:'Ma progression',progSub:'Vos résultats aux examens blancs et où vous concentrer.',progEmpty:'Terminez un examen blanc pour voir votre progression ici.',kExams:'Examens',kPassed:'Réussis',kAvg5:'Moyenne des 5 derniers',kBest:'Meilleur score',trendTitle:'Vos derniers scores',trendNote:n=>n+' derniers examens • ligne pointillée = seuil de 80 %',secTitle:'Précision par section',weakTip:(c,a)=>'Votre section la plus faible : '+c+' ('+a+' %). Concentrez-vous dessus.',practiceWeak:c=>'S’entraîner : '+c,histTitle:'Historique des examens',clearHist:'Effacer l’historique',backup:'Sauvegarde',backupHelp:'Enregistrez vos erreurs, favoris et résultats dans un fichier, puis restaurez-les sur un autre appareil ou après avoir vidé le navigateur.',backupSave:'Enregistrer une sauvegarde',backupLoad:'Restaurer depuis un fichier',backupDone:'Sauvegarde enregistrée',backupBad:'Ce fichier n’est pas une sauvegarde valide',restoreTitle:'Restaurer la sauvegarde ?',restoreText:'Votre progression actuelle sera remplacée par celle du fichier.',restoreYes:'Restaurer'});
 
 Object.assign(T.ar,{pdfSec:'ملفات PDF',orgPdf:'الدليل المنظَّم',orgNote:'مرتّب في 3 أقسام مع تمييز الإجابة • 42 صفحة',origPdf:'الملف الأصلي',origNote:'كتيّب الدراسة كما هو • 32 صفحة',openPdf:'فتح'});
 Object.assign(T.en,{pdfSec:'PDF files',orgPdf:'Organized guide',orgNote:'Sorted into 3 sections, answers highlighted • 45 pages',origPdf:'Original file',origNote:'The study manual as it is • 35 pages',openPdf:'Open'});
@@ -565,7 +601,7 @@ Object.assign(T.fr,{dupSub:'La même question apparaît deux fois dans cet exame
 Object.assign(T.ar,{passAt:x=>'النجاح عند '+x,dragHint:'اسحب لتغيير الترتيب',soHelp:'اسحب أي مربع إلى اليمين أو اليسار لتغيير ترتيب الأقسام.'});
 Object.assign(T.en,{passAt:x=>'pass at '+x,dragHint:'drag to change the order',soHelp:'Drag any box left or right to change the order of the sections.'});
 Object.assign(T.fr,{passAt:x=>'réussite dès '+x,dragHint:'faites glisser pour changer l’ordre',soHelp:'Faites glisser une case vers la gauche ou la droite pour changer l’ordre des sections.'});
-const P={
+const P={pause:'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',flame:'<path d="M12 2.5c.6 3.2 4.8 5.3 4.8 10.1A4.8 4.8 0 0 1 12 17.4a4.8 4.8 0 0 1-4.8-4.8c0-2.2 1.1-3.6 2.3-4.6.1 1.8.9 3 2.1 3.3-.4-3 .5-5.6.4-8.8z"/><path d="M12 21.5v0"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',rev:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
 qmark:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17v.01"/>',
 trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5v1a3 3 0 0 0 3 3m8-4h3v1a3 3 0 0 1-3 3M12 13v4m-4 3h8m-6-3h4"/>',
 grip:'<circle cx="9" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7" r="1.2" fill="currentColor"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/><circle cx="9" cy="17" r="1.2" fill="currentColor"/><circle cx="15" cy="17" r="1.2" fill="currentColor"/>',
@@ -623,21 +659,24 @@ const FSZ={phone:[.85,.88,.92,.96,1,1.06,1.12,1.18,1.25],wide:[.9,.98,1.06,1.13,
 const fsZoom=v=>(wide()?FSZ.wide:FSZ.phone)[v-1];
 addEventListener('resize',()=>{const z=String(fsZoom(fsLevel())),r=document.documentElement;if(r.style.zoom!==z){r.style.zoom=z;r.style.setProperty('--z',z)}});
 mq.addEventListener&&mq.addEventListener('change',()=>{if(ap.mode==='system')applyAppearance()});
-const APP_VERSION='1.4.2';
+const APP_VERSION='1.5.0';
 const CHANGES={
 ar:[
+['1.5.0','3 تشرين الأول 2026',['مراجعة ذكية: السؤال الذي تخطئ فيه يعود بعد يوم، ثم 3 أيام، ثم 7 أيام، حتى تتقنه.','تذكير بالتدرّب: من مرة إلى 3 مرات يومياً، في الأوقات التي تختارها، ورسالة مختلفة كل مرة.','موعد امتحانك: عدّ تنازلي في الصفحة الرئيسية.','سلسلة الأيام 🔥: عدد الأيام المتتالية التي تدرّبت فيها.','شارك نتيجتك: صورة جاهزة لواتساب وإنستغرام بعد النجاح في الامتحان التجريبي.','إصلاح: مؤقّت الامتحان يتوقف عند الخروج من التطبيق أو إطفاء الشاشة، وتظهر شاشة إيقاف عند العودة. يمكنك أيضاً الضغط على المؤقّت لإيقافه.']],
 ['1.4.2','3 تشرين الأول 2026',['الأيقونة أكبر وأوضح: الأرزة والسيارة تملآن شكل الأيقونة بالكامل وبدقة عالية.','دائرة الجاهزية لم تعد تدور في كل مرة تعود فيها إلى الصفحة الرئيسية؛ تتحرك مرة واحدة عند فتح التطبيق فقط أو عندما تتغيّر نتيجتك.']],
 ['1.4.1','3 تشرين الأول 2026',['أيقونة جديدة أكبر وأوضح: أرزة لبنانية وسيارة تملآن الأيقونة.','زر الرجوع في الصفحة الرئيسية يخرج من التطبيق بضغطة واحدة.','دائرة الجاهزية لم تعد تتحرك في كل مرة تعود فيها إلى الصفحة الرئيسية، بل فقط عندما تتغيّر نتيجتك.','اضغط على رقم الإصدار في الإعدادات لرؤية سجل التغييرات.']],
 ['1.4.0','3 تشرين الأول 2026',['صفحة رئيسية جديدة: إحصائياتي، ثم الامتحان التجريبي، ثم التعلّم، ثم التدريب.','دائرة "جاهزيتك للامتحان" تعرض معدل آخر 3 امتحانات وكم ينقصك للنجاح.','بطاقات الأقسام تعرض دقّتك، وعلامة "الأضعف" على القسم الذي تحتاج إليه أكثر.','شعار 961Drive مع الأرزة في أعلى الصفحة.']],
 ['1.3.1','3 تشرين الأول 2026',['اسم التطبيق الجديد: 961Drive.','زر الرجوع في أندرويد يعود داخل التطبيق بدل إغلاقه.','العنوان لم يعد قريباً من الكاميرا، ولا يظهر المحتوى خلف شريط الحالة.','إصلاح الشريط الأحمر في "دقّتك في كل قسم"، وألوان جديدة: أخضر وأصفر وأحمر.','فتح ملفات PDF مباشرة في عارض PDF.','إصلاح الأزرار المقطوعة عند تكبير الخط.']],
 ['1.3.0','3 تشرين الأول 2026',['أول نسخة من تطبيق أندرويد.','أيقونة الأرزة والسيارة.','مشاركة ملفات PDF والنسخة الاحتياطية من التطبيق.']]],
 en:[
+['1.5.0','3 Oct 2026',['Smart review: a question you get wrong comes back after 1 day, then 3, then 7, until you master it.','Study reminders: 1 to 3 times a day, at times you choose, with a different message each time.','Exam date: a countdown on the home screen.','Daily streak 🔥: how many days in a row you practised.','Share your result: a ready-made picture for WhatsApp and Instagram after you pass a mock exam.','Fix: the exam timer now stops when you leave the app or turn the screen off, and a pause screen appears when you come back. You can also tap the timer to pause.']],
 ['1.4.2','3 Oct 2026',['Sharper, bigger icon: the cedar and car now fill the whole icon shape in high resolution.','The readiness ring no longer spins every time you return to the home screen; it animates once when the app opens, or when your score changes.']],
 ['1.4.1','3 Oct 2026',['New, bigger app icon: a Lebanese cedar and a car that fill the icon.','Back on the home screen now leaves the app with one press.','The readiness ring no longer re-animates every time you return home, only when your score changes.','Tap the version number in Settings to see this changelog.']],
 ['1.4.0','3 Oct 2026',['New home screen: My stats, then Mock exam, then Learning, then Practice.','“Exam readiness” ring shows your last 3 exams’ average and how far you are from passing.','Section cards show your accuracy, with a “Weakest” tag on the section to focus on.','961Drive logo with the cedar at the top.']],
 ['1.3.1','3 Oct 2026',['New app name: 961Drive.','Android back goes back inside the app instead of closing it.','The title is no longer next to the camera, and content no longer shows behind the status bar.','Fixed the red bar in “Accuracy by section”; bars are now teal, amber or red.','PDFs open directly in a PDF viewer.','Fixed buttons cut off at large text sizes.']],
 ['1.3.0','3 Oct 2026',['First Android app.','Cedar-and-car app icon.','Share PDFs and backups from the app.']]],
 fr:[
+['1.5.0','3 oct. 2026',['Révision intelligente : une question ratée revient après 1 jour, puis 3, puis 7, jusqu’à ce que vous la maîtrisiez.','Rappels d’entraînement : 1 à 3 fois par jour, aux heures choisies, avec un message différent à chaque fois.','Date d’examen : un compte à rebours sur l’accueil.','Série 🔥 : le nombre de jours d’entraînement d’affilée.','Partagez votre résultat : une image prête pour WhatsApp et Instagram après un examen blanc réussi.','Correction : le chrono de l’examen s’arrête quand vous quittez l’application ou éteignez l’écran, et un écran de pause s’affiche au retour. Touchez le chrono pour mettre en pause.']],
 ['1.4.2','3 oct. 2026',['Icône plus grande et plus nette : le cèdre et la voiture remplissent toute la forme de l’icône.','Le cercle de préparation ne tourne plus à chaque retour à l’accueil ; il s’anime une fois à l’ouverture ou quand votre score change.']],
 ['1.4.1','3 oct. 2026',['Nouvelle icône plus grande : un cèdre libanais et une voiture qui remplissent l’icône.','Le bouton Retour sur l’accueil quitte l’application en un seul appui.','Le cercle de préparation ne se ré-anime plus à chaque retour à l’accueil, seulement quand votre score change.','Touchez le numéro de version dans les Paramètres pour voir cet historique.']],
 ['1.4.0','3 oct. 2026',['Nouvel accueil : Mes stats, puis Examen blanc, puis Apprentissage, puis Entraînement.','Le cercle « Votre niveau » montre la moyenne de vos 3 derniers examens et l’écart avec la réussite.','Les cartes de section affichent votre précision, avec l’étiquette « Le plus faible ».','Logo 961Drive avec le cèdre en haut.']],
@@ -706,7 +745,28 @@ function planFor(){
   for(const s of SECT){rep+=per[s].r;fresh+=per[s].f}
   return {per,rep,fresh,forced};
 }
-const save=()=>{try{localStorage.setItem('qcm_wrong',JSON.stringify(store.wrong));localStorage.setItem('qcm_wa',JSON.stringify(store.wa));localStorage.setItem('qcm_favorites',JSON.stringify(store.favorites));localStorage.removeItem('qcm_answered')}catch(e){};updTab()};
+/* ---------- local days, smart review (spaced repetition), streak ---------- */
+const DAYMS=86400000,dayN=(ts=Date.now())=>Math.floor((ts-new Date(ts).getTimezoneOffset()*60000)/DAYMS);
+const SRS_I=[1,3,7];
+let srs={},days=[],exDate='',REM={n:0,t:['17:00','21:00','13:00']};
+try{const x=localStorage.getItem('qcm_srs');if(x)srs=JSON.parse(x)||{};else{const td=dayN();store.wrong.forEach(c=>srs[c]=[0,td])}
+  const d=JSON.parse(localStorage.getItem('qcm_days')||'[]');if(Array.isArray(d))days=d;
+  exDate=localStorage.getItem('qcm_examdate')||'';
+  const r=JSON.parse(localStorage.getItem('qcm_rem')||'null');if(r&&typeof r==='object')REM={...REM,...r}}catch(e){}
+const saveSrs=()=>{try{localStorage.setItem('qcm_srs',JSON.stringify(srs));localStorage.setItem('qcm_days',JSON.stringify(days))}catch(e){}};
+function srsAnswer(code,ok){
+  const td=dayN(),e=srs[code];
+  if(!ok){srs[code]=[0,td+SRS_I[0]];return}
+  if(e&&e[1]<=td){const s=e[0]+1;if(s>=SRS_I.length)delete srs[code];else srs[code]=[s,td+SRS_I[s]]}
+}
+const dueList=(d=dayN())=>DATA.filter(q=>srs[q.code]&&srs[q.code][1]<=d);
+const nextDueIn=()=>{const td=dayN(),f=Object.values(srs).map(e=>e[1]).filter(x=>x>td);return f.length?Math.min(...f)-td:0};
+function markActive(){const td=dayN();if(!days.includes(td)){days.push(td);days=days.slice(-120)}}
+const activeToday=()=>days.includes(dayN());
+function streak(){const s=new Set(days);let d=dayN();if(!s.has(d))d--;let n=0;while(s.has(d)){n++;d--}return n}
+/* exam date: "YYYY-MM-DD" -> days left (0 = today) */
+const daysLeft=(from=dayN())=>{if(!exDate)return null;const [y,m,dd]=exDate.split('-').map(Number);if(!y)return null;return dayN(new Date(y,m-1,dd,12).getTime())-from};
+const save=()=>{try{localStorage.setItem('qcm_wrong',JSON.stringify(store.wrong));localStorage.setItem('qcm_wa',JSON.stringify(store.wa));localStorage.setItem('qcm_favorites',JSON.stringify(store.favorites));localStorage.removeItem('qcm_answered')}catch(e){};saveSrs();updTab()};
 const addWrong=(code,a)=>{if(!store.wrong.includes(code))store.wrong.push(code);if(a)store.wa[code]={l:a.l,k:a.k}};
 const dropWrong=code=>{store.wrong=store.wrong.filter(c=>c!==code);delete store.wa[code]};
 const nWrong=()=>store.wrong.filter(c=>DATA.some(q=>q.code===c)).length;
@@ -743,6 +803,7 @@ function openOv(el){
 }
 function closeOv(silent){
   if(!ovEl)return;
+  if(pauseOpen&&ovEl.id==='modal'){pauseOpen=false;setTimeout(resumeExam,0)}
   const el=ovEl;ovEl=null;el.classList.remove('open');el.setAttribute('aria-hidden','true');
   $('shade').classList.remove('open');app.inert=false;
   if(!silent&&lastF&&document.contains(lastF)&&!lastF.disabled){try{lastF.focus({preventScroll:true})}catch(e){}}
@@ -797,7 +858,96 @@ function nativeBack(){
   if(A.minimizeApp)A.minimizeApp().catch(()=>A.exitApp());else A.exitApp();
 }
 function initNative(){
-  try{const P=window.Capacitor&&window.Capacitor.Plugins;if(isNative()&&P&&P.App)P.App.addListener('backButton',nativeBack)}catch(e){}
+  try{const P=window.Capacitor&&window.Capacitor.Plugins;if(!isNative()||!P)return;
+    if(P.App){P.App.addListener('backButton',nativeBack);P.App.addListener('pause',()=>{pauseExam();scheduleReminders()});P.App.addListener('resume',()=>{if(S.paused&&!pauseOpen)showPaused();scheduleReminders()})}
+    if(P.LocalNotifications)P.LocalNotifications.addListener('localNotificationActionPerformed',e=>{const go=e&&e.notification&&e.notification.extra&&e.notification.extra.go;if(screen==='quiz'&&S.mode==='exam')return;routeFromNotif(go)});
+    scheduleReminders();
+  }catch(e){}
+}
+
+
+/* ---------- study reminders (Android app: local notifications, no internet needed) ---------- */
+const REM_MSG={
+ar:[['عشر دقائق تدريب اليوم تقرّبك من الرخصة 🚗',null,null],['عندك {w} أسئلة غلط بتستنّاك، يلا نصلّحهم ✍️','w','wrong'],['{r} أسئلة جاهزة للمراجعة اليوم 🔁','r','review'],['آخر امتحان: {s}%. جرّب امتحان تجريبي جديد وشوف إذا تحسّنت 📈','s','exam'],['أضعف قسم عندك: {k}. خمس دقائق عليه بتفرق كتير 💪','k',null],['باقي {d} أيام على امتحانك! امتحان تجريبي اليوم؟ ⏳','d','exam'],['🔥 {st} أيام متتالية! لا تخسر السلسلة اليوم','st',null],['الإشارات بتنتسى بسرعة… راجعها شوي 🚦',null,null],['امتحان تجريبي كامل = 15 دقيقة. عندك وقت؟ ⏱️',null,'exam'],['السواقة الآمنة بتبلّش بالدرس 📘 يلا سؤالين؟',null,null],['خليك جاهز للرخصة 🇱🇧 تدريب صغير هلّق؟',null,null],['كل سؤال بتحلّو اليوم هو سؤال ما رح يفاجئك بالامتحان ✅',null,null]],
+en:[['10 minutes of practice today gets you closer to your license 🚗',null,null],['{w} wrong answers are waiting for you. Let’s fix them ✍️','w','wrong'],['{r} questions are ready for review today 🔁','r','review'],['Last exam: {s}%. Try a new mock exam and see if you improved 📈','s','exam'],['Your weakest section: {k}. Five minutes on it makes a big difference 💪','k',null],['{d} days until your exam! Mock exam today? ⏳','d','exam'],['🔥 {st}-day streak! Don’t break it today','st',null],['Road signs are easy to forget… a quick review? 🚦',null,null],['A full mock exam takes 15 minutes. Got time? ⏱️',null,'exam'],['Safe driving starts with studying 📘 A couple of questions?',null,null],['Stay ready for your license 🇱🇧 Quick practice now?',null,null],['Every question you solve today won’t surprise you in the exam ✅',null,null]],
+fr:[['10 minutes d’entraînement aujourd’hui vous rapprochent du permis 🚗',null,null],['{w} erreurs vous attendent. On les corrige ? ✍️','w','wrong'],['{r} questions à réviser aujourd’hui 🔁','r','review'],['Dernier examen : {s} %. Un nouvel examen blanc pour voir vos progrès ? 📈','s','exam'],['Votre section la plus faible : {k}. Cinq minutes dessus font la différence 💪','k',null],['Plus que {d} jours avant votre examen ! Un examen blanc aujourd’hui ? ⏳','d','exam'],['🔥 {st} jours d’affilée ! Ne cassez pas la série aujourd’hui','st',null],['Les panneaux s’oublient vite… une petite révision ? 🚦',null,null],['Un examen blanc complet = 15 minutes. Vous avez le temps ? ⏱️',null,'exam'],['La conduite sûre commence par l’étude 📘 Quelques questions ?',null,null],['Restez prêt pour le permis 🇱🇧 Un petit entraînement ?',null,null],['Chaque question résolue aujourd’hui ne vous surprendra pas à l’examen ✅',null,null]]};
+const saveRem=()=>{try{localStorage.setItem('qcm_rem',JSON.stringify(REM))}catch(e){}};
+const LN=()=>isNative()&&window.Capacitor.Plugins.LocalNotifications;
+function remPanel(){
+  return `<section class="panel"><div class="pt">${ic('bell')}${t().remT}</div><p class="note" style="margin:-4px 0 12px">${t().remHelp}</p>
+  <div class="seg" role="group">${[0,1,2,3].map(n=>`<button type="button" data-rn="${n}" class="${REM.n===n?'on':''}" aria-pressed="${REM.n===n}"><span>${n?t().remN(n):t().remOff}</span></button>`).join('')}</div>
+  ${REM.n?`<div class="rtimes">${REM.t.slice(0,REM.n).map((v,i)=>`<label class="dinp"><input type="time" data-rt="${i}" value="${v}" aria-label="${t().remTimes} ${i+1}"></label>`).join('')}</div><p class="note" style="margin:10px 0 0">${t().remBattery}</p>`:''}</section>`;
+}
+async function setRemN(n){
+  const P=LN();if(!P)return;
+  if(n>0){try{let p=await P.checkPermissions();if(p.display!=='granted')p=await P.requestPermissions();if(p.display!=='granted'){toast(t().remDenied);n=0}}catch(e){toast(t().remDenied);n=0}}
+  REM.n=n;
+  const defs={1:['19:00'],2:['17:00','21:00'],3:['13:00','17:00','21:00']};
+  if(n&&!REM.custom)REM.t=[...defs[n],...['17:00','21:00','13:00']].slice(0,3);
+  saveRem();await scheduleReminders();settingsPage(false);
+  if(n)toast(t().remOn(n));
+}
+async function scheduleReminders(){
+  const P=LN();if(!P)return;
+  try{
+    const pend=await P.getPending();if(pend.notifications.length)await P.cancel({notifications:pend.notifications.map(x=>({id:x.id}))});
+    if(!REM.n)return;
+    const msgs=REM_MSG[L]||REM_MSG.en,td=dayN(),now=Date.now(),acc=secAcc(),wk=SECT.filter(c=>acc[c]!==null).sort((a,b)=>acc[a]-acc[b])[0];
+    const lastS=hist.length?pctOf(hist[hist.length-1]):null,st=streak(),wN=nWrong();
+    let idx=0;try{idx=+(localStorage.getItem('qcm_remidx')||0)}catch(e){}
+    const list=[];let id=1000;
+    for(let d=0;d<14;d++){
+      const dl=daysLeft(td+d);
+      let times=REM.t.slice(0,REM.n);
+      if(dl!==null&&dl>=0&&dl<=7&&times.length<2)times=[...times,'20:30'];
+      if(d===0&&activeToday())continue; /* already practised today: no nagging */
+      for(const tm of times){
+        const [h,m]=tm.split(':').map(Number),at=new Date();at.setHours(h,m||0,0,0);at.setDate(at.getDate()+d);
+        if(at.getTime()<now+60000)continue;
+        const due=dueList(td+d).length,vals={w:wN,r:due,s:lastS,k:wk?t().cats[wk]:null,d:dl!==null&&dl>0?dl:null,st:st>1?st:null};
+        let pick=null;
+        for(let tries=0;tries<msgs.length;tries++){const c=msgs[(idx+tries)%msgs.length];if(!c[1]||vals[c[1]]){pick=c;idx=(idx+tries+1)%msgs.length;break}}
+        if(!pick)pick=msgs[0];
+        const body=pick[0].replace(/\{(\w+)\}/g,(_,k)=>vals[k]);
+        list.push({id:id++,title:'961Drive',body,schedule:{at,allowWhileIdle:true},smallIcon:'ic_stat_icon',iconColor:'#0f97a2',extra:{go:pick[2]||''}});
+      }
+    }
+    try{localStorage.setItem('qcm_remidx',String(idx))}catch(e){}
+    if(list.length)await P.schedule({notifications:list});
+  }catch(e){}
+}
+function routeFromNotif(go){if(go==='review'&&dueList().length)startReview();else if(go==='wrong')listPage('wrong');else if(go==='exam')home();else home()}
+
+/* ---------- share your result: a picture card for WhatsApp / Instagram ---------- */
+async function shareResult(p,ok,n){
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),rtl=L==='ar',F="'Tajawal',Tahoma,sans-serif";
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#14a3ad');g.addColorStop(.55,'#0a6f79');g.addColorStop(1,'#043940');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const rg=x.createRadialGradient(W/2,560,0,W/2,560,520);rg.addColorStop(0,'rgba(255,255,255,.18)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
+  /* cedar mark */
+  x.save();x.translate(W/2,150);x.fillStyle='#7cf0a6';
+  [[0,-70,40,-20],[0,-40,70,10],[0,-10,100,40],[0,20,130,70]].forEach(([cx,ty,w,by])=>{x.beginPath();x.moveTo(cx,ty);x.quadraticCurveTo(cx+w*.6,by-10,cx+w,by);x.quadraticCurveTo(cx,by-14,cx-w,by);x.quadraticCurveTo(cx-w*.6,by-10,cx,ty);x.fill()});
+  x.fillStyle='#7a5230';x.fillRect(-9,66,18,34);x.restore();
+  x.textAlign='center';x.direction='ltr';x.fillStyle='#fff';x.font=`800 64px system-ui,sans-serif`;x.fillText('961Drive',W/2,320);
+  x.direction=rtl?'rtl':'ltr';x.font=`700 54px ${F}`;x.fillStyle='#eafffb';x.fillText(t().sharePass,W/2,450);
+  /* ring */
+  const cx=W/2,cy=720,R=200;x.lineWidth=36;x.lineCap='round';x.strokeStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.stroke();
+  x.strokeStyle='#7cf0a6';x.beginPath();x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*p/100);x.stroke();
+  x.direction='ltr';x.fillStyle='#fff';x.font=`800 120px system-ui,sans-serif`;x.fillText(p+'%',cx,cy+42);
+  x.font=`700 54px system-ui,sans-serif`;x.fillStyle='#d6f5f2';x.fillText(ok+' / '+n,cx,cy+R+110);
+  x.direction=rtl?'rtl':'ltr';x.font=`500 40px ${F}`;x.fillStyle='rgba(255,255,255,.85)';x.fillText(t().shareFoot,W/2,H-150);
+  x.font=`500 34px ${F}`;x.fillStyle='rgba(255,255,255,.6)';x.fillText(fmtDate(Date.now()),W/2,H-90);
+  const b64=cv.toDataURL('image/png').split(',')[1],txt=t().shareText(p);
+  if(isNative()){
+    try{const P=window.Capacitor.Plugins,r=await P.Filesystem.writeFile({path:'961Drive-result.png',data:b64,directory:'CACHE'});await P.Share.share({title:'961Drive',text:txt,url:r.uri,dialogTitle:t().shareRes})}
+    catch(e){if(!/cancel/i.test(String(e&&e.message||e)))toast(t().pdfFail)}
+    return;
+  }
+  try{
+    const blob=await (await fetch('data:image/png;base64,'+b64)).blob(),file=new File([blob],'961Drive-result.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='961Drive-result.png';document.body.appendChild(a);a.click();a.remove();
+  }catch(e){}
 }
 
 /* ---------- exam timer ---------- */
@@ -812,7 +962,19 @@ function tick(){
 }
 function startTimer(){if(tmr)return;tmr=setInterval(tick,250)}
 function stopTimer(){clearInterval(tmr);tmr=null}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tmr)tick()});
+/* the exam clock stops while the app is in the background or the screen is off, and on return a pause screen is shown */
+let pauseOpen=false;
+function pauseExam(){if(screen!=='quiz'||S.mode!=='exam'||S.paused||!S.deadline)return;S.pausedLeft=left();S.paused=true;stopTimer()}
+function resumeExam(){if(!S.paused)return;S.paused=false;S.deadline=Date.now()+S.pausedLeft*1000;if(screen==='quiz'&&S.mode==='exam'){startTimer();tick()}}
+function showPaused(){
+  if(!S.paused||screen!=='quiz')return;
+  const v=$('tmv');if(v)v.textContent=fmt(S.pausedLeft);
+  $('mt').textContent=t().pausedTitle;$('mp').textContent=t().pausedText(fmt(S.pausedLeft));$('mno').textContent=t().leave;$('myes').textContent=t().resume;
+  $('mno').onclick=()=>{pauseOpen=false;closeOv(true);S.paused=false;stopTimer();home()};
+  $('myes').onclick=()=>{closeOv()};
+  pauseOpen=true;openOv($('modal'));$('myes').focus();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseExam();else if(S.paused&&!pauseOpen)showPaused();else if(tmr)tick()});
 
 /* ---------- home ---------- */
 function secAcc(){const s={};SECT.forEach(c=>s[c]=[0,0]);hist.forEach(h=>SECT.forEach(c=>{if(h.sec&&h.sec[c]){s[c][0]+=h.sec[c][0];s[c][1]+=h.sec[c][1]}}));const r={};SECT.forEach(c=>r[c]=s[c][1]?Math.round(s[c][0]/s[c][1]*100):null);return r}
@@ -824,7 +986,8 @@ function home(){
     ok=rd!==null&&rd>=80,acc=secAcc(),withD=SECT.filter(c=>acc[c]!==null),weak=withD.length>1?withD.slice().sort((a,b)=>acc[a]-acc[b])[0]:null,
     R=34,C=2*Math.PI*R,dash=rd===null?0:C*rd/100,from=ringLast===null?0:C*ringLast/100;
   app.innerHTML=`<div class="htop"><div class="brand2" dir="ltr">${CEDAR}<span><b>961<i>Drive</i></b><h1 dir="${L==='ar'?'rtl':'ltr'}">${t().title}</h1></span></div><button class="ib" id="gear" type="button" aria-label="${t().settings}">${ic('gear')}</button></div>
-  <div class="sect first">${t().secStats}</div>
+  ${cdHTML()}
+  <div class="sect first sbadge"><span>${t().secStats}</span>${streak()?`<span class="stk" title="${t().streakT}">${ic('flame','f')}<b>${streak()}</b><small>${t().streakDays(streak())}</small></span>`:''}</div>
   <button class="rdy rcard" id="progBtn" type="button" aria-label="${t().progress}">
     <span class="ring ${ok?'ok':''}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${R}" class="rt"/>${rd===null?'':`<circle cx="40" cy="40" r="${R}" class="hrf" id="rf" style="stroke-dasharray:${dash} ${C}"/>`}</svg><b>${rd===null?'—':rd+'%'}</b></span>
     <span class="rtx"><small>${t().readyTitle}</small><b>${rd===null?t().readyNone:ok?t().readyOk:t().readyGap(80-rd)}</b><em>${rd===null?t().readyNeed:t().readyAvg(last.length)+' • '+t().readyNeed}</em></span>
@@ -841,6 +1004,7 @@ function home(){
     <div class="exb"><button class="pri" id="examBtn" type="button" ${tot?'':'disabled'}>${ic('play','f')}${t().officialExam}</button><button class="sq" id="exCust" type="button" aria-label="${t().customize}" title="${t().customize}">${ic('tune')}</button></div>
   </section>
   <div class="sect">${t().secLearn}</div>
+  ${revHTML()}
   <button class="lescard" id="lesBtn" type="button"><span class="tile">${ic('book')}</span><span class="nm"><b>${t().lessons}</b><small>${t().lessonsHome}</small></span>${ic(L==='ar'?'back':'fwd','chev')}</button>
   <div class="sect">${t().practiceTitle}</div>
   ${vehSeg(PV,'pv')}
@@ -860,7 +1024,20 @@ function home(){
   $('exCust').onclick=()=>examPage();
   $('lesBtn').onclick=()=>lessonsPage();
   $('progBtn').onclick=()=>progressPage();
+  const rv=$('revBtn');if(rv)rv.onclick=startReview;
+  const cd=$('cdBtn');if(cd)cd.onclick=()=>settingsPage();
 }
+function cdHTML(){
+  const n=daysLeft();if(n===null||n<-1)return '';
+  const txt=n<0?t().cdPast:n===0?t().cdToday:n===1?t().cdTomorrow:t().cdLeft(n);
+  return `<button class="cdb ${n<=3?'hot':''}" id="cdBtn" type="button">${ic('cal')}<span>${txt}</span></button>`;
+}
+function revHTML(){
+  const due=dueList().length,tot=Object.keys(srs).length;
+  if(due)return `<button class="lescard revc" id="revBtn" type="button"><span class="tile">${ic('rev')}</span><span class="nm"><b>${t().revTitle}</b><small>${t().revDue(due)}</small></span><span class="rvn">${due}</span></button>`;
+  return `<div class="lescard revc off"><span class="tile">${ic('rev')}</span><span class="nm"><b>${t().revTitle}</b><small>${tot?t().revNone(nextDueIn()):t().revEmpty}</small></span>${tot?ic('check','rvok'):''}</div>`;
+}
+function startReview(){const l=dueList();if(!l.length){toast(t().revEmpty);return}S.mode='review';S.shuffle=true;start(shuf(l))}
 
 /* ---------- settings (matches reference UI) ---------- */
 function settingsPage(anim){
@@ -872,6 +1049,9 @@ function settingsPage(anim){
   <section class="panel"><div class="pt">${t().tsize}</div>
   <div class="fsv" id="fsv"></div>
   <div class="fs"><span class="fa s" aria-hidden="true">A</span><div class="fsr"><div class="fdots" aria-hidden="true">${'<i></i>'.repeat(9)}</div><input type="range" id="fsz" min="1" max="9" step="1" value="${fsLevel()}" aria-label="${t().tsize}"></div><span class="fa b" aria-hidden="true">A</span></div></section>
+  <section class="panel"><div class="pt">${t().exDateT}</div><p class="note" style="margin:-4px 0 12px">${t().exDateHelp}</p>
+  <div class="exd"><label class="dinp"><input type="date" id="exd" value="${exDate}" aria-label="${t().exDateT}"></label>${exDate?`<button class="sq" id="exdx" type="button" aria-label="${t().del}">${ic('x')}</button>`:''}</div></section>
+  ${isNative()?remPanel():''}
   <section class="panel"><div class="pt">${t().accent}</div><div class="dots">${Object.keys(ACC).map(k=>`<button type="button" class="dot ${ap.accent===k?'on':''}" data-k="a" data-v="${k}" style="background:${ACC[k][0]}" aria-label="${t().themes[k]}" aria-pressed="${ap.accent===k}">${ic('check')}</button>`).join('')}</div></section>`;
   app.insertAdjacentHTML('beforeend',`<section class="panel"><div class="pt">${t().backup}</div><p class="note" style="margin:-4px 0 12px">${t().backupHelp}</p>
   <div class="exb"><button class="pri" id="bkS" type="button">${ic('download')}${t().backupSave}</button></div>
@@ -879,6 +1059,10 @@ function settingsPage(anim){
   if(anim!==false)enter();
   $('sb').onclick=home;
   $('verBtn').onclick=openChangelog;
+  $('exd').onchange=e=>{exDate=e.target.value||'';try{localStorage.setItem('qcm_examdate',exDate)}catch(x){}scheduleReminders();settingsPage(false)};
+  const xx=$('exdx');if(xx)xx.onclick=()=>{exDate='';try{localStorage.removeItem('qcm_examdate')}catch(x){}scheduleReminders();settingsPage(false)};
+  app.querySelectorAll('[data-rn]').forEach(b=>b.onclick=()=>setRemN(+b.dataset.rn));
+  app.querySelectorAll('[data-rt]').forEach(i=>i.onchange=()=>{REM.t[+i.dataset.rt]=i.value||REM.t[+i.dataset.rt];REM.custom=true;saveRem();scheduleReminders()});
   $('bkS').onclick=saveBackup;$('bkL').onclick=()=>$('bkF').click();$('bkF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)loadBackup(f)};
   const fz=$('fsz'),fsShow=v=>{$('fsv').textContent=t().fsNames[v-1]+' · '+v;fz.setAttribute('aria-valuetext',t().fsNames[v-1]);app.querySelectorAll('.fdots i').forEach((d,i)=>d.classList.toggle('on',i<v))};
   fsShow(fsLevel());
@@ -1023,13 +1207,13 @@ function noAdj(list){
 }
 function start(list){
   stopTimer();S.t0=Date.now();
-  S={...S,list,i:0,ok:0,bad:0,wrong:[],ans:{},maxI:0,timeUp:false,unans:0,un:[],need:passNeed(list.length),deadline:S.mode==='exam'?Date.now()+examSecs(list.length)*1000:0};
+  S={...S,paused:false,list,i:0,ok:0,bad:0,wrong:[],ans:{},maxI:0,timeUp:false,unans:0,un:[],need:passNeed(list.length),deadline:S.mode==='exam'?Date.now()+examSecs(list.length)*1000:0};
   lastPct=0;show();
 }
-const scoreHTML=()=>S.mode==='exam'?`<span class="tm" id="tm" role="timer" aria-label="${t().timeLeft}">${ic('clock')}<span id="tmv">${fmt(left())}</span></span>`:
+const scoreHTML=()=>S.mode==='exam'?`<button class="tm" id="tm" type="button" role="timer" aria-label="${t().pauseExam} — ${t().timeLeft}">${ic('clock')}<span id="tmv">${fmt(left())}</span>${ic('pause','tmp')}</button>`:
   `<b class="g">${S.ok}</b> ${t().ok} · <button class="wbtn" type="button" data-open><b class="r">${S.bad}</b> ${t().bad}</button>`;
 const starIc=on=>ic('star',on?'f':'');
-const askLeave=()=>openModal(t().leaveTitle,t().leaveText,t().stay,t().leave,()=>{stopTimer();home()});
+const askLeave=()=>{if(S.paused){showPaused();return}openModal(t().leaveTitle,t().leaveText,t().stay,t().leave,()=>{stopTimer();S.paused=false;home()})};
 
 function show(focus){
   screen='quiz';closeAll();pushEntry();
@@ -1048,7 +1232,7 @@ function show(focus){
   if(focus)app.querySelector('.q h2').focus({preventScroll:true});
   const pct=S.i/n*100;requestAnimationFrame(()=>requestAnimationFrame(()=>{const pg=$('pg');if(pg){pg.style.width=pct+'%';lastPct=pct}}));
   $('back').onclick=()=>{if(exm)askLeave();else home()};
-  if(exm){startTimer();tick()}
+  if(exm){if(S.paused)showPaused();else{startTimer();tick()}$('tm').onclick=()=>{pauseExam();showPaused()}}
   $('bm').onclick=()=>{store.favorites=fav()?store.favorites.filter(c=>c!==q.code):[...store.favorites,q.code];save();const b=$('bm');b.classList.toggle('on',fav());b.innerHTML=starIc(fav());b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');b.setAttribute('aria-label',fav()?t().saved:t().save)};
   const btns=[...app.querySelectorAll('.opt')],fb=$('fb'),nx=$('next');
   let pick=-1;
@@ -1071,6 +1255,7 @@ function show(focus){
     S.ans[S.i]={k,l:L,ok};
     if(ok){S.ok++;dropWrong(q.code)}
     else{S.bad++;S.wrong.push(q);addWrong(q.code,S.ans[S.i])}
+    srsAnswer(q.code,ok);markActive();
     save();reveal(S.ans[S.i]);
     const sc=$('score');sc.innerHTML=scoreHTML();sc.querySelector(ok?'.g':'.r').classList.add('bump');
     nx.focus({preventScroll:true});
@@ -1083,7 +1268,9 @@ function finishExam(timeUp){
     const a=S.ans[i];
     if(a&&a.ok){S.ok++;dropWrong(q.code)}
     else{S.bad++;S.wrong.push(q);if(a||i<=S.maxI)addWrong(q.code,a);if(!a)S.un.push(q.code)}
+    if(a||i<=S.maxI)srsAnswer(q.code,!!(a&&a.ok));
   });
+  if(Object.keys(S.ans).length)markActive();
   S.unans=S.un.length;
   const sec={};SECT.forEach(c=>sec[c]=[0,0]);S.list.forEach((q,i)=>{if(!S.ans[i])return;sec[q.cat][1]++;if(S.ans[i].ok)sec[q.cat][0]++});
   const tot=examSecs(S.list.length);
@@ -1104,12 +1291,14 @@ function result(){
   ${exm&&S.timeUp?`<div class="tnote">${ic('clock')}<span>${t().timeUpNote(S.unans)}</span></div>`:''}
   <div class="ringbox" style="--c:${c};--to:${326.7*(1-p/100)}"><svg viewBox="0 0 120 120"><circle class="rt" cx="60" cy="60" r="52"/><circle class="rf" cx="60" cy="60" r="52"/></svg><div class="pct">${p}%</div></div>
   <div class="mid">${t().score(S.ok,n)}</div>${secRes()}${exm?`<div class="out" style="--c:${c}"><b>${pass?t().pass:t().fail}</b></div><small class="hint" style="margin:-8px 0 12px">${t().passRuleF(need,n)}</small>`:''}
+  ${exm&&pass?`<button class="pri share" id="shr" type="button">${ic('share')}${t().shareRes}</button>`:''}
   <div class="stack">${S.wrong.length?`<button class="pri" id="rw" type="button">${ic('redo')}${t().redo(uniq(S.wrong).length)}</button>`:''}<button class="pri sec" id="hm" type="button">${ic('home')}${t().home}</button></div>
   ${wl.length?`<div class="pt" style="margin-top:20px">${t().wl}</div><div class="stack" style="margin-top:0">${wl.map(({q,as,un},i)=>{const mine=as.map(a=>q[a.l]&&q[a.l].opts[a.k]).filter(Boolean).map(o=>o.t),uq=[...new Set(mine)];
     return `<div class="wi fresh" style="--d:${Math.min(i,8)*35}ms">${IMG[q.code]?`<img alt="" src="${IMG[q.code]}">`:''}<div>${esc(qtext(q))}${as.length+un>1?`<span class="tag">${t().twiceWrong}</span>`:''}${un?`<span class="tag">${t().unansweredTag}</span>`:''}</div>${uq.map(m=>`<div class="m">${ic('x')}<span>${t().mine}${esc(m)}</span></div>`).join('')}<div class="c">${ic('check')}<span>${t().correct}${esc(q[L].opts.find(o=>o.ok).t)}</span></div></div>`}).join('')}</div>`:''}`;
   enter();window.scrollTo(0,0);
   $('hm').onclick=home;$('hm0').onclick=home;
   const r=$('rw');if(r)r.onclick=()=>{S.mode='practice';start(shuf(uniq(S.wrong)))};
+  const sh=$('shr');if(sh)sh.onclick=()=>shareResult(p,S.ok,n);
 }
 
 /* ---------- Mistakes / Favorites: all tests, full screen ---------- */

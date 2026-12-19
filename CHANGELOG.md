@@ -4,6 +4,15 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## Unreleased
 
+## 1.5.0 — 2026-10-03
+
+- Smart review: a question you get wrong comes back after 1 day, then 3, then 7, until you master it.
+- Study reminders: 1 to 3 times a day, at times you choose, with a different message each time.
+- Exam date: a countdown on the home screen.
+- Daily streak: how many days in a row you practised.
+- Share your result: a ready-made picture for WhatsApp and Instagram after you pass a mock exam.
+- Fix: the exam timer now stops when you leave the app or turn the screen off, and a pause screen appears when you come back. You can also tap the timer to pause.
+
 ## 1.4.2 — 2026-10-03
 
 - Sharper, bigger icon: the cedar and car now fill the whole icon shape in high resolution.
