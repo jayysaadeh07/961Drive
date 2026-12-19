@@ -4,6 +4,13 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## Unreleased
 
+## 1.4.0 — 2026-10-03
+
+- New home screen: My stats, then Mock exam, then Learning, then Practice.
+- “Exam readiness” ring shows your last 3 exams’ average and how far you are from passing.
+- Section cards show your accuracy, with a “Weakest” tag on the section to focus on.
+- 961Drive logo with the cedar at the top.
+
 ## 1.3.1 — 2026-10-03
 
 - New app name: 961Drive.

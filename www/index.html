@@ -437,6 +437,53 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(var(--sa
 @media(prefers-reduced-motion:reduce){.sbar .st i{animation:none}}
 .secres .sbar,.panel .sbar{grid-template-columns:4.4em minmax(0,1fr) 3em}
 .sbar .sn{overflow-wrap:anywhere;line-height:1.25}
+/* ---- v1.4.0: home redesign ---- */
+.htop{display:flex;align-items:center;justify-content:space-between;gap:12px;direction:ltr;margin:0 0 16px}
+.brand2 h1[dir=rtl]{text-align:left}
+.brand2{display:flex;align-items:center;gap:10px;min-width:0}
+.brand2 .cedar{flex:none;width:44px;height:44px;border-radius:12px;box-shadow:0 4px 14px color-mix(in srgb,var(--brand) 30%,transparent)}
+.brand2>span{display:flex;flex-direction:column;min-width:0}
+.brand2 b{font:800 22px/1.1 system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.brand2 b i{font-style:normal;color:var(--brand)}
+.brand2 h1{margin:0;font-weight:400;color:var(--mute);font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero{padding:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);margin:0 0 12px}
+.rdy{display:flex;align-items:center;gap:14px;width:100%;text-align:start;border-radius:14px}
+.rdy:active{transform:scale(.98)}
+.rdy .chev{flex:none;color:var(--mute);margin-inline-start:auto}
+.ring{position:relative;flex:none;width:84px;height:84px;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+[dir=rtl] .ring svg{transform:rotate(-90deg) scaleY(-1)}
+.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring .rt{stroke:var(--surface)}
+.ring .rf{stroke:var(--bad);transition:stroke-dasharray .8s var(--ease,ease-out)}
+.ring.ok .rf{stroke:var(--ok)}
+.ring b{position:relative;font:800 21px/1 system-ui,sans-serif;color:var(--ink)}
+.rtx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rtx small{color:var(--mute);font-size:14px;font-weight:700}
+.rtx b{font-size:18px;line-height:1.3}
+.rtx em{font-style:normal;color:var(--mute);font-size:13.5px}
+.hdiv{height:1px;background:var(--line);margin:14px 0}
+.hero .exh b{font-size:17px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 4px}
+.qk{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);transition:transform .15s}
+.qk:active{transform:scale(.97)}
+.qk svg{width:24px;height:24px;color:var(--brand)}
+.qk.bd svg{color:var(--bad)}.qk.st svg{color:var(--star)}
+.qk span{font-size:14.5px;font-weight:700;line-height:1.25;text-align:center}
+.qk b{font:800 15px/1 system-ui,sans-serif;color:var(--mute)}
+.qk.bd b{color:var(--bad)}
+.qk b.pdf{font-size:11px;letter-spacing:.06em;padding:3px 6px;border-radius:6px;background:var(--surface)}
+.card .ctop{display:flex;align-items:flex-start;justify-content:space-between;width:100%}
+.card .wk{padding:2px 9px;border-radius:99px;background:var(--bad-bg);color:var(--bad);font-size:12.5px;font-weight:700}
+.card .cbar{position:relative;display:block;width:100%;height:6px;border-radius:99px;background:color-mix(in srgb,var(--mute) 20%,var(--surface));margin-top:2px}
+.card .cbar i{position:absolute;top:0;bottom:0;inset-inline-start:0;width:var(--w);min-width:6px;border-radius:inherit;background:var(--brand)}
+.card .cbar i.bmid{background:var(--warn)}.card .cbar i.blo{background:var(--bad)}
+.card small.cacc{font-size:12.5px;margin-top:-4px}
+.rcard{padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);margin:0 0 10px}
+.quick.q2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quick.q2 .qk{flex-direction:row;justify-content:center;gap:8px;padding:14px 10px}
+.quick.q2 .qk b{font-size:18px}
+.lescard{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -487,9 +534,9 @@ Object.assign(T.fr,{title:'Permis de conduire libanais',sub:'Entraînez-vous, é
 T.ar.mins=s=>{const m=Math.floor(s/60),r=s%60;return (m?arN(m,AM):'')+(r?(m?' و':'')+r+' ثانية':'')};
 T.en.mins=s=>{const m=Math.floor(s/60),r=s%60;return (m?m+' min':'')+(r?(m?' ':'')+r+' s':'')};
 T.fr.mins=s=>{const m=Math.floor(s/60),r=s%60;return (m?m+' min':'')+(r?(m?' ':'')+r+' s':'')};
-Object.assign(T.ar,{exitAgain:'ارجع مرة أخرى للخروج من التطبيق',practiceTitle:'تدرّب حسب القسم',advanced:'خيارات متقدمة',twiceWrong:'أخطأت فيه مرتين',progress:'تقدّمي',progSub:'نتائج امتحاناتك التجريبية وأين تحتاج إلى التركيز.',progEmpty:'أكمل امتحاناً تجريبياً لترى تقدّمك هنا.',kExams:'امتحانات',kPassed:'نجحت فيها',kAvg5:'معدل آخر 5',kBest:'أفضل نتيجة',trendTitle:'نتائجك الأخيرة',trendNote:n=>'عدد الامتحانات المعروضة: '+n+' • الخط المتقطّع = علامة النجاح 80%',secTitle:'دقّتك في كل قسم',weakTip:(c,a)=>'أضعف قسم لديك: '+c+' ('+a+'%). ركّز عليه.',practiceWeak:c=>'تدرّب على '+c,histTitle:'سجل الامتحانات',clearHist:'مسح سجل النتائج',backup:'نسخة احتياطية',backupHelp:'احفظ أخطاءك والمفضلة ونتائجك في ملف، واسترجعها على جهاز آخر أو بعد مسح المتصفح.',backupSave:'حفظ نسخة احتياطية',backupLoad:'استرجاع من ملف',backupDone:'تم حفظ النسخة الاحتياطية',backupBad:'هذا الملف ليس نسخة احتياطية صالحة',restoreTitle:'استرجاع النسخة؟',restoreText:'سيتم استبدال تقدّمك الحالي بما في الملف.',restoreYes:'استرجاع'});
-Object.assign(T.en,{exitAgain:'Go back again to exit the app',practiceTitle:'Practice by section',advanced:'Advanced options',twiceWrong:'Wrong twice',progress:'My progress',progSub:'Your mock exam results and where to focus.',progEmpty:'Finish a mock exam to see your progress here.',kExams:'Exams',kPassed:'Passed',kAvg5:'Last 5 average',kBest:'Best score',trendTitle:'Your recent scores',trendNote:n=>'Last '+n+' exams • dashed line = 80% pass mark',secTitle:'Accuracy by section',weakTip:(c,a)=>'Your weakest section: '+c+' ('+a+'%). Focus on it.',practiceWeak:c=>'Practice '+c,histTitle:'Exam history',clearHist:'Clear results history',backup:'Backup',backupHelp:'Save your mistakes, favorites and results to a file, and restore them on another device or after clearing the browser.',backupSave:'Save backup',backupLoad:'Restore from file',backupDone:'Backup saved',backupBad:'This file is not a valid backup',restoreTitle:'Restore backup?',restoreText:'Your current progress will be replaced by the file.',restoreYes:'Restore'});
-Object.assign(T.fr,{exitAgain:'Revenez encore en arrière pour quitter l’application',practiceTitle:'S’entraîner par section',advanced:'Options avancées',twiceWrong:'Ratée deux fois',progress:'Ma progression',progSub:'Vos résultats aux examens blancs et où vous concentrer.',progEmpty:'Terminez un examen blanc pour voir votre progression ici.',kExams:'Examens',kPassed:'Réussis',kAvg5:'Moyenne des 5 derniers',kBest:'Meilleur score',trendTitle:'Vos derniers scores',trendNote:n=>n+' derniers examens • ligne pointillée = seuil de 80 %',secTitle:'Précision par section',weakTip:(c,a)=>'Votre section la plus faible : '+c+' ('+a+' %). Concentrez-vous dessus.',practiceWeak:c=>'S’entraîner : '+c,histTitle:'Historique des examens',clearHist:'Effacer l’historique',backup:'Sauvegarde',backupHelp:'Enregistrez vos erreurs, favoris et résultats dans un fichier, puis restaurez-les sur un autre appareil ou après avoir vidé le navigateur.',backupSave:'Enregistrer une sauvegarde',backupLoad:'Restaurer depuis un fichier',backupDone:'Sauvegarde enregistrée',backupBad:'Ce fichier n’est pas une sauvegarde valide',restoreTitle:'Restaurer la sauvegarde ?',restoreText:'Votre progression actuelle sera remplacée par celle du fichier.',restoreYes:'Restaurer'});
+Object.assign(T.ar,{readyTitle:'جاهزيتك للامتحان',readyNone:'ابدأ أول امتحان تجريبي لمعرفة مستواك',readyOk:'أنت جاهز! حافظ على مستواك',readyGap:g=>'ينقصك \u2066'+g+'%\u2069 للنجاح',readyAvg:n=>n===1?'آخر امتحان':'معدل آخر '+n+' امتحانات',readyNeed:'النجاح من \u206680%\u2069',weakest:'الأضعف',accShort:a=>'دقّتك \u2066'+a+'%\u2069',exitAgain:'ارجع مرة أخرى للخروج من التطبيق',practiceTitle:'تدرّب حسب القسم',advanced:'خيارات متقدمة',twiceWrong:'أخطأت فيه مرتين',progress:'تقدّمي',progSub:'نتائج امتحاناتك التجريبية وأين تحتاج إلى التركيز.',progEmpty:'أكمل امتحاناً تجريبياً لترى تقدّمك هنا.',kExams:'امتحانات',kPassed:'نجحت فيها',kAvg5:'معدل آخر 5',kBest:'أفضل نتيجة',trendTitle:'نتائجك الأخيرة',trendNote:n=>'عدد الامتحانات المعروضة: '+n+' • الخط المتقطّع = علامة النجاح 80%',secTitle:'دقّتك في كل قسم',weakTip:(c,a)=>'أضعف قسم لديك: '+c+' ('+a+'%). ركّز عليه.',practiceWeak:c=>'تدرّب على '+c,histTitle:'سجل الامتحانات',clearHist:'مسح سجل النتائج',backup:'نسخة احتياطية',backupHelp:'احفظ أخطاءك والمفضلة ونتائجك في ملف، واسترجعها على جهاز آخر أو بعد مسح المتصفح.',backupSave:'حفظ نسخة احتياطية',backupLoad:'استرجاع من ملف',backupDone:'تم حفظ النسخة الاحتياطية',backupBad:'هذا الملف ليس نسخة احتياطية صالحة',restoreTitle:'استرجاع النسخة؟',restoreText:'سيتم استبدال تقدّمك الحالي بما في الملف.',restoreYes:'استرجاع'});
+Object.assign(T.en,{readyTitle:'Exam readiness',readyNone:'Take your first mock exam to see your level',readyOk:'You’re ready! Keep it up',readyGap:g=>g+'% more to pass',readyAvg:n=>n===1?'Last exam':'Average of last '+n+' exams',readyNeed:'Pass mark 80%',weakest:'Weakest',accShort:a=>'Accuracy '+a+'%',exitAgain:'Go back again to exit the app',practiceTitle:'Practice by section',advanced:'Advanced options',twiceWrong:'Wrong twice',progress:'My progress',progSub:'Your mock exam results and where to focus.',progEmpty:'Finish a mock exam to see your progress here.',kExams:'Exams',kPassed:'Passed',kAvg5:'Last 5 average',kBest:'Best score',trendTitle:'Your recent scores',trendNote:n=>'Last '+n+' exams • dashed line = 80% pass mark',secTitle:'Accuracy by section',weakTip:(c,a)=>'Your weakest section: '+c+' ('+a+'%). Focus on it.',practiceWeak:c=>'Practice '+c,histTitle:'Exam history',clearHist:'Clear results history',backup:'Backup',backupHelp:'Save your mistakes, favorites and results to a file, and restore them on another device or after clearing the browser.',backupSave:'Save backup',backupLoad:'Restore from file',backupDone:'Backup saved',backupBad:'This file is not a valid backup',restoreTitle:'Restore backup?',restoreText:'Your current progress will be replaced by the file.',restoreYes:'Restore'});
+Object.assign(T.fr,{readyTitle:'Votre niveau',readyNone:'Passez un premier examen blanc pour voir votre niveau',readyOk:'Vous êtes prêt ! Continuez',readyGap:g=>'Encore '+g+' % pour réussir',readyAvg:n=>n===1?'Dernier examen':'Moyenne des '+n+' derniers examens',readyNeed:'Réussite à 80 %',weakest:'Le plus faible',accShort:a=>'Précision '+a+' %',exitAgain:'Revenez encore en arrière pour quitter l’application',practiceTitle:'S’entraîner par section',advanced:'Options avancées',twiceWrong:'Ratée deux fois',progress:'Ma progression',progSub:'Vos résultats aux examens blancs et où vous concentrer.',progEmpty:'Terminez un examen blanc pour voir votre progression ici.',kExams:'Examens',kPassed:'Réussis',kAvg5:'Moyenne des 5 derniers',kBest:'Meilleur score',trendTitle:'Vos derniers scores',trendNote:n=>n+' derniers examens • ligne pointillée = seuil de 80 %',secTitle:'Précision par section',weakTip:(c,a)=>'Votre section la plus faible : '+c+' ('+a+' %). Concentrez-vous dessus.',practiceWeak:c=>'S’entraîner : '+c,histTitle:'Historique des examens',clearHist:'Effacer l’historique',backup:'Sauvegarde',backupHelp:'Enregistrez vos erreurs, favoris et résultats dans un fichier, puis restaurez-les sur un autre appareil ou après avoir vidé le navigateur.',backupSave:'Enregistrer une sauvegarde',backupLoad:'Restaurer depuis un fichier',backupDone:'Sauvegarde enregistrée',backupBad:'Ce fichier n’est pas une sauvegarde valide',restoreTitle:'Restaurer la sauvegarde ?',restoreText:'Votre progression actuelle sera remplacée par celle du fichier.',restoreYes:'Restaurer'});
 
 Object.assign(T.ar,{pdfSec:'ملفات PDF',orgPdf:'الدليل المنظَّم',orgNote:'مرتّب في 3 أقسام مع تمييز الإجابة • 42 صفحة',origPdf:'الملف الأصلي',origNote:'كتيّب الدراسة كما هو • 32 صفحة',openPdf:'فتح'});
 Object.assign(T.en,{pdfSec:'PDF files',orgPdf:'Organized guide',orgNote:'Sorted into 3 sections, answers highlighted • 45 pages',origPdf:'Original file',origNote:'The study manual as it is • 35 pages',openPdf:'Open'});
@@ -564,7 +611,7 @@ const FSZ={phone:[.85,.88,.92,.96,1,1.06,1.12,1.18,1.25],wide:[.9,.98,1.06,1.13,
 const fsZoom=v=>(wide()?FSZ.wide:FSZ.phone)[v-1];
 addEventListener('resize',()=>{const z=String(fsZoom(fsLevel())),r=document.documentElement;if(r.style.zoom!==z){r.style.zoom=z;r.style.setProperty('--z',z)}});
 mq.addEventListener&&mq.addEventListener('change',()=>{if(ap.mode==='system')applyAppearance()});
-const APP_VERSION='1.3.1';
+const APP_VERSION='1.4.0';
 const SECT=['Law','Safety','Signs'],SEC_PER_Q=30,DEF={Law:10,Safety:10,Signs:10,rep:30,prev:true,prevN:9,dup:false,dupN:3,veh:'car',ord:'sec',so:['Law','Safety','Signs']};
 let S={list:[],i:0,ok:0,bad:0,wrong:[],ans:{},shuffle:true,mode:'practice',need:24,deadline:0,maxI:0,timeUp:false,unans:0,un:[]};
 let screen='home',lastPct=0,armed=false,tt,armT,tmr=null;
@@ -731,24 +778,35 @@ function stopTimer(){clearInterval(tmr);tmr=null}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tmr)tick()});
 
 /* ---------- home ---------- */
+function secAcc(){const s={};SECT.forEach(c=>s[c]=[0,0]);hist.forEach(h=>SECT.forEach(c=>{if(h.sec&&h.sec[c]){s[c][0]+=h.sec[c][0];s[c][1]+=h.sec[c][1]}}));const r={};SECT.forEach(c=>r[c]=s[c][1]?Math.round(s[c][0]/s[c][1]*100):null);return r}
+const CEDAR='<svg class="cedar" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--brand)"/><path fill="var(--brand-ink)" d="M16 5l4.5 5h-2.2l4.7 5h-2.6l5.1 5.6H6.5L11.6 15H9l4.7-5h-2.2zM14.6 21h2.8v5.5h-2.8z"/></svg>';
 function home(){
   screen='home';app.className='';stopTimer();closeAll();popEntry();
-  const tot=examTotal();
-  app.innerHTML=`<div class="brandk" dir="ltr"><span>961</span>Drive</div>`+hdr(t().title,`<button class="ib" id="gear" type="button" aria-label="${t().settings}">${ic('gear')}</button>`)+
-  `<p class="sub">${t().sub}</p>
+  const tot=examTotal(),last=hist.slice(-3),rd=last.length?Math.round(last.reduce((a,h)=>a+pctOf(h),0)/last.length):null,
+    ok=rd!==null&&rd>=80,acc=secAcc(),withD=SECT.filter(c=>acc[c]!==null),weak=withD.length>1?withD.slice().sort((a,b)=>acc[a]-acc[b])[0]:null,
+    R=34,C=2*Math.PI*R,dash=rd===null?0:C*rd/100;
+  app.innerHTML=`<div class="htop"><div class="brand2" dir="ltr">${CEDAR}<span><b>961<i>Drive</i></b><h1 dir="${L==='ar'?'rtl':'ltr'}">${t().title}</h1></span></div><button class="ib" id="gear" type="button" aria-label="${t().settings}">${ic('gear')}</button></div>
   <div class="sect first">${t().secStats}</div>
-  <div class="stats"><button class="stat bd" id="wrongBtn" type="button">${ic('alert')}<b>${nWrong()}</b><span>${t().tab}</span></button>
-  <button class="stat st" id="favBtn" type="button">${ic('star','f')}<b>${favCount()}</b><span>${t().favorites}</span></button>
-  <button class="stat pg" id="progBtn" type="button">${ic('chart')}<b>${hist.length?pctOf(hist[hist.length-1])+'%':'—'}</b><span>${t().progress}</span></button></div>
+  <button class="rdy rcard" id="progBtn" type="button" aria-label="${t().progress}">
+    <span class="ring ${ok?'ok':''}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${R}" class="rt"/>${rd===null?'':`<circle cx="40" cy="40" r="${R}" class="rf" style="stroke-dasharray:${dash} ${C}"/>`}</svg><b>${rd===null?'—':rd+'%'}</b></span>
+    <span class="rtx"><small>${t().readyTitle}</small><b>${rd===null?t().readyNone:ok?t().readyOk:t().readyGap(80-rd)}</b><em>${rd===null?t().readyNeed:t().readyAvg(last.length)+' • '+t().readyNeed}</em></span>
+    ${ic(L==='ar'?'back':'fwd','chev')}
+  </button>
+  <div class="quick q2">
+    <button class="qk bd" id="wrongBtn" type="button">${ic('alert')}<span>${t().tab}</span><b>${nWrong()}</b></button>
+    <button class="qk st" id="favBtn" type="button">${ic('star','f')}<span>${t().favorites}</span><b>${favCount()}</b></button>
+  </div>
   <div class="sect">${t().secExam}</div>
-  <section class="exc"><div class="exh"><span class="tile">${ic('exam')}</span><span><b>${isOfficial()?t().offShort:t().customExam}</b><small class="exs">${ic(EX.veh,'vi')}<span>${t().veh[EX.veh]} • ${EX.ord==='sec'?EX.so.map(x=>t().cats[x]).join(L==='ar'?' ← ':' → '):t().ordMix}</span></small></span></div>
-  ${tot?`<div class="pills"><span class="pill">${ic('All')}${t().qn(tot)}</span><span class="pill">${ic('clock')}${t().mins(examSecs(tot))}</span><span class="pill">${ic('check')}${t().passPill(passNeed(tot)+'/'+tot)}</span>${EX.dup?`<span class="pill">${ic('redo')}${t().dupPill2(Math.min(EX.dupN,dupMax()))}</span>`:''}</div>`:`<p class="note">${t().pickOne}</p>`}
-  <div class="exb"><button class="pri" id="examBtn" type="button" ${tot?'':'disabled'}>${ic('play','f')}${t().officialExam}</button><button class="sq" id="exCust" type="button" aria-label="${t().customize}" title="${t().customize}">${ic('tune')}</button></div></section>
+  <section class="hero">
+    <div class="exh"><span class="tile">${ic('exam')}</span><span><b>${isOfficial()?t().offShort:t().customExam}</b><small class="exs">${ic(EX.veh,'vi')}<span>${t().veh[EX.veh]} • ${EX.ord==='sec'?EX.so.map(x=>t().cats[x]).join(L==='ar'?' ← ':' → '):t().ordMix}</span></small></span></div>
+    ${tot?`<div class="pills"><span class="pill">${ic('All')}${t().qn(tot)}</span><span class="pill">${ic('clock')}${t().mins(examSecs(tot))}</span><span class="pill">${ic('check')}${t().passPill(passNeed(tot)+'/'+tot)}</span>${EX.dup?`<span class="pill">${ic('redo')}${t().dupPill2(Math.min(EX.dupN,dupMax()))}</span>`:''}</div>`:`<p class="note">${t().pickOne}</p>`}
+    <div class="exb"><button class="pri" id="examBtn" type="button" ${tot?'':'disabled'}>${ic('play','f')}${t().officialExam}</button><button class="sq" id="exCust" type="button" aria-label="${t().customize}" title="${t().customize}">${ic('tune')}</button></div>
+  </section>
   <div class="sect">${t().secLearn}</div>
   <button class="lescard" id="lesBtn" type="button"><span class="tile">${ic('book')}</span><span class="nm"><b>${t().lessons}</b><small>${t().lessonsHome}</small></span>${ic(L==='ar'?'back':'fwd','chev')}</button>
   <div class="sect">${t().practiceTitle}</div>
   ${vehSeg(PV,'pv')}
-  <div class="menu">${['Law','Safety','Signs','All'].map(c=>`<button class="card" data-c="${c}" type="button"><span class="tile">${ic(c)}</span><span><b>${t().cats[c]}</b><small class="pc">${t().qn(pool(c,PV).length)}</small></span></button>`).join('')}</div>
+  <div class="menu">${['Law','Safety','Signs','All'].map(c=>{const a=c==='All'?null:acc[c];return `<button class="card" data-c="${c}" type="button"><span class="ctop"><span class="tile">${ic(c)}</span>${c===weak?`<span class="wk">${t().weakest}</span>`:''}</span><span><b>${t().cats[c]}</b><small class="pc">${t().qn(pool(c,PV).length)}</small></span>${a!==null?`<span class="cbar"><i style="--w:${a}%" class="${barLv(a)}"></i></span><small class="cacc">${t().accShort(a)}</small>`:''}</button>`}).join('')}</div>
   <label class="row"><span>${t().shuffle}</span><span class="tg"><input type="checkbox" id="sh" ${S.shuffle?'checked':''}><i></i></span></label>
 `;
   enter();window.scrollTo(0,0);
