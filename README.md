@@ -77,9 +77,7 @@ For a signed build, open the `android` directory in Android Studio. Choose **Bui
 
 ## Credits and rights
 
-**Created by [Jay](https://github.com/jayysaadeh07)**, a Digital Media student from Lebanon 🇱🇧
-
-Jay designed and developed 961Drive with assistance from Anthropic’s [Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5).
+961Drive was designed and developed with assistance from Anthropic’s [Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5).
 
 Built with Capacitor 8 and Java. Screenshots show the web interface at phone size.
 
