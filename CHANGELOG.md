@@ -4,6 +4,17 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## Unreleased
 
+## 1.8.4 — 2026-10-08
+
+**GitHub edition** — Replaced Dubai with Tajawal in the interface and widgets. Split study data into separate JavaScript files and prepared a signed Android release.
+
+- The home screen and the calendar now count in months and days: “5 months and 10 days until your exam” instead of “161 days”, using real calendar months. Prefer days only? Turn off “Count in months and days” in Settings.
+- New “Countdown” widget: only the time left until your exam and its date, in months and days or days only, following Settings. No date yet? Tap it to pick one.
+- Calendar: the previous, current and next month sit side by side and follow your finger exactly, and the sheet never changes height. Bigger arrows, the month button keeps one size while the name slides smoothly with the month, smoother zoom between the day, month and year pages, and tapping a faded day takes you to its month. Pull the calendar up and the year and month pages get big too, each showing how far away it is.
+- Share picture preview: two buttons, a green “Passed” and a red “Failed”. The first time you see your latest exam of that kind, then a random one on every tap. Before your first exam it shows random example scores, and empty exams don’t count.
+- Sheets: pulling up past full screen now has a soft stretch, and pulling down from full screen takes them back to normal size instead of closing.
+- Better Arabic for big numbers (“100 يوم”, “103 أيام”).
+
 ## 1.8.3 — 2026-10-05
 
 - Keyboard: the time sheet now sits right on top of the keyboard — no cut-off top, no floating sheet after closing it, no grey flash. Closing the keyboard takes you back to the clock with what you typed.
