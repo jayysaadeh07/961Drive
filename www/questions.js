@@ -133,11 +133,11 @@ const DATA = [
       "q": "If a car approaches from the other direction while your high beam is on, you should:",
       "opts": [
         {
-          "t": "Turn off lights",
+          "t": "Turn off your lights",
           "ok": false
         },
         {
-          "t": "Switch between high and low beam repetitively",
+          "t": "Switch between high and low beam repeatedly",
           "ok": false
         },
         {
@@ -460,7 +460,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Everyday prior to driving the vehicle, the driver should:",
+      "q": "Every day, before driving the vehicle, the driver should:",
       "opts": [
         {
           "t": "Listen to the weather forecast",
@@ -471,7 +471,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Should not perform any routine checks as long as the engine is running",
+          "t": "Not perform any routine checks as long as the engine is running",
           "ok": false
         }
       ]
@@ -573,7 +573,7 @@ const DATA = [
       "q": "The driver and passengers should fasten their seat belt:",
       "opts": [
         {
-          "t": "After a minute from setting off",
+          "t": "One minute after setting off",
           "ok": false
         },
         {
@@ -625,10 +625,10 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "The purpose of the head rest is",
+      "q": "The purpose of the headrest is:",
       "opts": [
         {
-          "t": "To protect the neck in a rear end collision",
+          "t": "To protect the neck in a rear-end collision",
           "ok": true
         },
         {
@@ -683,7 +683,7 @@ const DATA = [
       "q": "The driver’s ability to focus is impaired during driving due to:",
       "opts": [
         {
-          "t": "Having an abundance in energy",
+          "t": "Having plenty of energy",
           "ok": false
         },
         {
@@ -746,7 +746,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Both positive and negative way",
+          "t": "Both positive and negative ways",
           "ok": false
         }
       ]
@@ -790,7 +790,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "The first advice for a driver that consumed some alcohol is to:",
+      "q": "The first advice for a driver who has consumed some alcohol is to:",
       "opts": [
         {
           "t": "Drive at low speeds",
@@ -801,7 +801,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Not to be bothered",
+          "t": "Not worry about it",
           "ok": false
         }
       ]
@@ -1021,7 +1021,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "With good spirits",
+          "t": "In good spirits",
           "ok": false
         }
       ]
@@ -1233,7 +1233,7 @@ const DATA = [
       "q": "The biggest threat that vehicles parked on the right-side pavement pose to drivers passing close to them is:",
       "opts": [
         {
-          "t": "Pedestrians, and children, appearing suddenly from between these parked vehicles",
+          "t": "Pedestrians and children appearing suddenly from between these parked vehicles",
           "ok": true
         },
         {
@@ -1288,7 +1288,7 @@ const DATA = [
       "q": "The threat that vehicles parked on the right-side pavement bring to drivers passing close to them is:",
       "opts": [
         {
-          "t": "The alarm that would go off as the drivers cross next to these vehicles",
+          "t": "The alarm that could go off as drivers pass next to these vehicles",
           "ok": false
         },
         {
@@ -1505,18 +1505,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "One of the benefits of ABS in modern vehicles when strong braking is applied, is:",
+      "q": "One of the benefits of ABS in modern vehicles when strong braking is applied is:",
       "opts": [
         {
-          "t": "Preventing brakes from locking-up and allows the driver to maintain steering control of the vehicle",
+          "t": "Preventing the brakes from locking up, which allows the driver to keep steering control of the vehicle",
           "ok": true
         },
         {
-          "t": "Preventing brakes locking-up only",
+          "t": "Only preventing the brakes from locking up",
           "ok": false
         },
         {
-          "t": "Not preventing brakes locking-up and not helping the driver maintain steering control of the vehicle",
+          "t": "Neither preventing the brakes from locking up nor helping the driver keep steering control of the vehicle",
           "ok": false
         }
       ]
@@ -1560,7 +1560,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "If your vehicle is beginning to lose traction on a slippery surface, you should spontaneously:",
+      "q": "If your vehicle is beginning to lose traction on a slippery surface, you should immediately:",
       "opts": [
         {
           "t": "Increase your speed",
@@ -1673,7 +1673,7 @@ const DATA = [
       "q": "When the vehicle in front immediately takes off the moment a red light turns green, you should:",
       "opts": [
         {
-          "t": "Take off immediately after it and fast",
+          "t": "Quickly take off right after it",
           "ok": false
         },
         {
@@ -1736,7 +1736,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Provide right of way",
+          "t": "Yield the right of way",
           "ok": true
         }
       ]
@@ -1787,7 +1787,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Not absolutely necessary",
+          "t": "It is not absolutely necessary",
           "ok": false
         },
         {
@@ -1835,7 +1835,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "If your vehicle suddenly malfunctions while driving on a highway, you should",
+      "q": "If your vehicle suddenly malfunctions while driving on a highway, you should:",
       "opts": [
         {
           "t": "Leave the highway from the nearest exit",
@@ -1956,7 +1956,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Are not entitled to transport passengers",
+          "t": "No passengers are allowed at all",
           "ok": false
         }
       ]
@@ -2011,7 +2011,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Trailer brake is released and its legs lowered are lowered to the ground",
+          "t": "Trailer brake is released and its legs are lowered to the ground",
           "ok": false
         }
       ]
@@ -2168,15 +2168,15 @@ const DATA = [
       "q": "When uncoupling the trailer from the tractor, the driver must select a place:",
       "opts": [
         {
-          "t": "With a plane area and soft ground",
+          "t": "With flat, soft ground",
           "ok": true
         },
         {
-          "t": "With an incline and solid ground",
+          "t": "With sloped, solid ground",
           "ok": false
         },
         {
-          "t": "With an incline and soft ground",
+          "t": "With sloped, soft ground",
           "ok": false
         }
       ]
@@ -2550,14 +2550,14 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "In order to avoid your heavy vehicle’s rear left wheels from crossing the center line as you negotiate a left hand turn, you should:",
+      "q": "To prevent your heavy vehicle’s rear left wheels from crossing the center line as you make a left turn, you should:",
       "opts": [
         {
-          "t": "Take the extreme left at the turn",
+          "t": "Keep to the far left at the turn",
           "ok": false
         },
         {
-          "t": "Take the right a bit at the turn",
+          "t": "Keep slightly to the right at the turn",
           "ok": true
         },
         {
@@ -2605,10 +2605,10 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "In order to avoid your heavy vehicle’s rear right wheels from skidding off the road as you negotiate a right hand turn, you should:",
+      "q": "To prevent your heavy vehicle’s rear right wheels from going off the road as you make a right turn, you should:",
       "opts": [
         {
-          "t": "Take to the right at the turn",
+          "t": "Keep to the right at the turn",
           "ok": false
         },
         {
@@ -2770,7 +2770,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Using the main brakes of your heavy vehicle continuously when driving downhill for long disables the brakes due of:",
+      "q": "Using the main brakes of your heavy vehicle continuously on a long downhill drive makes them fail because of:",
       "opts": [
         {
           "t": "Slope steepness",
@@ -2781,7 +2781,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Break oil pressure",
+          "t": "Brake fluid pressure",
           "ok": false
         }
       ]
@@ -2891,7 +2891,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Avoid engine pressure build-up",
+          "t": "Avoid overloading the engine",
           "ok": true
         }
       ]
@@ -3052,7 +3052,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "You should keep an eye on the driver behind you",
+          "t": "Keep an eye on the driver behind you",
           "ok": false
         }
       ]
@@ -3107,7 +3107,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Is a forum for drivers get to know one another",
+          "t": "Is a way for drivers to get to know one another",
           "ok": false
         }
       ]
@@ -3151,7 +3151,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "As a safety driving rule and whenever possible, the driver should avoid:",
+      "q": "As a safe-driving rule and whenever possible, the driver should avoid:",
       "opts": [
         {
           "t": "Washing his vehicle frequently",
@@ -3209,15 +3209,15 @@ const DATA = [
       "q": "By law, the driver should yield the right of way to:",
       "opts": [
         {
-          "t": "For women drivers",
+          "t": "Women drivers",
           "ok": false
         },
         {
-          "t": "Speeding vehicle",
+          "t": "Speeding vehicles",
           "ok": false
         },
         {
-          "t": "Bus Schools flashing their hazard lights",
+          "t": "School buses flashing their hazard lights",
           "ok": true
         }
       ]
@@ -3323,7 +3323,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Doesn’t matter as long as it doesn’t hinder traffic",
+          "t": "It doesn’t matter, as long as it doesn’t block traffic",
           "ok": false
         },
         {
@@ -3433,11 +3433,11 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Slows down his reactions during driving and causes him a slight loss of memory",
+          "t": "Slows down the driver’s reactions and causes slight memory loss",
           "ok": true
         },
         {
-          "t": "Helps him to be alert",
+          "t": "Helps the driver stay alert",
           "ok": false
         }
       ]
@@ -3598,7 +3598,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Endangers driver’s life as well as the lives of others",
+          "t": "Endangers the driver’s life as well as the lives of others",
           "ok": true
         },
         {
@@ -3814,15 +3814,15 @@ const DATA = [
       "q": "When you are about to overtake another vehicle, you should:",
       "opts": [
         {
-          "t": "Never depend on that vehicle’s driver hand gestures",
+          "t": "Never rely on the other driver’s hand signals",
           "ok": true
         },
         {
-          "t": "Check the signals od the driver behind you",
+          "t": "Check the signals of the driver behind you",
           "ok": false
         },
         {
-          "t": "Rely on that vehicle light signals",
+          "t": "Rely on that vehicle’s light signals",
           "ok": false
         }
       ]
@@ -3932,7 +3932,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "From driving assistant",
+          "t": "From an assistant guiding him",
           "ok": true
         }
       ]
@@ -4034,7 +4034,7 @@ const DATA = [
       "q": "The motorcyclist can protect himself by:",
       "opts": [
         {
-          "t": "Ensure that there is insurance on the motorcycle",
+          "t": "Making sure the motorcycle is insured",
           "ok": false
         },
         {
@@ -4144,7 +4144,7 @@ const DATA = [
       "q": "Motorcycle gloves protect:",
       "opts": [
         {
-          "t": "Better control of steering in slopes",
+          "t": "Steering control on slopes",
           "ok": false
         },
         {
@@ -4251,7 +4251,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "The spine protective suit protect:",
+      "q": "The spine protector protects:",
       "opts": [
         {
           "t": "The chest and abdomen from heat and cold",
@@ -4313,7 +4313,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Eyes from rain, wind sand, and insects",
+          "t": "Eyes from rain, wind, sand, and insects",
           "ok": true
         },
         {
@@ -4368,7 +4368,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "From fatal head injuries",
+          "t": "The head from fatal injuries",
           "ok": true
         },
         {
@@ -4478,7 +4478,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Give the motorcyclist legal protection",
+          "t": "Gives the motorcyclist legal protection",
           "ok": false
         },
         {
@@ -4592,7 +4592,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Make squeaking noise with his brakes",
+          "t": "Make his brakes squeak",
           "ok": false
         }
       ]
@@ -4639,7 +4639,7 @@ const DATA = [
       "q": "If the motorcycle is equipped with a hydraulic brake system, then the driver should periodically:",
       "opts": [
         {
-          "t": "Check the level of brake line",
+          "t": "Check the brake lines",
           "ok": false
         },
         {
@@ -4911,7 +4911,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "For motorcycles to avoid skidding while severe braking, the motorcycle should be:",
+      "q": "To avoid skidding when braking hard, the motorcycle should be:",
       "opts": [
         {
           "t": "At an intersection",
@@ -4922,7 +4922,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "In a straight direction",
+          "t": "Moving in a straight line",
           "ok": true
         }
       ]
@@ -4966,7 +4966,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Two causes for a motorcycle to skid on the road:",
+      "q": "Two causes of a motorcycle skidding on the road:",
       "opts": [
         {
           "t": "Low speed and low gear",
@@ -5079,7 +5079,7 @@ const DATA = [
       "q": "When the motorcycle vibrates in motion, it is often due to:",
       "opts": [
         {
-          "t": "Uneven rotation of a least one wheel or one tire",
+          "t": "Uneven rotation of at least one wheel or one tire",
           "ok": true
         },
         {
@@ -5131,7 +5131,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "One of the main causes for motorcycle crash is the presence of:",
+      "q": "One of the main causes of motorcycle crashes is:",
       "opts": [
         {
           "t": "Oil and pebbles on the road surface",
@@ -5241,7 +5241,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When you overtake with your motorcycle a vehicle from the left side, you should always remember that this vehicle may:",
+      "q": "When you overtake a vehicle on its left with your motorcycle, always remember that this vehicle may:",
       "opts": [
         {
           "t": "Decrease its speed gradually",
@@ -5406,7 +5406,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When you drive your motorcycle with an intentionally emptied exhaust system producing a very loud noisy sound, it:",
+      "q": "When you ride your motorcycle with the muffler intentionally removed, making a very loud noise, it:",
       "opts": [
         {
           "t": "Is legal",
@@ -5523,11 +5523,11 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Savings up to 50% in fuel and money",
+          "t": "Savings of up to 50% on fuel and money",
           "ok": false
         },
         {
-          "t": "Lower insurance cost",
+          "t": "Lower insurance costs",
           "ok": false
         }
       ]
@@ -5629,7 +5629,7 @@ const DATA = [
       "q": "What are the social responsibility benefits of eco-driving?",
       "opts": [
         {
-          "t": "Avoids stress while driving",
+          "t": "Reduces stress while driving",
           "ok": false
         },
         {
@@ -5681,7 +5681,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "What instrument should be used to monitor your speed on high- ways?",
+      "q": "What instrument should be used to monitor your speed on highways?",
       "opts": [
         {
           "t": "Cruise control",
@@ -5743,7 +5743,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "50 km/h - 80 km/h",
+          "t": "50 km/h – 80 km/h",
           "ok": true
         },
         {
@@ -5956,7 +5956,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "By how much is fuel consumption reduced when you change the oil and oil filterd regularly?",
+      "q": "By how much is fuel consumption reduced when you change the oil and oil filter regularly?",
       "opts": [
         {
           "t": "1% to 2%",
@@ -6066,7 +6066,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "How do you ensure long-lasting tyres?",
+      "q": "How do you ensure long-lasting tires?",
       "opts": [
         {
           "t": "Change the tires each year",
@@ -6124,11 +6124,11 @@ const DATA = [
       "q": "What is the benefit of cleaning your air filters regularly?",
       "opts": [
         {
-          "t": "Improved engine performance by 6 to 11%",
+          "t": "Improves engine performance by 6 to 11%",
           "ok": false
         },
         {
-          "t": "Reduce air pollution",
+          "t": "Reduces air pollution",
           "ok": false
         },
         {
@@ -6183,7 +6183,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Put it on neutral",
+          "t": "Put it in neutral",
           "ok": false
         },
         {
@@ -6238,7 +6238,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Change the engine’s water regularly",
+          "t": "Change the engine coolant regularly",
           "ok": false
         },
         {
@@ -6289,15 +6289,15 @@ const DATA = [
       "q": "What should you always check after filling your fuel tank?",
       "opts": [
         {
-          "t": "Car temperature is stable",
+          "t": "The car temperature is stable",
           "ok": false
         },
         {
-          "t": "Fuel tank cap is securely closed",
+          "t": "The fuel tank cap is securely closed",
           "ok": true
         },
         {
-          "t": "Fuel tank cap is open",
+          "t": "The fuel tank cap is open",
           "ok": false
         }
       ]
@@ -6344,7 +6344,7 @@ const DATA = [
       "q": "Why is it preferable to park in the shade?",
       "opts": [
         {
-          "t": "Reduces the pressure on the air conditioner",
+          "t": "Reduces the load on the air conditioner",
           "ok": false
         },
         {
@@ -6399,15 +6399,15 @@ const DATA = [
       "q": "By how much does the frequent use of air conditioning increase fuel consumption?",
       "opts": [
         {
-          "t": "0.2",
+          "t": "20%",
           "ok": false
         },
         {
-          "t": "0.3",
+          "t": "30%",
           "ok": false
         },
         {
-          "t": "0.1",
+          "t": "10%",
           "ok": true
         }
       ]
@@ -6451,14 +6451,14 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Which of the following reduces fuel consumption? (select all that applies)",
+      "q": "Which of the following reduces fuel consumption? (select all that apply)",
       "opts": [
         {
-          "t": "Traveling Light",
+          "t": "Traveling light",
           "ok": true
         },
         {
-          "t": "Driving at random speed",
+          "t": "Driving at random speeds",
           "ok": false
         },
         {
@@ -6509,15 +6509,15 @@ const DATA = [
       "q": "What is eco-friendly driving?",
       "opts": [
         {
-          "t": "Eco-Friendly Driving is the efficient use of fuel in road transportation through easy, smart, and socially responsible driving practices that help cut fuel consumption and reduce air pollution from land transportation.",
+          "t": "Eco-friendly driving is the efficient use of fuel in road transportation through easy, smart, and socially responsible driving practices that help cut fuel consumption and reduce air pollution from land transportation.",
           "ok": true
         },
         {
-          "t": "Eco-Friendly Driving is the efficient use of fuel in road transportation through easy, smart, and socially responsible driving practices that help increase fuel consumption and air pollution from land transportation.",
+          "t": "Eco-friendly driving is the efficient use of fuel in road transportation through easy, smart, and socially responsible driving practices that help increase fuel consumption and air pollution from land transportation.",
           "ok": false
         },
         {
-          "t": "Eco-Friendly Driving is the efficient use of lighting in driving through a simple method and smart water consumption",
+          "t": "Eco-friendly driving is the efficient use of lighting in driving through a simple method and smart water consumption",
           "ok": false
         }
       ]
@@ -6902,7 +6902,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Caution, students or school",
+          "t": "Caution, school or students",
           "ok": true
         }
       ]
@@ -7389,7 +7389,7 @@ const DATA = [
       "q": "",
       "opts": [
         {
-          "t": "Caution, cycles crossing",
+          "t": "Caution, cyclists crossing",
           "ok": true
         },
         {
@@ -7397,7 +7397,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "No entry for bikes",
+          "t": "No entry for bicycles",
           "ok": false
         }
       ]
@@ -7668,7 +7668,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Caution, electrical signs",
+          "t": "Caution, traffic lights ahead",
           "ok": true
         },
         {
@@ -7939,7 +7939,7 @@ const DATA = [
       "q": "",
       "opts": [
         {
-          "t": "One lane road",
+          "t": "One-lane road",
           "ok": false
         },
         {
@@ -7994,7 +7994,7 @@ const DATA = [
       "q": "",
       "opts": [
         {
-          "t": "One Lane road",
+          "t": "One-lane road",
           "ok": false
         },
         {
@@ -8159,7 +8159,7 @@ const DATA = [
       "q": "",
       "opts": [
         {
-          "t": "Upper speed limit: 30 km/hour",
+          "t": "Upper speed limit: 30 km/h",
           "ok": true
         },
         {
@@ -8167,7 +8167,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Lower Speed limit: 80 km/hour",
+          "t": "Lower speed limit: 80 km/h",
           "ok": false
         }
       ]
@@ -8383,7 +8383,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Caution, Lane reserved for pedestrians",
+          "t": "Caution, lane reserved for pedestrians",
           "ok": false
         },
         {
@@ -8489,11 +8489,11 @@ const DATA = [
       "q": "",
       "opts": [
         {
-          "t": "Cycles crossing",
+          "t": "Cyclists crossing",
           "ok": false
         },
         {
-          "t": "Motorbikes Lane",
+          "t": "Motorbike lane",
           "ok": false
         },
         {
@@ -8544,7 +8544,7 @@ const DATA = [
       "q": "",
       "opts": [
         {
-          "t": "Not entry for trolleys",
+          "t": "No entry for trolleys",
           "ok": true
         },
         {
@@ -8654,7 +8654,7 @@ const DATA = [
       "q": "",
       "opts": [
         {
-          "t": "No entry to trucks exceeding 2.3m in height",
+          "t": "No entry to trucks exceeding 2.3 m in height",
           "ok": false
         },
         {
@@ -8662,7 +8662,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "No entry to cars exceeding 2.3m in width",
+          "t": "No entry to cars exceeding 2.3 m in width",
           "ok": true
         }
       ]
@@ -8768,11 +8768,11 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "No entry to trucks exceeding 10m in height",
+          "t": "No entry to trucks exceeding 10 m in height",
           "ok": true
         },
         {
-          "t": "Cargo cannot exceed 10m",
+          "t": "Cargo cannot exceed 10 m",
           "ok": false
         }
       ]
@@ -8819,7 +8819,7 @@ const DATA = [
       "q": "",
       "opts": [
         {
-          "t": "No entry to trucks exceeding 7m in height",
+          "t": "No entry to trucks exceeding 7 m in height",
           "ok": false
         },
         {
@@ -8874,7 +8874,7 @@ const DATA = [
       "q": "",
       "opts": [
         {
-          "t": "Start of restriction signs",
+          "t": "Start of restrictions",
           "ok": false
         },
         {
@@ -8882,7 +8882,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "End of restriction sign",
+          "t": "End of all restrictions",
           "ok": true
         }
       ]
@@ -9373,7 +9373,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Vehicle can only turn right",
+          "t": "Vehicles can only turn right",
           "ok": false
         },
         {
@@ -9813,11 +9813,11 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "No entry for trucks carrying Hazardous Material",
+          "t": "No entry for trucks carrying hazardous materials",
           "ok": false
         },
         {
-          "t": "Not entry to trailer trucks",
+          "t": "No entry to trailer trucks",
           "ok": true
         }
       ]
@@ -9982,7 +9982,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Caution, two lane road",
+          "t": "Caution, two-lane road",
           "ok": false
         }
       ]
@@ -10363,11 +10363,11 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Mandatory upper speed",
+          "t": "Mandatory maximum speed",
           "ok": false
         },
         {
-          "t": "Mandatory lower speed",
+          "t": "Mandatory minimum speed",
           "ok": true
         }
       ]
@@ -10422,7 +10422,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "End of mandatory lower speed",
+          "t": "End of mandatory minimum speed",
           "ok": true
         }
       ]
@@ -10473,11 +10473,11 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Tyre chains must be removed",
+          "t": "Tire chains must be removed",
           "ok": false
         },
         {
-          "t": "Vehicles equipped with metal chains only",
+          "t": "Only vehicles fitted with snow chains",
           "ok": true
         }
       ]
@@ -10579,7 +10579,7 @@ const DATA = [
       "q": "",
       "opts": [
         {
-          "t": "End of pedestrian Lane",
+          "t": "End of pedestrian lane",
           "ok": true
         },
         {
@@ -10587,7 +10587,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Upper ground pedestrian crossing",
+          "t": "Pedestrian bridge",
           "ok": false
         }
       ]
@@ -10634,7 +10634,7 @@ const DATA = [
       "q": "",
       "opts": [
         {
-          "t": "Bicycles track",
+          "t": "Bicycle track",
           "ok": true
         },
         {
@@ -10697,7 +10697,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Cannot turn left",
+          "t": "You cannot turn left",
           "ok": true
         }
       ]
@@ -10748,7 +10748,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Two- lane road connected to a bridge",
+          "t": "Two-lane road connected to a bridge",
           "ok": false
         },
         {
@@ -10913,7 +10913,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Merger with a freeway ahead",
+          "t": "Merging with a freeway ahead",
           "ok": false
         },
         {
@@ -11404,7 +11404,7 @@ const DATA = [
       "q": "",
       "opts": [
         {
-          "t": "Internet Center",
+          "t": "Internet center",
           "ok": false
         },
         {
@@ -11459,7 +11459,7 @@ const DATA = [
       "q": "",
       "opts": [
         {
-          "t": "Municipality police",
+          "t": "Municipal police",
           "ok": true
         },
         {
@@ -11467,7 +11467,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Fire Brigade",
+          "t": "Fire brigade",
           "ok": false
         }
       ]
@@ -11632,7 +11632,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Repair Center",
+          "t": "Repair center",
           "ok": false
         }
       ]
@@ -11793,7 +11793,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Repair Center",
+          "t": "Repair center",
           "ok": false
         },
         {
@@ -11903,11 +11903,11 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Help Center",
+          "t": "Help center",
           "ok": false
         },
         {
-          "t": "Camping & camping cars zone",
+          "t": "Camping & camper van zone",
           "ok": true
         }
       ]
@@ -11958,7 +11958,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Reduce Speed",
+          "t": "Reduce speed",
           "ok": false
         },
         {
@@ -12009,7 +12009,7 @@ const DATA = [
       "q": "",
       "opts": [
         {
-          "t": "Reduce Speed",
+          "t": "Reduce speed",
           "ok": true
         },
         {
@@ -12068,11 +12068,11 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Caution, road Bumps ahead",
+          "t": "Caution, road bumps ahead",
           "ok": true
         },
         {
-          "t": "Caution, uneven roads ahead",
+          "t": "Caution, uneven road ahead",
           "ok": false
         }
       ]
@@ -12116,14 +12116,14 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "If the road is divided into two lanes with solid lines or other lane separator, the driver:",
+      "q": "If the road is divided into two lanes with solid lines or another lane separator, the driver:",
       "opts": [
         {
           "t": "Should travel in the opposite direction",
           "ok": false
         },
         {
-          "t": "Should cross these lines and drive on it",
+          "t": "Should cross these lines and drive on them",
           "ok": false
         },
         {
@@ -12226,7 +12226,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "If the Lane is marked with o solid line and o broken line, which one of the following statements is correct?",
+      "q": "If the lane is marked with a solid line and a broken line, which of the following statements is correct?",
       "opts": [
         {
           "t": "The driver may change lanes if the broken line is to the left",
@@ -12288,11 +12288,11 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "To put anything that obstructs the use of the pavement",
+          "t": "To place anything that obstructs the use of the pavement",
           "ok": false
         },
         {
-          "t": "To be used by pedestrians, children trolleys, the sick, and the disabled",
+          "t": "To be used by pedestrians, baby strollers, the sick, and the disabled",
           "ok": true
         }
       ]
@@ -12339,7 +12339,7 @@ const DATA = [
       "q": "When drastically changing speed or direction, the driver should:",
       "opts": [
         {
-          "t": "Check there is no danger, and give appropriate signals to other road users",
+          "t": "Check that there is no danger, and give appropriate signals to other road users",
           "ok": true
         },
         {
@@ -12453,11 +12453,11 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "The left, when another vehicle is heading towards him way from the opposite direction",
+          "t": "The left, when another vehicle is heading towards him from the opposite direction",
           "ok": false
         },
         {
-          "t": "The right, when another vehicle is heading towards him way from the opposite direction",
+          "t": "The right, when another vehicle is heading towards him from the opposite direction",
           "ok": true
         }
       ]
@@ -12501,14 +12501,14 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Drivers are strictly prohibited to:",
+      "q": "It is strictly prohibited for drivers to:",
       "opts": [
         {
-          "t": "Travel on the right side of the road when another vehicle is heading towards him from the opposite direction",
+          "t": "Travel on the right side of the road when another vehicle is heading towards them from the opposite direction",
           "ok": false
         },
         {
-          "t": "Overtake traveling military or police motorcades, or other processions",
+          "t": "Overtake moving military or police motorcades, or other processions",
           "ok": true
         },
         {
@@ -12556,7 +12556,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Drivers are strictly prohibited to:",
+      "q": "It is strictly prohibited for drivers to:",
       "opts": [
         {
           "t": "Move slowly on the left side of the road",
@@ -12567,7 +12567,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Drive in neutral with the intention to drive the vehicle solely through downforce",
+          "t": "Drive in neutral, letting the vehicle roll downhill by gravity alone",
           "ok": true
         }
       ]
@@ -12611,10 +12611,10 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Drivers are strictly prohibited to:",
+      "q": "It is strictly prohibited for drivers to:",
       "opts": [
         {
-          "t": "Check there is no danger before overtaking",
+          "t": "Check that there is no danger before overtaking",
           "ok": false
         },
         {
@@ -12666,10 +12666,10 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Drivers are strictly prohibited to:",
+      "q": "It is strictly prohibited for drivers to:",
       "opts": [
         {
-          "t": "Check there is no danger before overtaking",
+          "t": "Check that there is no danger before overtaking",
           "ok": false
         },
         {
@@ -12677,7 +12677,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Travel in other than the designated direction",
+          "t": "Travel in any direction other than the designated one",
           "ok": true
         }
       ]
@@ -12721,14 +12721,14 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Drivers are strictly prohibited to:",
+      "q": "It is strictly prohibited for drivers to:",
       "opts": [
         {
           "t": "Travel on the right side of the road",
           "ok": false
         },
         {
-          "t": "Check there is no danger before overtaking",
+          "t": "Check that there is no danger before overtaking",
           "ok": false
         },
         {
@@ -12779,15 +12779,15 @@ const DATA = [
       "q": "The driver:",
       "opts": [
         {
-          "t": "Should reduce his speed or stop completely when the conditions surrounding him dictate so, especially when visibility is really bad",
+          "t": "Reduce his speed or stop completely when the surrounding conditions require it, especially when visibility is very poor",
           "ok": true
         },
         {
-          "t": "Should not take into consideration the condition of the road or the traffic density",
+          "t": "Ignore the condition of the road and the traffic density",
           "ok": false
         },
         {
-          "t": "Should increase his speed when visibility is low",
+          "t": "Increase his speed when visibility is low",
           "ok": false
         }
       ]
@@ -12886,18 +12886,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When a driver is passing a vehicle, the driver should:",
+      "q": "When meeting an oncoming vehicle, the driver should:",
       "opts": [
         {
           "t": "Keep to the middle if it is a single lane road",
           "ok": false
         },
         {
-          "t": "Keep to the left side of the road as much as possible with other road users around",
+          "t": "Keep to the left side of the road as much as possible, given the other road users around",
           "ok": false
         },
         {
-          "t": "Keep to the right side of the road as much as possible with other road users around",
+          "t": "Keep to the right side of the road as much as possible, given the other road users around",
           "ok": true
         }
       ]
@@ -12944,15 +12944,15 @@ const DATA = [
       "q": "Before overtaking, the driver should:",
       "opts": [
         {
-          "t": "Should not take into consideration driving decorum when in populated areas",
+          "t": "Ignore driving etiquette when in populated areas",
           "ok": false
         },
         {
-          "t": "Overtake, even if the driver behind have have already initiated a similar overtake",
+          "t": "Overtake, even if the driver behind has already started a similar overtake",
           "ok": false
         },
         {
-          "t": "Check that drivers behind him have not initiated a similar overtake",
+          "t": "Check that drivers behind him have not started a similar overtake",
           "ok": true
         }
       ]
@@ -13003,7 +13003,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Not alert the driver that he is about to overtake",
+          "t": "Not alert the driver he is about to overtake",
           "ok": false
         },
         {
@@ -13058,11 +13058,11 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Use the left side of the road, even if it inconveniences drivers traveling on the opposite direction",
+          "t": "Use the left side of the road, even if it inconveniences drivers traveling in the opposite direction",
           "ok": false
         },
         {
-          "t": "Use the left side of the road without inconveniencing drivers traveling on the opposite direction",
+          "t": "Use the left side of the road without inconveniencing drivers traveling in the opposite direction",
           "ok": true
         }
       ]
@@ -13117,7 +13117,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "On roads that accommodate more than two lanes, provided that the driver’s movement between lanes does not inconvenience or put other road users at risk",
+          "t": "On roads with more than two lanes, provided that the driver’s movement between lanes does not inconvenience other road users or put them at risk",
           "ok": true
         }
       ]
@@ -13168,7 +13168,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "If the road is broken into multiple lanes with broken lines",
+          "t": "If the road is divided into multiple lanes with broken lines",
           "ok": false
         },
         {
@@ -13274,7 +13274,7 @@ const DATA = [
       "q": "It is prohibited to overtake:",
       "opts": [
         {
-          "t": "In case vehicles have stopped because of a traffic obstruction or a sign to do so",
+          "t": "When vehicles have stopped because of a traffic obstruction or a sign telling them to",
           "ok": true
         },
         {
@@ -13329,15 +13329,15 @@ const DATA = [
       "q": "It is prohibited to overtake:",
       "opts": [
         {
-          "t": "When the width of the road make for a very easy and safe overtake",
+          "t": "When the width of the road makes for a very easy and safe overtake",
           "ok": false
         },
         {
-          "t": "If the road is broken into multiple lanes with broken lines",
+          "t": "If the road is divided into multiple lanes with broken lines",
           "ok": false
         },
         {
-          "t": "At the top edge of ascents, when there is not enough visibility ahead, and when the left side of the road will be clear after the takeover",
+          "t": "At the top of hills, when there is not enough visibility ahead, and when the left side of the road will be clear after the overtake",
           "ok": true
         }
       ]
@@ -13381,18 +13381,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "If a police car, ambulance, or fire truck gives a signal of approaching, other road users should:",
+      "q": "If a police car, ambulance, or fire truck signals that it is approaching, other road users should:",
       "opts": [
         {
-          "t": "Increase their speed so as to ease the movement of such vehicle",
+          "t": "Increase their speed to ease the movement of the vehicle",
           "ok": false
         },
         {
-          "t": "Reduce their speed, and if need be, stop or move aside so as to ease the movement of such vehicle",
+          "t": "Reduce their speed and, if needed, stop or move aside to ease the movement of the vehicle",
           "ok": true
         },
         {
-          "t": "Stop immediately where they are so as to ease the movement of such vehicle",
+          "t": "Stop immediately where they are to ease the movement of the vehicle",
           "ok": false
         }
       ]
@@ -13439,11 +13439,11 @@ const DATA = [
       "q": "It is prohibited to overtake:",
       "opts": [
         {
-          "t": "If the road is broken into multiple lanes with broken lines",
+          "t": "If the road is divided into multiple lanes with broken lines",
           "ok": false
         },
         {
-          "t": "On narrow or steep mountain road",
+          "t": "On narrow or steep mountain roads",
           "ok": true
         },
         {
@@ -13494,7 +13494,7 @@ const DATA = [
       "q": "On approaching an intersection, the driver should:",
       "opts": [
         {
-          "t": "Keep moving without checking first that the road is clear",
+          "t": "Keep moving without first checking that the road is clear",
           "ok": false
         },
         {
@@ -13546,7 +13546,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "A driver who is about to leave the road he is on to another road on the right should:",
+      "q": "A driver who is about to turn off onto another road on the right should:",
       "opts": [
         {
           "t": "Tilt a little to the left but remain on the road",
@@ -13601,18 +13601,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "A driver who is about to leave the road he is on to another road on the left should:",
+      "q": "A driver who is about to turn off onto another road on the left should:",
       "opts": [
         {
-          "t": "Keep to the middle, without tilting left or right",
+          "t": "Keep to the middle, without moving left or right",
           "ok": false
         },
         {
-          "t": "Tilt a little to the right but remain on the road",
+          "t": "Move slightly to the right but stay on the road",
           "ok": false
         },
         {
-          "t": "Tilt a little to the left but remain on the road",
+          "t": "Move slightly to the left but stay on the road",
           "ok": true
         }
       ]
@@ -13656,18 +13656,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When the driver is about to leave on road and get on another one, the driver should:",
+      "q": "When the driver is about to leave one road and get onto another, the driver should:",
       "opts": [
         {
-          "t": "Make the turn with moderate speed, after having checked that it is possible to do so without inconveniencing or putting others at risk",
+          "t": "Make the turn at a moderate speed, after checking that it can be done without inconveniencing others or putting them at risk",
           "ok": true
         },
         {
-          "t": "Tilt slowly to the right",
+          "t": "Move slowly to the right",
           "ok": false
         },
         {
-          "t": "Make the appropriate turn with utmost speed so as not to inconvenience others",
+          "t": "Make the turn as fast as possible so as not to inconvenience others",
           "ok": false
         }
       ]
@@ -13711,7 +13711,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "It is best to keep a \"safe Distance\":",
+      "q": "It is best to keep a \"safe distance\":",
       "opts": [
         {
           "t": "From all sides of the vehicle",
@@ -13722,7 +13722,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "From the front and the end sides only",
+          "t": "From the front and the back only",
           "ok": false
         }
       ]
@@ -13766,18 +13766,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "It is important to allow a \"safe distance\" because",
+      "q": "It is important to allow a \"safe distance\" because:",
       "opts": [
         {
           "t": "It gives other vehicles a chance to enter the lane",
           "ok": false
         },
         {
-          "t": "It prevents distraction with other vehicles",
+          "t": "It prevents distraction by other vehicles",
           "ok": false
         },
         {
-          "t": "It gives drivers the time to react to what happens",
+          "t": "It gives drivers time to react to what happens",
           "ok": true
         }
       ]
@@ -13824,7 +13824,7 @@ const DATA = [
       "q": "A solid green light at the intersection means:",
       "opts": [
         {
-          "t": "You should stop and check traffic in the other direction before you carry on",
+          "t": "You should stop and check traffic in the other direction before you continue",
           "ok": false
         },
         {
@@ -13832,7 +13832,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "You can cross the intersection if it is possible",
+          "t": "You can cross the intersection if it is safe to do so",
           "ok": true
         }
       ]
@@ -13879,15 +13879,15 @@ const DATA = [
       "q": "A flashing yellow light means:",
       "opts": [
         {
-          "t": "You can carry on if the road is clear",
+          "t": "You can continue if the road is clear",
           "ok": false
         },
         {
-          "t": "You should stop and carry on only when the road is clear",
+          "t": "You should stop and continue only when the road is clear",
           "ok": false
         },
         {
-          "t": "Reduce your speed and carry on cautiously",
+          "t": "Reduce your speed and continue cautiously",
           "ok": true
         }
       ]
@@ -13931,7 +13931,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "A yellow light on the intersection means:",
+      "q": "A yellow light at the intersection means:",
       "opts": [
         {
           "t": "Stop",
@@ -13986,10 +13986,10 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "If you have a flat tyre while you’re traveling:",
+      "q": "If you get a flat tire while you’re driving:",
       "opts": [
         {
-          "t": "Press on the brakes to slow down, and pull off the road",
+          "t": "Press the brakes to slow down, and pull off the road",
           "ok": false
         },
         {
@@ -13997,7 +13997,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Let the steering wheel take the reigns",
+          "t": "Let go of the steering wheel",
           "ok": false
         }
       ]
@@ -14041,7 +14041,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "If the lights of the vehicle traveling on the opposite direction are bothering you, you should:",
+      "q": "If the lights of a vehicle traveling in the opposite direction are bothering you, you should:",
       "opts": [
         {
           "t": "Look towards the middle of the road",
@@ -14206,14 +14206,14 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "If a vehicle is pressing behind you, and you are on the left lane on a freeway, you should:",
+      "q": "If a vehicle is close behind you while you are in the left lane on a freeway, you should:",
       "opts": [
         {
           "t": "Speed up",
           "ok": false
         },
         {
-          "t": "Press the brakes intermittently to drive the other vehicle to move away",
+          "t": "Tap the brakes repeatedly to make the other vehicle back off",
           "ok": false
         },
         {
@@ -14261,7 +14261,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "If your brakes stops working while you are on the road, you should:",
+      "q": "If your brakes stop working while you are on the road, you should:",
       "opts": [
         {
           "t": "Turn off the engine",
@@ -14272,7 +14272,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Quickly press on the brakes with high frequency",
+          "t": "Pump the brakes quickly and repeatedly",
           "ok": true
         }
       ]
@@ -14323,7 +14323,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Drive below the upper speed limit so as to accommodate road conditions",
+          "t": "Drive below the upper speed limit to suit the road conditions",
           "ok": true
         },
         {
@@ -14378,7 +14378,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Where there are other cars in front",
+          "t": "When there are other cars in front",
           "ok": false
         },
         {
@@ -14429,7 +14429,7 @@ const DATA = [
       "q": "Pavements are intended:",
       "opts": [
         {
-          "t": "To be used by pedestrians, children trolleys, by the sick and the disabled",
+          "t": "To be used by pedestrians, baby strollers, the sick, and the disabled",
           "ok": true
         },
         {
@@ -14481,7 +14481,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Rear brake lights alert other drivers that you are:",
+      "q": "Rear brake lights tell other drivers that you are:",
       "opts": [
         {
           "t": "Entering a bend",
@@ -14536,7 +14536,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "On a four-way intersection, the vehicle that goes first is:",
+      "q": "At a four-way intersection, the vehicle that goes first is:",
       "opts": [
         {
           "t": "The vehicle that arrived first and already entered the intersection",
@@ -14649,15 +14649,15 @@ const DATA = [
       "q": "When you are sharing the road with a truck, it would be good to remember that trucks:",
       "opts": [
         {
-          "t": "Require a smaller turning radius",
+          "t": "Need a smaller turning radius",
           "ok": false
         },
         {
-          "t": "Require less time to overtake in descents",
+          "t": "Need less time to overtake on descents",
           "ok": false
         },
         {
-          "t": "Need a bigger safe distance with other vehicles to be able to stop",
+          "t": "Need a bigger safe distance from other vehicles to be able to stop",
           "ok": true
         }
       ]
@@ -14708,7 +14708,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Carry on on the same lane",
+          "t": "Stay in the same lane",
           "ok": false
         },
         {
@@ -14756,7 +14756,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "You can refrain from taking the drug or alcohol test:",
+      "q": "You can refuse to take the drug or alcohol test:",
       "opts": [
         {
           "t": "In emergency cases",
@@ -14767,7 +14767,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "No, you cannot in any case it may be",
+          "t": "You cannot refuse in any case",
           "ok": true
         }
       ]
@@ -14811,7 +14811,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When driving in the fog, you should turn on the:",
+      "q": "When driving in fog, you should turn on the:",
       "opts": [
         {
           "t": "Hazard lights, and/or high beam",
@@ -14866,10 +14866,10 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When overtaking on a multiple- lane highway:",
+      "q": "When overtaking on a multi-lane highway:",
       "opts": [
         {
-          "t": "Make sure there is enough gap in the lane you want to move to",
+          "t": "Make sure there is a big enough gap in the lane you want to move into",
           "ok": true
         },
         {
@@ -14983,7 +14983,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Stop and wait until the police gets to the intersection",
+          "t": "Stop and wait until the police arrive at the intersection",
           "ok": false
         },
         {
@@ -15086,18 +15086,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "if you are moving behind a motorcycle, you should:",
+      "q": "If you are driving behind a motorcycle, you should:",
       "opts": [
         {
           "t": "Allow the motorcycle to use half the lane",
           "ok": false
         },
         {
-          "t": "Overtake the motorbike on the same lane",
+          "t": "Overtake the motorcycle in the same lane",
           "ok": false
         },
         {
-          "t": "Allow the motorbike to use the entire width of the lane",
+          "t": "Allow the motorcycle to use the entire width of the lane",
           "ok": true
         }
       ]
@@ -15141,10 +15141,10 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "If two drivers are approaching an intersection from opposite directions",
+      "q": "If two drivers are approaching an intersection from opposite directions:",
       "opts": [
         {
-          "t": "Each will go on his way without giving priority to the other",
+          "t": "Each goes his own way without giving priority to the other",
           "ok": false
         },
         {
@@ -15196,18 +15196,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Before overtaking, entering a curve, or being overtaken, you should",
+      "q": "Before overtaking, entering a curve, or being overtaken, you should:",
       "opts": [
         {
           "t": "Reduce your speed, give a signal to other drivers, and check the mirrors",
           "ok": false
         },
         {
-          "t": "Reduce your speed, give a signal as you take the other lane",
+          "t": "Reduce your speed and give a signal as you move into the other lane",
           "ok": false
         },
         {
-          "t": "Slow down, give enough signal to other road users, and check the mirrors and the blind spots",
+          "t": "Slow down, give enough warning to other road users, and check the mirrors and the blind spots",
           "ok": true
         }
       ]
@@ -15313,7 +15313,7 @@ const DATA = [
           "ok": true
         },
         {
-          "t": "Whomever goes faster and reachs first",
+          "t": "Whoever is faster and arrives first",
           "ok": false
         },
         {
@@ -15364,7 +15364,7 @@ const DATA = [
       "q": "Ice forms quickly on roads that:",
       "opts": [
         {
-          "t": "Are plane",
+          "t": "Are flat",
           "ok": false
         },
         {
@@ -15416,10 +15416,10 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Drivers are strictly prohibited to:",
+      "q": "It is strictly prohibited for drivers to:",
       "opts": [
         {
-          "t": "Check there is no danger before overtaking",
+          "t": "Check that there is no danger before overtaking",
           "ok": false
         },
         {
@@ -15427,7 +15427,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Travel in other than the designated direction",
+          "t": "Travel in any direction other than the designated one",
           "ok": true
         }
       ]
@@ -15471,14 +15471,14 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Drivers are strictly prohibited to:",
+      "q": "It is strictly prohibited for drivers to:",
       "opts": [
         {
           "t": "Wash their vehicles on the highway",
           "ok": true
         },
         {
-          "t": "Check there is no danger before overtaking",
+          "t": "Check that there is no danger before overtaking",
           "ok": false
         },
         {
@@ -15526,18 +15526,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Drivers are strictly prohibited to:",
+      "q": "It is strictly prohibited for drivers to:",
       "opts": [
         {
           "t": "Travel in the designated direction",
           "ok": false
         },
         {
-          "t": "Make a U-turn on the high way",
+          "t": "Make a U-turn on the highway",
           "ok": true
         },
         {
-          "t": "Check there is no danger before overtaking",
+          "t": "Check that there is no danger before overtaking",
           "ok": false
         }
       ]
@@ -15581,18 +15581,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Common logic dictates that you should not:",
+      "q": "Common sense says that you should not:",
       "opts": [
         {
-          "t": "Go beyond the upper speed limit of 80 km/hour",
+          "t": "Go above the upper speed limit of 80 km/h",
           "ok": false
         },
         {
-          "t": "Go beyond the indicated speed limit",
+          "t": "Go above the posted speed limit",
           "ok": false
         },
         {
-          "t": "Go faster than what is appropriate to the road you are traveling on",
+          "t": "Go faster than what is appropriate for the road you are traveling on",
           "ok": true
         }
       ]
@@ -15636,18 +15636,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "You can exit the road to overtake another vehicle",
+      "q": "You can leave the road to overtake another vehicle:",
       "opts": [
         {
           "t": "If the vehicle in front is turning left",
           "ok": false
         },
         {
-          "t": "If the road or pedestrian lane can accommodate you vehicle",
+          "t": "If the road shoulder or sidewalk can fit your vehicle",
           "ok": false
         },
         {
-          "t": "No, you cannot in any case it may be",
+          "t": "You cannot in any case",
           "ok": true
         }
       ]
@@ -15691,7 +15691,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "You can carry on on a yellow light if you are:",
+      "q": "You may continue through a yellow light if you are:",
       "opts": [
         {
           "t": "Already in the intersection",
@@ -15746,14 +15746,14 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Drivers are strictly prohibited to:",
+      "q": "It is strictly prohibited for drivers to:",
       "opts": [
         {
-          "t": "Check there is no danger before overtaking",
+          "t": "Check that there is no danger before overtaking",
           "ok": false
         },
         {
-          "t": "Repair vehicles on the freeway, except in extreme situations",
+          "t": "Repair vehicles on the freeway, except in emergencies",
           "ok": true
         },
         {
@@ -15801,7 +15801,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "The driver should keep to the extreme right:",
+      "q": "The driver should keep to the far right:",
       "opts": [
         {
           "t": "When the driver is traveling below traffic speed",
@@ -15856,7 +15856,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Drivers who have had their driver’s license for more than three years, should not drive under the influence of alcohol where the level of alcohol in their blood exceeds:",
+      "q": "Drivers who have had their driver’s license for more than three years must not drive when the level of alcohol in their blood exceeds:",
       "opts": [
         {
           "t": "0.3 grams/liter",
@@ -15977,7 +15977,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Use both hands to drive, and answer the call using bluetooth technology",
+          "t": "Use both hands to drive, and answer calls using Bluetooth",
           "ok": false
         }
       ]
@@ -16021,18 +16021,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Where there is no speed limit signs, the upper speed limit on the freeway is:",
+      "q": "Where there are no speed limit signs, the upper speed limit on the freeway is:",
       "opts": [
         {
-          "t": "80 km/hour",
+          "t": "80 km/h",
           "ok": false
         },
         {
-          "t": "100 km/hour",
+          "t": "100 km/h",
           "ok": true
         },
         {
-          "t": "120 km/hour",
+          "t": "120 km/h",
           "ok": false
         }
       ]
@@ -16076,18 +16076,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Where there is no speed limit signs, the upper speed limit outside populated areas is:",
+      "q": "Where there are no speed limit signs, the upper speed limit outside populated areas is:",
       "opts": [
         {
-          "t": "50 km/hour",
+          "t": "50 km/h",
           "ok": false
         },
         {
-          "t": "60 km/hour",
+          "t": "60 km/h",
           "ok": false
         },
         {
-          "t": "70 km/hour",
+          "t": "70 km/h",
           "ok": true
         }
       ]
@@ -16131,18 +16131,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Where there is no speed limit signs, the upper speed limit inside populated areas is:",
+      "q": "Where there are no speed limit signs, the upper speed limit inside populated areas is:",
       "opts": [
         {
-          "t": "60 km/hour",
+          "t": "60 km/h",
           "ok": false
         },
         {
-          "t": "40 km/hour",
+          "t": "40 km/h",
           "ok": false
         },
         {
-          "t": "50 km/hour",
+          "t": "50 km/h",
           "ok": true
         }
       ]
@@ -16186,7 +16186,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "You can reverse on the freeway if the exist is near, provided you do not go faster than:",
+      "q": "You can reverse on the freeway if the exit is near, provided you do not go further than:",
       "opts": [
         {
           "t": "You cannot reverse at all",
@@ -16241,7 +16241,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "On a normal road, you place the warning triangle in front or behind the vehicle, depending on the direction of traffic, at the following distance from the vehicle:",
+      "q": "On a normal road, you place the warning triangle in front of or behind the vehicle, depending on the direction of traffic, at the following distance from the vehicle:",
       "opts": [
         {
           "t": "20 meters",
@@ -16296,7 +16296,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "On the freeway, you place the warning triangle in front or behind the vehicle, depending on the direction of traffic, at the following distance from the vehicle:",
+      "q": "On the freeway, you place the warning triangle in front of or behind the vehicle, depending on the direction of traffic, at the following distance from the vehicle:",
       "opts": [
         {
           "t": "60 meters",
@@ -16351,14 +16351,14 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When the driver causes an accident, and even if damages are material damages only:",
+      "q": "When the driver causes an accident, even if the damage is only material:",
       "opts": [
         {
           "t": "The driver has the right to flee the scene and avoid responsibility",
           "ok": false
         },
         {
-          "t": "The driver should carry on driving",
+          "t": "The driver should keep driving",
           "ok": false
         },
         {
@@ -16406,7 +16406,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "If the brake lights are down:",
+      "q": "If the brake lights are not working:",
       "opts": [
         {
           "t": "The car may be impounded",
@@ -16461,18 +16461,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "The shelf life of tyres does not exceed:",
+      "q": "The lifespan of tires does not exceed:",
       "opts": [
         {
-          "t": "4 years from manufacturing date or 1.6 mm thread thickness, whichever comes first",
+          "t": "4 years from the manufacturing date or 1.6 mm tread depth, whichever comes first",
           "ok": false
         },
         {
-          "t": "5 years from manufacturing date or 1.6 mm thread thickness, whichever comes last",
+          "t": "5 years from the manufacturing date or 1.6 mm tread depth, whichever comes last",
           "ok": false
         },
         {
-          "t": "6 years from manufacturing date or 1.6 mm thread thickness, whichever comes first",
+          "t": "6 years from the manufacturing date or 1.6 mm tread depth, whichever comes first",
           "ok": true
         }
       ]
@@ -16523,11 +16523,11 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "Cross the green light quickly",
+          "t": "Cross on the green light quickly",
           "ok": false
         },
         {
-          "t": "Refrain from crossing the green light if it would obstruct traffic",
+          "t": "Not cross on the green light if it would obstruct traffic",
           "ok": true
         }
       ]
@@ -16681,7 +16681,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Vehicles of all types cannot be fitted in the front with lights other than:",
+      "q": "Vehicles of all types cannot be fitted at the front with lights other than:",
       "opts": [
         {
           "t": "Blue or yellow",
@@ -16736,7 +16736,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "If the road is divided into two lanes with a yellow line, the driver should, in normal traffic situation:",
+      "q": "If the road is divided into two lanes by a yellow line, in normal traffic the driver should:",
       "opts": [
         {
           "t": "Use the middle lane",
@@ -16794,15 +16794,15 @@ const DATA = [
       "q": "If the lane is marked with a solid yellow line and a broken yellow line:",
       "opts": [
         {
-          "t": "The driver can change lane if the solid line is to the right, and cannot change lane if the broken line is to the right",
+          "t": "The driver can change lanes if the solid line is to the right, and cannot change lanes if the broken line is to the right",
           "ok": false
         },
         {
-          "t": "The driver cannot change lane if the solid or broken line is to the right",
+          "t": "The driver cannot change lanes if the solid or broken line is to the right",
           "ok": false
         },
         {
-          "t": "The driver can change lane if the broken line is to the right, and cannot change lane if the solid line is to the right",
+          "t": "The driver can change lanes if the broken line is to the right, and cannot change lanes if the solid line is to the right",
           "ok": true
         }
       ]
@@ -16904,7 +16904,7 @@ const DATA = [
       "q": "In steep descents, the right of way goes to:",
       "opts": [
         {
-          "t": "vehicles moving downwards",
+          "t": "Vehicles moving downwards",
           "ok": false
         },
         {
@@ -17011,7 +17011,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "In entering a roundabout, the right of way is for:",
+      "q": "When entering a roundabout, the right of way goes to:",
       "opts": [
         {
           "t": "The vehicle on the left",
@@ -17069,15 +17069,15 @@ const DATA = [
       "q": "Overtaking is not allowed in:",
       "opts": [
         {
-          "t": "Multiple lane tunnels",
+          "t": "Multi-lane tunnels",
           "ok": false
         },
         {
-          "t": "Double lane tunnels",
+          "t": "Two-lane tunnels",
           "ok": false
         },
         {
-          "t": "Single lane tunnels",
+          "t": "Single-lane tunnels",
           "ok": true
         }
       ]
@@ -17124,7 +17124,7 @@ const DATA = [
       "q": "In case of road works, the driver should:",
       "opts": [
         {
-          "t": "Turn on his vehicle lights",
+          "t": "Turn on his vehicle’s lights",
           "ok": false
         },
         {
@@ -17176,7 +17176,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Children below the age of five should be seated:",
+      "q": "Children under the age of five should be seated:",
       "opts": [
         {
           "t": "In their parents’ laps",
@@ -17231,7 +17231,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When vehicles are still approaching an intersection, the right of way is always for the driver coming from:",
+      "q": "When vehicles are approaching an intersection, the right of way always goes to the driver coming from:",
       "opts": [
         {
           "t": "Inside the intersection",
@@ -17289,15 +17289,15 @@ const DATA = [
       "q": "When overtaking a motorbike, the driver should keep a side distance of no less than:",
       "opts": [
         {
-          "t": "75 CM",
+          "t": "75 cm",
           "ok": true
         },
         {
-          "t": "65 CM",
+          "t": "65 cm",
           "ok": false
         },
         {
-          "t": "70 CM",
+          "t": "70 cm",
           "ok": false
         }
       ]
@@ -17344,15 +17344,15 @@ const DATA = [
       "q": "When overtaking another vehicle, the driver should keep a side distance of no less than:",
       "opts": [
         {
-          "t": "50 CM",
+          "t": "50 cm",
           "ok": true
         },
         {
-          "t": "45 CM",
+          "t": "45 cm",
           "ok": false
         },
         {
-          "t": "60 CM",
+          "t": "60 cm",
           "ok": false
         }
       ]
@@ -17396,18 +17396,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Drivers are prohibited to obstruct traffic by:",
+      "q": "Drivers are prohibited from obstructing traffic by:",
       "opts": [
         {
           "t": "Stopping slowly",
           "ok": false
         },
         {
-          "t": "Travelling below the lower speed limit",
+          "t": "Traveling below the lower speed limit",
           "ok": false
         },
         {
-          "t": "Stopping suddenly without a valid reason to do so",
+          "t": "Stopping suddenly without a valid reason",
           "ok": true
         }
       ]
@@ -17451,7 +17451,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When you meet head-on with another vehicle on a two-way road, who should reverse?",
+      "q": "When you meet another vehicle head-on on a two-way road, who should reverse?",
       "opts": [
         {
           "t": "A group of vehicles for a single vehicle",
@@ -17506,7 +17506,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Who has the right of way on a three forked road?",
+      "q": "Who has the right of way at a three-way fork?",
       "opts": [
         {
           "t": "The driver who proceeds cautiously",
@@ -17517,7 +17517,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "The driver who is on the straight lane",
+          "t": "The driver who is going straight",
           "ok": true
         }
       ]
@@ -17561,18 +17561,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When you see on the freeway a sign that indicates that there is a road diversion or that the lane you are on will lead you to another direction, all drivers wishing to exist the lane should:",
+      "q": "When you see a sign on the freeway indicating a road diversion, or that your lane will take you in another direction, drivers wishing to leave the lane should:",
       "opts": [
         {
-          "t": "Swerve very quickly to the lane that will take them to the desired direction to avoid obstructing traffic",
+          "t": "Swerve very quickly into the lane that will take them in the desired direction to avoid obstructing traffic",
           "ok": false
         },
         {
-          "t": "Swerve immediately left or right to the lane that will take them to the desired direction to avoid obstructing traffic",
+          "t": "Swerve immediately left or right into the lane that will take them in the desired direction to avoid obstructing traffic",
           "ok": false
         },
         {
-          "t": "Swerve gradually left or right to the lane that will take them to the desired direction",
+          "t": "Move gradually left or right into the lane that will take them in the desired direction",
           "ok": true
         }
       ]
@@ -17671,7 +17671,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When the traffic policeman lifts his hand vertically, it means:",
+      "q": "When the traffic police officer raises his hand vertically, it means:",
       "opts": [
         {
           "t": "You have to slow down",
@@ -17682,7 +17682,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "\"Careful and stop\" to all road users",
+          "t": "\"Attention, stop\" to all road users",
           "ok": true
         }
       ]
@@ -17726,18 +17726,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When the traffic policeman’s both hands are stretched horizontally, it means:",
+      "q": "When the traffic police officer stretches both arms out horizontally, it means:",
       "opts": [
         {
-          "t": "\"Stop\" -- for all road users coming from directions that cross with the stretched hands directions",
+          "t": "\"Stop\" for all road users coming from directions that cross the direction of the outstretched arms",
           "ok": true
         },
         {
-          "t": "\"Slow down\" -- for all road users coming from directions that cross with the stretched hands directions",
+          "t": "\"Slow down\" for all road users coming from directions that cross the direction of the outstretched arms",
           "ok": false
         },
         {
-          "t": "\"Make Way\" -- for all road users coming from directions that cross with the stretched hands directions",
+          "t": "\"Make way\" for all road users coming from directions that cross the direction of the outstretched arms",
           "ok": false
         }
       ]
@@ -17781,18 +17781,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Every vehicle should be fitted with",
+      "q": "Every vehicle should be fitted with:",
       "opts": [
         {
-          "t": "Two registration plates with the vehicle number, at the front and back sides of the vehicles",
+          "t": "Two registration plates with the vehicle number, at the front and back of the vehicle",
           "ok": true
         },
         {
-          "t": "A registration plate at the back side of the vehicle",
+          "t": "One registration plate at the back of the vehicle",
           "ok": false
         },
         {
-          "t": "Two registration plates with the vehicle number, at front or back side of the vehicles",
+          "t": "Two registration plates with the vehicle number, at the front or back of the vehicle",
           "ok": false
         }
       ]
@@ -17836,7 +17836,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Up until the age of 50, the driver should renew his driving license, every",
+      "q": "Until the age of 50, the driver should renew his driving license every:",
       "opts": [
         {
           "t": "20 years",
@@ -17891,7 +17891,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Warning sounds can be used only:",
+      "q": "The horn can be used only:",
       "opts": [
         {
           "t": "To alert other drivers that they should move quickly",
@@ -17902,7 +17902,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "To alarm other road users so as to avoid accidents",
+          "t": "To warn other road users in order to avoid accidents",
           "ok": true
         }
       ]
@@ -17946,18 +17946,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "In case there is no sign that indicates which side of the vehicle should be used to step out of the vehicle",
+      "q": "If there is no sign indicating which side of the vehicle to step out from:",
       "opts": [
         {
-          "t": "The passenger should step out from the side that is easier for his movement and that he deems appropriate",
+          "t": "The passenger should step out from whichever side is easier and he deems appropriate",
           "ok": false
         },
         {
-          "t": "The passenger should step in and out of the vehicle from the door that is on the same side of traffic",
+          "t": "The passenger should get in and out of the vehicle by the door on the traffic side",
           "ok": false
         },
         {
-          "t": "The passenger should step in and out of the vehicle from the door that is on the other side of traffic",
+          "t": "The passenger should get in and out of the vehicle by the door away from traffic",
           "ok": true
         }
       ]
@@ -18001,7 +18001,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When the driver waives his hand up and down, it means:",
+      "q": "When the driver waves his hand up and down, it means:",
       "opts": [
         {
           "t": "Car breakdown",
@@ -18056,7 +18056,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When the driver stretches his hand horizontally, it means the driver is:",
+      "q": "When the driver stretches his arm out horizontally, it means the driver is:",
       "opts": [
         {
           "t": "Reversing",
@@ -18111,7 +18111,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When the driver stretches his hand vertically, it means:",
+      "q": "When the driver raises his arm vertically, it means:",
       "opts": [
         {
           "t": "Stop",
@@ -18169,7 +18169,7 @@ const DATA = [
       "q": "Vehicles turning right can cross a red light provided:",
       "opts": [
         {
-          "t": "They stop at the traffic light, make sure they can cross without putting pedestrians and vehicles at risk",
+          "t": "They stop at the traffic light and make sure they can cross without putting pedestrians and vehicles at risk",
           "ok": true
         },
         {
@@ -18232,7 +18232,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "The driver can change lanes, provided he makes sure there is enough gap in the other lane",
+          "t": "The driver can change lanes, provided he makes sure there is a big enough gap in the other lane",
           "ok": false
         }
       ]
@@ -18331,18 +18331,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "It is strictly prohibited to throw stuff from the vehicle as this would:",
+      "q": "It is strictly prohibited to throw things from the vehicle because this would:",
       "opts": [
         {
           "t": "Cause road markings to fade away",
           "ok": false
         },
         {
-          "t": "Cause accidents, and clog water drainage system",
+          "t": "Cause accidents and clog the water drainage system",
           "ok": true
         },
         {
-          "t": "Obstruct policemen",
+          "t": "Obstruct police officers",
           "ok": false
         }
       ]
@@ -18389,7 +18389,7 @@ const DATA = [
       "q": "What is the difference between yellow lines and white lines when they are in the middle of the road?",
       "opts": [
         {
-          "t": "Yellow lines are used on road sides only, whereas white lines are used to mark vehicle lanes",
+          "t": "Yellow lines are used on the road edges only, whereas white lines are used to mark vehicle lanes",
           "ok": false
         },
         {
@@ -18397,7 +18397,7 @@ const DATA = [
           "ok": false
         },
         {
-          "t": "White lines demarcate lanes that go in the same direction, yellow lines are demarcate lanes that go in opposite directions",
+          "t": "White lines separate lanes going in the same direction, yellow lines separate lanes going in opposite directions",
           "ok": true
         }
       ]
@@ -18441,7 +18441,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Drivers cannot stop and park within a distance of _____ from the top edge of ascent, curb, intersection, roundabout, and traffic light",
+      "q": "Drivers cannot stop or park within _____ of the top of a hill, a curb, an intersection, a roundabout, or a traffic light:",
       "opts": [
         {
           "t": "50 meters",
@@ -18496,18 +18496,18 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Drivers are strictly prohibited to:",
+      "q": "It is strictly prohibited for drivers to:",
       "opts": [
         {
-          "t": "Transport expired bottles or cans o alcohol",
+          "t": "Transport expired bottles or cans of alcohol",
           "ok": false
         },
         {
-          "t": "Transport in their vehicles bottles or cans of alcohol that have the manufacturer seal",
+          "t": "Transport sealed bottles or cans of alcohol in their vehicles",
           "ok": false
         },
         {
-          "t": "Transport in their vehicles unsealed bottles or cans of alcohol",
+          "t": "Transport unsealed bottles or cans of alcohol in their vehicles",
           "ok": true
         }
       ]
@@ -18606,7 +18606,7 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "Drivers are strictly prohibited to:",
+      "q": "It is strictly prohibited for drivers to:",
       "opts": [
         {
           "t": "Travel on white lines",
@@ -18661,10 +18661,10 @@ const DATA = [
       ]
     },
     "en": {
-      "q": "When filling up your car with gas, you should:",
+      "q": "When filling your car with fuel, you should:",
       "opts": [
         {
-          "t": "Not care as it does not pose any threat",
+          "t": "Not worry, as it poses no threat",
           "ok": false
         },
         {

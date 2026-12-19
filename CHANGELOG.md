@@ -4,6 +4,16 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## Unreleased
 
+## 1.6.0 — 2026-10-04
+
+- Exam history: every exam with its score, time and accuracy per section, a Passed / Not passed filter, and share or delete for each exam.
+- Exam details page: your answers question by question (wrong in red, correct in green) and a button to retry the wrong ones. Answers are available for new exams only.
+- “Select all that apply” questions: you can now pick one or more answers and submit; it counts as correct only if you pick exactly the right answers.
+- New exam setup option: “Allow pausing”. When off, the timer keeps running even if you leave the app, just like the real exam.
+- Redesigned settings: clearer cards, a reminder switch with Morning / Afternoon / Evening times, and side-by-side backup buttons.
+- The Progress page shows your last 3 exams with a button to open the full history.
+- Fixed spelling and grammar in the English questions, and the direction of % in Arabic text.
+
 ## 1.5.1 — 2026-10-03
 
 - Reminders fixed: a dedicated high-priority notification channel, a “Send a test reminder” button, and a line showing when the next reminder is.
