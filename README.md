@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="961Drive app icon" width="160" />
+
 # 961Drive
 
-Study for the Lebanese driving licence theory test in **العربية · English · Français** on Android.
+### Study for the Lebanese driving licence theory test in العربية · English · Français on Android.
+
+</div>
 
 [Download the latest APK](https://github.com/jayysaadeh07/961Drive/releases/latest) · [Version 1.8.4](CHANGELOG.md) · Android 7.0 and later
 
