@@ -4,6 +4,17 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## Unreleased
 
+## 1.8.0 — 2026-10-04
+
+- Home-screen widget: your readiness, last exam, days left and reviews, with a “Start exam” button. A different design for each size, in your accent color.
+- New setting: “Confirm before checking”, so practice works like the exam: pick an answer, then tap “Submit answer”.
+- New setting: “Show original question number” in practice and exams, like the Lessons page.
+- Share an exam as an image even if you didn’t pass, and share images now use your accent color.
+- New result screen after practice, with the same design as the exam result.
+- The exam date and reminder times are now picked inside the app, and work on phones and tablets.
+- Every group of side-by-side buttons (car/motorcycle/truck, ×1/×2/×3, filters…) now slides smoothly, and all animations share the same speed and style.
+- Tablets: a wider “What’s new” panel, A B C letters centered in their circles, and section-order numbers no longer cover the icons.
+
 ## 1.7.0 — 2026-10-04
 
 - New result screen after an exam: “Congrats! You passed” or how many more you needed, the score ring with pass mark and time, accuracy per section, and your answers (wrong ones first) in red and green.

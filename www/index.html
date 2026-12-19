@@ -168,7 +168,7 @@ input[type=range]:focus-visible{outline:3px solid var(--brand);outline-offset:4p
 .wbtn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:2px 6px;margin:-2px -6px;color:inherit}
 .tm{display:inline-flex;align-items:center;gap:6px;direction:ltr;padding:2px 12px 2px 8px;border-radius:99px;background:var(--surface);color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
 .tm svg{width:1.1em;height:1.1em}
-.tm.low{background:var(--bad-bg);color:var(--bad);animation:pulse 1s ease-in-out infinite}
+.tm.low{background:var(--bad-bg);color:var(--bad);animation:lowblink 1s ease-in-out infinite}
 .tnote{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px;color:var(--bad);font-weight:700}
 .tag{display:inline-block;margin-inline-start:8px;padding:0 10px;border-radius:99px;background:var(--bad-bg);color:var(--bad);font-size:13px;font-weight:700}
 /* overlays */
@@ -188,7 +188,7 @@ input[type=range]:focus-visible{outline:3px solid var(--brand);outline-offset:4p
 .mbox p{margin:0 0 18px;color:var(--mute);font-size:16px}
 .mbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mbtns .pri{min-height:50px;padding:0 10px}
-@keyframes pulse{50%{opacity:.55}}
+@keyframes lowblink{50%{opacity:.55}}
 /* home exam card */
 .exh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .exh b{display:block;font-size:19px;line-height:1.25}
@@ -778,6 +778,112 @@ button.tm:active{transform:scale(.95)}
 .qz .an{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:14px;line-height:1.5;padding-inline-start:38px}
 .qz .an svg{flex:none;width:17px;height:17px;margin-top:2px}
 .qz .no{color:var(--bad)}.qz .ok{color:var(--ok);font-weight:700}
+
+/* ================= v1.8.0 ================= */
+/* one motion system: same easing everywhere, three speeds */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--m1:.16s;--m2:.3s;--m3:.38s;--dur:var(--m2)}
+@keyframes pgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#app.in{animation:pgin var(--m3) var(--ease) backwards}
+.opt,.q{animation-duration:var(--m2);animation-timing-function:var(--ease)}
+.wi.fresh,.les.fresh,.clv.fresh{animation:rise var(--m2) var(--ease) var(--d,0ms) backwards}
+.sxin{animation:sxin var(--m2) var(--ease) both}
+.card,.stat,.ib,.back,.chip,.lnk,.stp button,.opt,.pri,.bm,.sq,.wi.go,.lescard,.soc,.advh,.rvb,.rdy,.qk,button.ver,button.tm,.cdb,.dot,.ra button,.hxhb,.sxchip,.sxfield,.sxtime,.hxdbtn,.pkn{transition-property:transform,background-color,border-color,color,box-shadow,opacity;transition-duration:var(--m1),var(--m2),var(--m2),var(--m2),var(--m2),var(--m2);transition-timing-function:var(--ease)}
+.card:active,.stat:active,.ib:active,.back:active,.lnk:active:not(:disabled),.pri:active:not(:disabled),.sq:active,.lescard:active,.advh:active,.rdy:active,.qk:active,.cdb:active,.ra button:active,.hxhb:active,.sxchip:active,.sxfield:active,.sxtime:active,.hxdbtn:active,.pkn:active:not(:disabled),.opt:active:not(:disabled){transform:scale(.97)}
+.tg i,.tg i::after{transition-duration:var(--m2);transition-timing-function:var(--ease)}
+.coll{transition:grid-template-rows var(--m2) var(--ease),opacity var(--m2) var(--ease)}
+#shade,.modal,.sheet{transition:opacity var(--m2) var(--ease),visibility var(--m2)}
+.mbox{transform:scale(.94) translateY(6px);transition:transform var(--m2) var(--ease)}
+#drawer{transition:transform var(--m3) var(--ease),visibility var(--m3)}
+#toast{transition:opacity var(--m2) var(--ease),transform var(--m2) var(--ease)}
+.track i{transition:width var(--m3) var(--ease)}
+.pulse{animation:tap var(--m3) var(--ease)}
+@keyframes tap{0%{transform:scale(.97)}50%{transform:scale(1.02)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+/* sliding highlight for every pill group */
+.hasind{position:relative;isolation:isolate}
+.hasind>button{position:relative;background:transparent!important;box-shadow:none!important;transition:color var(--m2) var(--ease),transform var(--m1) var(--ease)}
+.hasind>button.on{color:var(--brand-ink)}
+.hasind>button:active{transform:scale(.96)}
+.hxflt.hasind>button{border-color:transparent!important}
+.hxflt.hasind>button::before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:var(--card);border:1px solid var(--line);z-index:-2}
+.hxflt.hasind>button.on i{opacity:.85}
+.sxi{position:absolute;top:0;left:0;border-radius:14px;background:var(--brand);z-index:-1;pointer-events:none;box-shadow:0 4px 14px color-mix(in srgb,var(--brand) 30%,transparent);transition:transform var(--m2) var(--ease),width var(--m2) var(--ease),height var(--m2) var(--ease),opacity var(--m1)}
+
+/* original question number in practice / exam */
+.q .qno{margin-top:2px}
+.q .qno b{font:800 22px/1.1 system-ui,sans-serif}
+.q .qno small{display:block;font-size:11.5px;margin-top:3px}
+
+/* answer letters sit in the middle of their circle */
+.opt .l{line-height:1}
+.opt .l i{display:block;font-style:normal;line-height:1}
+
+/* settings: short explanation under a switch */
+.sxhint{margin:6px 6px 12px;color:var(--mute);font-size:13px;line-height:1.55;text-align:start}
+.sxhint:last-child{margin-bottom:0}
+button.sxfield{font:inherit;font-weight:700;color:var(--mute);border:0;width:100%}
+button.sxfield.set{color:var(--ink)}
+button.sxtime{font:inherit;border:0;width:100%;color:var(--ink)}
+
+/* bottom sheet (date / time pickers) */
+.sheet{position:fixed;inset:0;z-index:45;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,11,15,.55);backdrop-filter:blur(2px);opacity:0;visibility:hidden}
+.sheet.open{opacity:1;visibility:visible}
+.shbox{width:min(100%,460px);max-height:92vh;overflow:auto;padding:10px 18px max(18px,var(--sab));background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3);transform:translateY(24px);transition:transform var(--m3) var(--ease)}
+.shbox::before{content:"";display:block;width:42px;height:5px;margin:0 auto 12px;border-radius:9px;background:var(--line)}
+.sheet.open .shbox{transform:none}
+@media(min-width:700px){.sheet{align-items:center}.shbox{border-radius:26px;border-bottom:1px solid var(--line);transform:scale(.95)}.shbox::before{display:none}.sheet.open .shbox{transform:none}}
+.pkh{text-align:center;margin:2px 0 14px}
+.pkh small{display:block;color:var(--mute);font-size:13px;font-weight:700}
+.pkh b{display:block;font-size:20px;line-height:1.4;color:var(--ink)}
+.pkh .pks{display:inline-block;margin-top:4px;padding:2px 12px;border-radius:99px;background:var(--soft);color:var(--brand);font-size:13px;font-weight:700}
+.pkh b.pktm{font:800 36px/1.2 system-ui,sans-serif;direction:ltr}
+.pkh b{min-height:1.4em}
+.pkm{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.pkm b{font-size:17px}
+.pkn{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--surface);color:var(--brand)}
+.pkn:disabled{opacity:.35}
+.pkw,.pkd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+:root[dir=rtl] .pkw,:root[dir=rtl] .pkd{direction:rtl}
+.pkw span{color:var(--mute);font-size:12.5px;font-weight:700;padding:4px 0}
+.pkd button{aspect-ratio:1;max-height:48px;border-radius:50%;font:700 16px/1 system-ui,sans-serif;color:var(--ink);transition:background-color var(--m2) var(--ease),color var(--m2),transform var(--m1) var(--ease)}
+.pkd button:disabled{color:var(--mute);opacity:.35}
+.pkd button.td{box-shadow:inset 0 0 0 1.5px var(--brand)}
+.pkd button.on{background:var(--brand);color:var(--brand-ink);box-shadow:0 4px 12px color-mix(in srgb,var(--brand) 30%,transparent)}
+.pkd button:not(:disabled):active{transform:scale(.9)}
+.pkd.pkr{animation:pkr var(--m2) var(--ease)}.pkd.pkl{animation:pkl var(--m2) var(--ease)}
+@keyframes pkr{from{opacity:0;transform:translateX(18px)}}@keyframes pkl{from{opacity:0;transform:translateX(-18px)}}
+:root[dir=rtl] .pkd.pkr{animation-name:pkl}:root[dir=rtl] .pkd.pkl{animation-name:pkr}
+.pkb{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:16px}
+.pkb .pri{min-height:50px;font-size:16px}
+.pkl2{margin:14px 4px 6px;color:var(--mute);font-size:13px;font-weight:700}
+.pkap{margin-top:4px}
+.pkap button{min-height:44px;font-size:15px}
+.pkg{display:grid;gap:6px;direction:ltr}
+.pkhr{grid-template-columns:repeat(6,1fr)}
+.pkmn{grid-template-columns:repeat(4,1fr)}
+.pkg>button{min-height:46px;border-radius:13px;font:800 16px/1 system-ui,sans-serif;color:var(--ink)}
+.pkg>button::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--surface);z-index:-2}
+
+/* exam setup: section order cards (number + icon no longer overlap) */
+.soc{gap:6px;padding:8px 6px 12px}
+.soc b{width:28px;height:28px;font:800 14px/1 system-ui,sans-serif}
+.soc>svg:not(.mv){width:22px;height:22px}
+.soc .sn{font-size:14.5px;line-height:1.3}
+html{scroll-padding-bottom:110px}
+
+/* history cards always have 3 actions now */
+.hxacts2{grid-template-columns:repeat(3,1fr)}
+
+/* tablets and big screens */
+@media(min-width:900px){
+  #drawer{width:min(560px,46vw)}
+  .clv li{font-size:16.5px}
+  .opt .l{width:40px;height:40px;font-size:17px}
+  .sxh .sxht svg,.oh .tile svg{width:22px;height:22px}
+  .seg button svg,.sxp button svg{width:20px;height:20px}
+  .secl svg{width:18px;height:18px}
+}
 </style>
 </head>
 <body>
@@ -785,6 +891,7 @@ button.tm:active{transform:scale(.95)}
 <div id="shade"></div>
 <aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true"><div class="dh"><span id="dt"></span><button id="dx" type="button"></button></div><div class="db" id="db"></div></aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" aria-hidden="true"><div class="mbox"><h2 id="mt"></h2><p id="mp"></p><div class="mbtns"><button class="pri sec" id="mno" type="button"></button><button class="pri" id="myes" type="button"></button></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true"><div class="shbox" id="shbox"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="questions.js"></script>
 <script src="signs.js"></script>
@@ -915,6 +1022,24 @@ Object.assign(T.fr,{resPassH:'🎉 Bravo ! Réussi',resPassS:'Prêt pour l’exa
   ansOld:'Les réponses ne sont disponibles que pour les examens passés après la mise à jour 1.6.0.',viewAll:'Voir tous les examens',noHistF:'Aucun examen ici',view:'Voir',share:'Partager',
   langT:'Langue',lookT:'Apparence',exDateSub:'Pour le compte à rebours sur l’accueil',remSub:'Un message différent à chaque fois',remEnable:'Activer les rappels',remHow:'Combien de fois par jour ?',slots:['Matin','Après-midi','Soir'],remTestShort:'Rappel test',remNoGet:'Rien reçu ?',remNoGetT:'Les rappels n’arrivent pas ?',close:'Fermer',
   bkSub:'Vos erreurs, favoris, résultats et révisions',bkSave:'Enregistrer',bkLoad:'Restaurer',lastBk:d=>'Dernière sauvegarde : '+d,lastBkNone:'Dernière sauvegarde : jamais'});
+/* ---- v1.8.0 strings ---- */
+const AD=['يوم واحد','يومين','أيام','يوماً','يوم'];
+Object.assign(T.ar,{practiceT:'التدريب',practiceSub:'طريقة عرض الأسئلة',confirmT:'تأكيد الإجابة قبل التصحيح',confirmD:'اختر جوابك ثم اضغط «تأكيد الإجابة»، مثل الامتحان.',origT:'إظهار رقم السؤال الأصلي',origD:'رقم السؤال في الدليل المنظَّم وفي الملف الأصلي، في التدريب والامتحان.',
+ done:'تم',clearD:'مسح التاريخ',pickTime:'اختر وقت التذكير',am:'صباحاً',pm:'مساءً',amS:'ص',pmS:'م',hourL:'الساعة',minL:'الدقائق',prevM:'الشهر السابق',nextM:'الشهر التالي',
+ shareFailH:'أقترب من النجاح!',shareNeed:n=>n===1?'ينقصني سؤال واحد للنجاح':'ينقصني '+arN(n,AQ)+' للنجاح',shareTextF:p=>'حصلت على '+p+'% في امتحان رخصة السوق التجريبي على 961Drive، وأتدرّب للنجاح 💪 🇱🇧🚗',shareImgFail:'مشاركة كصورة',
+ prGood:'👏 أحسنت!',prMid:'جيد، تابع التدرّب',prLow:'لا بأس، التدريب يصنع الفرق',prSub:(a,n)=>a+' صحيح من '+n,again:'تدرّب مرة أخرى',modeL:{practice:'تدريب',review:'مراجعة اليوم',wrong:'أخطائي',fav:'المفضلة'},
+ wReady:'جاهزيتك',wLast:'آخر امتحان',wPassed:'مرات النجاح',wBest:'أفضل نتيجة',wStart:'ابدأ امتحاناً',wExam:'امتحان',wReview:'مراجعة',wToday:'امتحانك اليوم!',wIn:n=>n===1?'غداً':'بعد '+arN(n,AD),wInL:'امتحانك بعد',wDays:n=>arN(n,AD),wNone:'لم تقدّم أي امتحان بعد',wNoneS:'امتحان تجريبي واحد يكفي لمعرفة جاهزيتك',wFirst:'ابدأ أول امتحان',wFirstS:'لمعرفة جاهزيتك',wLast10:'آخر 10 امتحانات',wLine:'خط النجاح 80%',wDue:'مراجعة اليوم',wDueN:n=>arN(n,AQ),wPass:'نجحت',wFail:'لم تنجح'});
+Object.assign(T.en,{practiceT:'Practice',practiceSub:'How questions are shown',confirmT:'Confirm before checking',confirmD:'Pick your answer, then tap “Submit answer”, like in the exam.',origT:'Show original question number',origD:'The question’s number in the organized guide and in the original file, in practice and exams.',
+ done:'Done',clearD:'Clear date',pickTime:'Choose the reminder time',am:'AM',pm:'PM',amS:'AM',pmS:'PM',hourL:'Hour',minL:'Minutes',prevM:'Previous month',nextM:'Next month',
+ shareFailH:'Getting closer!',shareNeed:n=>n===1?'Just 1 more to pass':'Just '+n+' more to pass',shareTextF:p=>'I scored '+p+'% on the Lebanese driving license mock exam with 961Drive, and I’m practising to pass 💪 🇱🇧🚗',shareImgFail:'Share as image',
+ prGood:'👏 Well done!',prMid:'Good, keep practising',prLow:'That’s OK, practice makes the difference',prSub:(a,n)=>a+' correct out of '+n,again:'Practise again',modeL:{practice:'Practice',review:'Today’s review',wrong:'My mistakes',fav:'Favorites'},
+ wReady:'Readiness',wLast:'Last exam',wPassed:'Passed',wBest:'Best score',wStart:'Start exam',wExam:'Exam',wReview:'Review',wToday:'Exam today!',wIn:n=>n===1?'Tomorrow':'in '+n+' days',wInL:'Exam in',wDays:n=>n+(n===1?' day':' days'),wNone:'No exams yet',wNoneS:'One mock exam is enough to see how ready you are',wFirst:'Start your first exam',wFirstS:'to see your readiness',wLast10:'Last 10 exams',wLine:'Pass line 80%',wDue:'Today’s review',wDueN:n=>n+(n===1?' question':' questions'),wPass:'Passed',wFail:'Not passed'});
+Object.assign(T.fr,{practiceT:'Entraînement',practiceSub:'Affichage des questions',confirmT:'Valider avant la correction',confirmD:'Choisissez votre réponse, puis touchez « Valider la réponse », comme à l’examen.',origT:'Afficher le numéro d’origine',origD:'Le numéro de la question dans le guide organisé et dans le fichier original, à l’entraînement et à l’examen.',
+ done:'OK',clearD:'Effacer la date',pickTime:'Heure du rappel',am:'matin',pm:'après-midi',amS:'AM',pmS:'PM',hourL:'Heure',minL:'Minutes',prevM:'Mois précédent',nextM:'Mois suivant',
+ shareFailH:'Je m’en rapproche !',shareNeed:n=>n===1?'Plus qu’une bonne réponse pour réussir':'Plus que '+n+' bonnes réponses pour réussir',shareTextF:p=>'J’ai obtenu '+p+' % à l’examen blanc du permis libanais avec 961Drive, et je m’entraîne pour réussir 💪 🇱🇧🚗',shareImgFail:'Partager en image',
+ prGood:'👏 Bravo !',prMid:'Bien, continuez à vous entraîner',prLow:'Pas grave, l’entraînement fait la différence',prSub:(a,n)=>a+' bonnes réponses sur '+n,again:'Recommencer',modeL:{practice:'Entraînement',review:'Révision du jour',wrong:'Mes erreurs',fav:'Favoris'},
+ wReady:'Préparation',wLast:'Dernier examen',wPassed:'Réussis',wBest:'Meilleur score',wStart:'Commencer',wExam:'Examen',wReview:'Réviser',wToday:'Examen aujourd’hui !',wIn:n=>n===1?'Demain':'dans '+n+' jours',wInL:'Examen dans',wDays:n=>n+(n===1?' jour':' jours'),wNone:'Aucun examen pour l’instant',wNoneS:'Un examen blanc suffit pour voir votre niveau',wFirst:'Premier examen',wFirstS:'pour voir votre niveau',wLast10:'10 derniers examens',wLine:'Seuil 80 %',wDue:'Révision du jour',wDueN:n=>n+(n===1?' question':' questions'),wPass:'Réussi',wFail:'Non réussi'});
+
 const ACC={teal:['#097c87','#e3f4f6','#72d9e1','#08262b','#183a40'],blue:['#2563eb','#eaf1ff','#8db6ff','#102448','#24364f'],purple:['#7c3aed','#efe7ff','#c2a4ff','#24133c','#3a2d4c'],green:['#17844f','#e8f7ef','#77dda3','#102d1d','#1f3d2e'],rose:['#be365b','#ffeaf0','#ff9eb7','#461423','#482533'],amber:['#a55f09','#fff3df','#ffc978','#3e2a0b','#48381f']};
 let L='ar';try{const x=localStorage.getItem('qcm_lang');if(x&&T[x])L=x}catch(e){}
 const t=()=>T[L];
@@ -939,9 +1064,10 @@ const FSZ={phone:[.85,.88,.92,.96,1,1.06,1.12,1.18,1.25],wide:[.9,.98,1.06,1.13,
 const fsZoom=v=>(wide()?FSZ.wide:FSZ.phone)[v-1];
 addEventListener('resize',()=>{const z=String(fsZoom(fsLevel())),r=document.documentElement;if(r.style.zoom!==z){r.style.zoom=z;r.style.setProperty('--z',z)}});
 mq.addEventListener&&mq.addEventListener('change',()=>{if(ap.mode==='system')applyAppearance()});
-const APP_VERSION='1.7.0';
+const APP_VERSION='1.8.0';
 const CHANGES={
 ar:[
+['1.8.0','4 تشرين الأول 2026',['ودجت على الشاشة الرئيسية: جاهزيتك، آخر امتحان، الأيام المتبقية والمراجعة، مع زر «ابدأ امتحاناً». تصميم مختلف لكل حجم، وبلون الواجهة الذي تختاره.','خيار جديد في الإعدادات: «تأكيد الإجابة قبل التصحيح»، فيصبح التدريب مثل الامتحان: تختار ثم تضغط «تأكيد الإجابة».','خيار جديد: «إظهار رقم السؤال الأصلي» في التدريب والامتحان، مثل صفحة الدروس.','مشاركة الامتحان كصورة حتى لو لم تنجح، وصور المشاركة صارت بلون الواجهة الذي تختاره.','شاشة نتيجة جديدة بعد التدريب، بنفس تصميم نتيجة الامتحان.','اختيار التاريخ ووقت التذكير صار من داخل التطبيق، ويعمل على الهاتف والتابلت.','كل الأزرار المتجاورة (السيارة/الدراجة/الشاحنة، ×1/×2/×3، الفلاتر…) صار الاختيار فيها ينزلق بسلاسة، وكل الحركات في التطبيق صارت بنفس السرعة والأسلوب.','التابلت: لوحة «ما الجديد» أعرض، أحرف أ ب ج في وسط دوائرها، وأرقام ترتيب الأقسام لم تعد فوق الأيقونات.']],
 ['1.7.0','4 تشرين الأول 2026',['شاشة نتيجة جديدة بعد الامتحان: «مبروك! نجحت» أو «ينقصك … للنجاح»، دائرة النتيجة مع علامة النجاح والوقت، دقّتك في كل قسم، وأجوبتك (الخاطئة أولاً) بالأحمر والأخضر.','شعار جديد في الصفحة الرئيسية: شكل الأرزة والسيارة بلون الواجهة الذي تختاره، في الوسط وبحجم أكبر.','كل الصفحات صار فيها زر الرجوع والعنوان على سطر واحد، مثل الإعدادات.','أزرار الفلترة في سجل الامتحانات وتفاصيل الامتحان وصفحة «تقدّمي» لم تعد ترجعك إلى أعلى الصفحة.','في الوضع الفاتح، زر «السؤال التالي» رمادي وواضح أنه مقفل حتى تختار جواباً.','إذا انتهى الوقت قبل أن تُجيب على أي سؤال، يظهر زر «أعد الامتحان».','بطاقة التذكير: الإطار حول الوقت المختار وظلّ الزر المختار لم يعودا مقطوعين.']],
 ['1.6.1','4 تشرين الأول 2026',['الإعدادات: أزرار اللغة والمظهر وعدد التذكيرات والألوان صارت بنفس الترتيب في كل اللغات، وزر التشغيل يعمل بنفس الاتجاه دائماً.','حركة سلسة في الإعدادات: الاختيار ينزلق إلى الزر الجديد، وبطاقات الأوقات تظهر وتختفي بنعومة، والصفحة لا تقفز عند أي تغيير.','بطاقات سجل الامتحانات أبسط وأسهل للقراءة: النتيجة والوقت والأقسام في 3 أسطر، وأزرار التفاصيل والمشاركة والحذف في الأسفل.','صفحة «تقدّمي» بدون تكرار: الإحصائيات والرسم البياني صارت في سجل الامتحانات فقط، وسهم «تدرّب على…» بعد النص.','لم يعد يظهر «التذكير القادم: اليوم» بعد أن تتدرّب، ولم تعد تظهر نقطة في دائرة 0%، والساعة 5 مساءً صارت «بعد الظهر».']],
 ['1.6.0','4 تشرين الأول 2026',['سجل الامتحانات: كل امتحاناتك مع النتيجة والوقت ودقّتك في كل قسم، مع فلتر نجحت / لم تنجح، ومشاركة أو حذف أي امتحان.','صفحة تفاصيل لكل امتحان: أجوبتك سؤالاً بسؤال (الخاطئة بالأحمر والصحيحة بالأخضر) وزر لإعادة الأسئلة الخاطئة. الأجوبة متاحة للامتحانات الجديدة فقط.','أسئلة «اختر كافة الاحتمالات التي تنطبق»: يمكنك الآن اختيار إجابة أو أكثر ثم تأكيدها، وتُحسب صحيحة فقط إذا اخترت الإجابات الصحيحة كلها.','خيار جديد في إعداد الامتحان: «السماح بالإيقاف المؤقت». عند إيقافه يستمر الوقت حتى لو خرجت من التطبيق، مثل الامتحان الحقيقي.','تصميم جديد للإعدادات: بطاقات أوضح، تذكير بزر تشغيل وأوقات صباحاً / بعد الظهر / مساءً، ونسخة احتياطية بزرّين.','صفحة «تقدّمي» تعرض آخر 3 امتحانات مع زر لعرض السجل كاملاً.','تصحيح أخطاء إملائية ولغوية في الأسئلة الإنكليزية، وإصلاح اتجاه علامة % في النص العربي.']],
@@ -953,6 +1079,7 @@ ar:[
 ['1.3.1','3 تشرين الأول 2026',['اسم التطبيق الجديد: 961Drive.','زر الرجوع في أندرويد يعود داخل التطبيق بدل إغلاقه.','العنوان لم يعد قريباً من الكاميرا، ولا يظهر المحتوى خلف شريط الحالة.','إصلاح الشريط الأحمر في "دقّتك في كل قسم"، وألوان جديدة: أخضر وأصفر وأحمر.','فتح ملفات PDF مباشرة في عارض PDF.','إصلاح الأزرار المقطوعة عند تكبير الخط.']],
 ['1.3.0','3 تشرين الأول 2026',['أول نسخة من تطبيق أندرويد.','أيقونة الأرزة والسيارة.','مشاركة ملفات PDF والنسخة الاحتياطية من التطبيق.']]],
 en:[
+['1.8.0','4 October 2026',['Home-screen widget: your readiness, last exam, days left and reviews, with a “Start exam” button. A different design for each size, in your accent color.','New setting: “Confirm before checking”, so practice works like the exam: pick an answer, then tap “Submit answer”.','New setting: “Show original question number” in practice and exams, like the Lessons page.','Share an exam as an image even if you didn’t pass, and share images now use your accent color.','New result screen after practice, with the same design as the exam result.','The exam date and reminder times are now picked inside the app, and work on phones and tablets.','Every group of side-by-side buttons (car/motorcycle/truck, ×1/×2/×3, filters…) now slides smoothly, and all animations share the same speed and style.','Tablets: a wider “What’s new” panel, A B C letters centered in their circles, and section-order numbers no longer cover the icons.']],
 ['1.7.0','4 October 2026',['New result screen after an exam: “Congrats! You passed” or how many more you needed, the score ring with pass mark and time, accuracy per section, and your answers (wrong ones first) in red and green.','New home logo: the cedar and car shape in your accent color, centered and bigger.','Every page now has the back button and title on one row, like Settings.','The filter buttons in exam history, exam details and Progress no longer send you back to the top.','In light mode, the “Next question” button is clearly gray until you pick an answer.','If time runs out before you answer anything, you get a “Retake the exam” button.','Reminders card: the frame around the selected time and the shadow of the selected button are no longer cut off.']],
 ['1.6.1','4 October 2026',['Settings: the language, appearance, reminder and color buttons now stay in the same order in every language, and the switch always works the same way.','Smooth settings: the highlight slides to the new choice, reminder times appear and disappear smoothly, and the page no longer jumps.','Simpler exam history cards: score, time and sections in 3 lines, with Details, Share and Delete buttons at the bottom.','Progress page without repetition: stats and the chart now live only in the exam history, and the “Practice…” arrow comes after the text.','No more “Next reminder: today” after you practised, no dot in a 0% ring, and 5 PM now counts as afternoon.']],
 ['1.6.0','4 October 2026',['Exam history: every exam with its score, time and accuracy per section, a Passed / Not passed filter, and share or delete for each exam.','Exam details page: your answers question by question (wrong in red, correct in green) and a button to retry the wrong ones. Answers are available for new exams only.','“Select all that apply” questions: you can now pick one or more answers and submit; it counts as correct only if you pick exactly the right answers.','New exam setup option: “Allow pausing”. When off, the timer keeps running even if you leave the app, just like the real exam.','Redesigned settings: clearer cards, a reminder switch with Morning / Afternoon / Evening times, and side-by-side backup buttons.','The Progress page shows your last 3 exams with a button to open the full history.','Fixed spelling and grammar in the English questions, and the direction of % in Arabic text.']],
@@ -964,6 +1091,7 @@ en:[
 ['1.3.1','3 Oct 2026',['New app name: 961Drive.','Android back goes back inside the app instead of closing it.','The title is no longer next to the camera, and content no longer shows behind the status bar.','Fixed the red bar in “Accuracy by section”; bars are now teal, amber or red.','PDFs open directly in a PDF viewer.','Fixed buttons cut off at large text sizes.']],
 ['1.3.0','3 Oct 2026',['First Android app.','Cedar-and-car app icon.','Share PDFs and backups from the app.']]],
 fr:[
+['1.8.0','4 octobre 2026',['Widget pour l’écran d’accueil : votre préparation, le dernier examen, les jours restants et les révisions, avec un bouton « Commencer ». Un design différent pour chaque taille, dans votre couleur.','Nouveau réglage : « Valider avant la correction », pour s’entraîner comme à l’examen : choisir, puis toucher « Valider la réponse ».','Nouveau réglage : « Afficher le numéro d’origine » à l’entraînement et à l’examen, comme dans les Leçons.','Partagez un examen en image même non réussi, et les images de partage prennent votre couleur.','Nouvel écran de résultat après l’entraînement, avec le même design que celui de l’examen.','La date d’examen et l’heure des rappels se choisissent dans l’application, sur téléphone comme sur tablette.','Tous les groupes de boutons (voiture/moto/camion, ×1/×2/×3, filtres…) glissent en douceur, et toutes les animations ont la même vitesse et le même style.','Tablettes : panneau « Nouveautés » plus large, lettres A B C centrées dans leurs cercles, et les numéros d’ordre des sections ne couvrent plus les icônes.']],
 ['1.7.0','4 octobre 2026',['Nouvel écran de résultat après l’examen : « Bravo ! Réussi » ou combien il vous manquait, l’anneau du score avec seuil et durée, la précision par section, et vos réponses (les fausses d’abord) en rouge et vert.','Nouveau logo sur l’accueil : la forme du cèdre et de la voiture dans votre couleur, centrée et plus grande.','Chaque page a maintenant le bouton retour et le titre sur une seule ligne, comme les Paramètres.','Les filtres de l’historique, des détails d’examen et de Progrès ne vous renvoient plus en haut de la page.','En mode clair, le bouton « Question suivante » est bien gris tant que vous n’avez pas répondu.','Si le temps s’écoule avant toute réponse, un bouton « Refaire l’examen » apparaît.','Carte des rappels : le cadre autour de l’heure choisie et l’ombre du bouton choisi ne sont plus coupés.']],
 ['1.6.1','4 octobre 2026',['Paramètres : les boutons de langue, d’apparence, de rappels et de couleur gardent le même ordre dans toutes les langues, et l’interrupteur fonctionne toujours dans le même sens.','Paramètres fluides : la sélection glisse vers le nouveau choix, les horaires apparaissent et disparaissent en douceur, et la page ne saute plus.','Cartes d’historique plus simples : score, heure et sections sur 3 lignes, avec Détails, Partager et Supprimer en bas.','Page Progrès sans répétition : statistiques et graphique uniquement dans l’historique, et la flèche « S’entraîner… » après le texte.','Plus de « Prochain rappel : aujourd’hui » après l’entraînement, plus de point dans un anneau à 0 %, et 17 h compte comme l’après-midi.']],
 ['1.6.0','4 octobre 2026',['Historique des examens : chaque examen avec son score, sa durée et la précision par section, un filtre Réussis / Non réussis, et partager ou supprimer chaque examen.','Page de détails : vos réponses question par question (fausses en rouge, justes en vert) et un bouton pour refaire les questions ratées. Réponses disponibles pour les nouveaux examens uniquement.','Questions « cochez toutes les bonnes réponses » : vous pouvez choisir une ou plusieurs réponses puis valider ; c’est juste seulement si vous choisissez exactement les bonnes.','Nouvelle option dans la configuration : « Autoriser la pause ». Désactivée, le chrono continue même si vous quittez l’appli, comme à l’examen réel.','Paramètres repensés : cartes plus claires, interrupteur des rappels avec horaires Matin / Après-midi / Soir, et boutons de sauvegarde côte à côte.','La page Progrès affiche vos 3 derniers examens avec un bouton vers l’historique complet.','Corrections d’orthographe et de grammaire dans les questions en anglais, et du sens du % dans le texte arabe.']],
@@ -979,6 +1107,9 @@ const SECT=['Law','Safety','Signs'],SEC_PER_Q=30,DEF={Law:10,Safety:10,Signs:10,
 let S={list:[],i:0,ok:0,bad:0,wrong:[],ans:{},shuffle:true,mode:'practice',need:24,deadline:0,maxI:0,timeUp:false,unans:0,un:[]};
 let screen='home',lastPct=0,armed=false,tt,armT,tmr=null;
 let store={wrong:[],wa:{},favorites:[]};
+/* v1.8: practice preferences */
+let PR={confirm:false,orig:false};try{PR={...PR,...JSON.parse(localStorage.getItem('qcm_prefs')||'{}')}}catch(e){}
+const savePR=()=>{try{localStorage.setItem('qcm_prefs',JSON.stringify(PR))}catch(e){}};
 try{for(const [k,f] of [['wrong','qcm_wrong'],['wa','qcm_wa'],['favorites','qcm_favorites']]){const v=localStorage.getItem(f);if(v)store[k]=JSON.parse(v)}}catch(e){}
 Object.keys(store.wa).forEach(c=>{if(typeof store.wa[c]==='number')store.wa[c]={l:'ar',k:store.wa[c]}});
 const byCat=c=>c==='All'?DATA:DATA.filter(q=>q.cat===c);
@@ -1107,6 +1238,7 @@ const closeAll=()=>closeOv(true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ovEl)closeOv()});
 $('shade').onclick=()=>closeOv();
 $('modal').onclick=e=>{if(e.target===$('modal'))closeOv()};
+$('sheet').onclick=e=>{if(e.target===$('sheet'))closeOv()};
 $('dx').onclick=()=>closeOv();
 function openModal(title,text,noLbl,yesLbl,onYes){
   $('mt').textContent=title;$('mp').textContent=text;$('mno').textContent=noLbl;$('myes').textContent=yesLbl;
@@ -1153,6 +1285,45 @@ function nativeBack(){
   if(screen!=='home'){home();return}
   const A=window.Capacitor.Plugins.App;
   if(A.minimizeApp)A.minimizeApp().catch(()=>A.exitApp());else A.exitApp();
+}
+/* ---------- v1.8: home-screen widget (Android) ---------- */
+const WPAL={dark:{card:'#16262f',surf:'#1d303a',ink:'#eff5f7',mute:'#a7b8be',line:'#304751',ok:'#7be1a7',bad:'#ff9db0',track:'#2b4350',warn:'#e9a23b'},light:{card:'#ffffff',surf:'#eef2f5',ink:'#14272f',mute:'#586d76',line:'#dde6ea',ok:'#147a4b',bad:'#b4233b',track:'#e4eaee',warn:'#e9a23b'}};
+const isoN=s=>String(s).replace(/(\d+(?:[.,:\/]\d+)*%?)/g,'⁦$1⁩');
+function widgetData(){
+  const a=ACC[ap.accent]||ACC.teal,last3=hist.slice(-3),ready=last3.length?Math.round(last3.reduce((x,h)=>x+h.ok,0)/last3.reduce((x,h)=>x+h.n,0)*100):null;
+  const lh=hist[hist.length-1],acc=secAcc(),dl=daysLeft(),dueDays=Object.values(srs).map(e=>e[1]).filter(x=>typeof x==='number');
+  const T2=t(),S1={ready:T2.wReady,last:T2.wLast,passed:T2.wPassed,best:T2.wBest,start:T2.wStart,exam:T2.wExam,review:T2.wReview,today:T2.wToday,inL:T2.wInL,none:T2.wNone,noneS:T2.wNoneS,first:T2.wFirst,firstS:T2.wFirstS,last10:T2.wLast10,line:isoN(T2.wLine),due:T2.wDue,pass:T2.wPass,fail:T2.wFail};
+  const maxD=Math.min(400,Math.max(0,dl||0)),inTxt=[],daysTxt=[],dueTxt=[];
+  for(let n=0;n<=maxD;n++){inTxt.push(isoN(T2.wIn(n)));daysTxt.push(isoN(T2.wDays(n)))}
+  for(let n=0;n<=dueDays.length;n++)dueTxt.push(isoN(T2.wDueN(n)));
+  return {v:1,lang:L,rtl:L==='ar',mode:ap.mode,
+    pal:{dark:{...WPAL.dark,brand:a[2],bink:a[3],soft:a[4]},light:{...WPAL.light,brand:a[0],bink:'#ffffff',soft:a[1]}},
+    ready,last:lh?{ok:lh.ok,n:lh.n,pass:hPass(lh)}:null,passed:hist.filter(hPass).length,exams:hist.length,best:hist.length?Math.max(...hist.map(pctOf)):0,
+    hist:hist.slice(-10).map(pctOf),sec:SECT.filter(c=>acc[c]!==null).map(c=>[T2.cats[c],acc[c]]),
+    exDate:exDate||'',dueDays,t:S1,inTxt,daysTxt,dueTxt};
+}
+let wgT=0,wgLast='';
+function pushWidget(now){
+  clearTimeout(wgT);
+  const go=()=>{try{const W=isNative()&&window.Capacitor.Plugins.WidgetBridge;if(!W||!W.update)return;const j=JSON.stringify(widgetData());if(j===wgLast)return;wgLast=j;W.update({json:j}).catch(()=>{wgLast=''})}catch(e){}};
+  if(now)go();else wgT=setTimeout(go,1200);
+}
+/* any saved change (exam, answer, date, theme, language…) refreshes the widget */
+try{const si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){si.call(this,k,v);if(this===window.localStorage&&String(k).startsWith('qcm_'))pushWidget()}}catch(e){}
+let wgSeen=0;
+function routeWidget(go){
+  if(!go||go==='home'||Date.now()-wgSeen<1500)return;wgSeen=Date.now();
+  if(screen==='quiz'&&S.mode==='exam')return;
+  if(go==='exam')startExam();
+  else if(go==='review'){if(dueList().length)startReview();else home()}
+}
+function initWidget(){
+  try{const W=isNative()&&window.Capacitor.Plugins.WidgetBridge;if(!W)return;
+    if(W.addListener)W.addListener('action',e=>routeWidget(e&&e.go));
+    if(W.takeAction)W.takeAction().then(r=>routeWidget(r&&r.go)).catch(()=>{});
+    pushWidget(true);
+    const P=window.Capacitor.Plugins;if(P.App)P.App.addListener('pause',()=>pushWidget(true));
+  }catch(e){}
 }
 function initNative(){
   try{const P=window.Capacitor&&window.Capacitor.Plugins;if(!isNative()||!P)return;
@@ -1241,24 +1412,41 @@ async function scheduleReminders(){
 }
 function routeFromNotif(go){if(go==='review'&&dueList().length)startReview();else if(go==='wrong')listPage('wrong');else if(go==='exam')home();else home()}
 
-/* ---------- share your result: a picture card for WhatsApp / Instagram ---------- */
-async function shareResult(p,ok,n,dt){
+/* ---------- share your result: a picture card for WhatsApp / Instagram (v1.8: pass + not passed, in your accent color) ---------- */
+const hexMix=(a,b,k)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('')};
+async function shareResult(h){
   try{await document.fonts.ready}catch(e){}
-  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),rtl=L==='ar',F="'Tajawal',Tahoma,sans-serif";
-  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#14a3ad');g.addColorStop(.55,'#0a6f79');g.addColorStop(1,'#043940');x.fillStyle=g;x.fillRect(0,0,W,H);
-  const rg=x.createRadialGradient(W/2,560,0,W/2,560,520);rg.addColorStop(0,'rgba(255,255,255,.18)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
-  /* app icon */
-  try{const im=new Image();im.src=ICON_URI;await im.decode();const S=190,X0=W/2-S/2,Y0=70,r=46;x.save();x.beginPath();x.moveTo(X0+r,Y0);x.arcTo(X0+S,Y0,X0+S,Y0+S,r);x.arcTo(X0+S,Y0+S,X0,Y0+S,r);x.arcTo(X0,Y0+S,X0,Y0,r);x.arcTo(X0,Y0,X0+S,Y0,r);x.closePath();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=30;x.fillStyle='#0a6f79';x.fill();x.shadowBlur=0;x.clip();x.drawImage(im,X0,Y0,S,S);x.restore()}catch(e){}
-  x.textAlign='center';x.direction='ltr';x.fillStyle='#fff';x.font=`800 64px system-ui,sans-serif`;x.fillText('961Drive',W/2,320);
-  x.direction=rtl?'rtl':'ltr';x.font=`700 54px ${F}`;x.fillStyle='#eafffb';x.fillText(t().sharePass,W/2,450);
+  const p=pctOf(h),ok=hPass(h),n=h.n,acc=ACC[ap.accent]||ACC.teal,A0=acc[0];
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),rtl=L==='ar',F="'Tajawal',Tahoma,sans-serif",NF='system-ui,sans-serif';
+  const dir=d=>{x.direction=d?'rtl':'ltr'};
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,hexMix(A0,'#ffffff',.08));g.addColorStop(.5,hexMix(A0,'#0b151b',.45));g.addColorStop(1,hexMix(A0,'#071014',.82));x.fillStyle=g;x.fillRect(0,0,W,H);
+  const rg=x.createRadialGradient(W/2,640,0,W/2,640,560);rg.addColorStop(0,'rgba(255,255,255,.16)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
+  const rr=(X0,Y0,w,hh,r)=>{x.beginPath();x.moveTo(X0+r,Y0);x.arcTo(X0+w,Y0,X0+w,Y0+hh,r);x.arcTo(X0+w,Y0+hh,X0,Y0+hh,r);x.arcTo(X0,Y0+hh,X0,Y0,r);x.arcTo(X0,Y0,X0+w,Y0,r);x.closePath()};
+  /* logo tile */
+  const S=150,X0=W/2-S/2,Y0=64;x.save();rr(X0,Y0,S,S,40);x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=30;x.fillStyle='rgba(255,255,255,.16)';x.fill();x.restore();
+  try{const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MARK.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" ').replace(/currentColor/g,'#ffffff'));await im.decode();x.drawImage(im,X0+18,Y0+18,S-36,S-36)}catch(e){}
+  x.textAlign='center';dir(0);x.fillStyle='#fff';x.font=`800 58px ${NF}`;x.fillText('961Drive',W/2,292);
+  dir(rtl);x.font=`700 56px ${F}`;x.fillStyle='#ffffff';x.fillText(ok?t().sharePass:t().shareFailH,W/2,400);
   /* ring */
-  const cx=W/2,cy=720,R=200;x.lineWidth=36;x.lineCap='round';x.strokeStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.stroke();
-  x.strokeStyle='#7cf0a6';x.beginPath();x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*p/100);x.stroke();
-  x.direction='ltr';x.fillStyle='#fff';x.font=`800 120px system-ui,sans-serif`;x.fillText(p+'%',cx,cy+42);
-  x.font=`700 54px system-ui,sans-serif`;x.fillStyle='#d6f5f2';x.fillText(ok+' / '+n,cx,cy+R+110);
-  x.direction=rtl?'rtl':'ltr';x.font=`500 40px ${F}`;x.fillStyle='rgba(255,255,255,.85)';x.fillText(t().shareFoot,W/2,H-150);
-  x.font=`500 34px ${F}`;x.fillStyle='rgba(255,255,255,.6)';x.fillText(fmtDate(dt||Date.now()),W/2,H-90);
-  const b64=cv.toDataURL('image/png').split(',')[1],txt=t().shareText(p);
+  const cx=W/2,cy=650,R=180,arc=ok?'#7cf0a6':'#ffc46b';x.lineWidth=34;x.lineCap='round';x.strokeStyle='rgba(255,255,255,.16)';x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.stroke();
+  if(p>0){x.strokeStyle=arc;x.beginPath();x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*p/100);x.stroke()}
+  dir(0);x.fillStyle='#fff';x.font=`800 112px ${NF}`;x.fillText(p+'%',cx,cy+30);
+  x.font=`700 44px ${NF}`;x.fillStyle='rgba(255,255,255,.75)';x.fillText(h.ok+' / '+n,cx,cy+92);
+  /* pass mark or how many were missing */
+  const pill=ok?t().passAt(h.need+'/'+n):t().shareNeed(Math.max(1,h.need-h.ok));
+  dir(rtl);x.font=`700 38px ${F}`;const pw=x.measureText(pill).width+70;x.save();rr(W/2-pw/2,cy+R+50,pw,74,37);x.fillStyle=ok?'rgba(124,240,166,.18)':'rgba(255,196,107,.18)';x.fill();x.restore();
+  x.fillStyle=arc;x.fillText(pill,W/2,cy+R+100);
+  /* sections */
+  const ds=secOf(h),cs=SECT.filter(s=>ds[s]&&ds[s][1]);
+  if(cs.length){const top=1010,cw=280,gap=30,tw=cs.length*cw+(cs.length-1)*gap;let order=rtl?[...cs].reverse():cs;
+    order.forEach((s,i)=>{const X=W/2-tw/2+i*(cw+gap),[a,m]=ds[s],q=a/m;x.save();rr(X,top,cw,150,30);x.fillStyle='rgba(255,255,255,.1)';x.fill();x.restore();
+      dir(rtl);x.textAlign='center';x.font=`700 34px ${F}`;x.fillStyle='rgba(255,255,255,.8)';x.fillText(t().cats[s],X+cw/2,top+50);
+      dir(0);x.font=`800 46px ${NF}`;x.fillStyle='#fff';x.fillText(a+'/'+m,X+cw/2,top+103);
+      x.save();rr(X+40,top+122,cw-80,10,5);x.fillStyle='rgba(255,255,255,.18)';x.fill();if(q>0){rr(X+40,top+122,Math.max(10,(cw-80)*q),10,5);x.fillStyle=q>=.8?'#7cf0a6':q>=.6?'#ffd27a':'#ff9db0';x.fill()}x.restore()})}
+  dir(rtl);x.textAlign='center';x.font=`500 38px ${F}`;x.fillStyle='rgba(255,255,255,.85)';x.fillText(t().shareFoot,W/2,H-108);
+  x.font=`500 32px ${F}`;x.fillStyle='rgba(255,255,255,.6)';x.fillText(fmtDate(h.d||Date.now()),W/2,H-56);
+  const b64=cv.toDataURL('image/png').split(',')[1],txt=ok?t().shareText(p):t().shareTextF(p);
+  window.__shareB64=b64;
   if(isNative()){
     try{const P=window.Capacitor.Plugins,r=await P.Filesystem.writeFile({path:'961Drive-result.png',data:b64,directory:'CACHE'});await P.Share.share({title:'961Drive',text:txt,url:r.uri,dialogTitle:t().shareRes})}
     catch(e){if(!/cancel/i.test(String(e&&e.message||e)))toast(t().pdfFail)}
@@ -1371,17 +1559,43 @@ const slotOf=v=>{const h=+String(v).split(':')[0];return h<12?0:h<18?1:2};
 const fmtDateL=s=>{try{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12).toLocaleDateString(L==='ar'?'ar-LB-u-nu-latn':L==='fr'?'fr-FR':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){return s}};
 const noMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const vt=f=>{if(document.startViewTransition&&!noMotion()){try{document.startViewTransition(f);return}catch(e){}}f()};
-/* sliding highlight behind the selected pill */
+/* v1.8: one sliding highlight for every pill group in the app (settings, vehicle, filters, pickers…) */
+const PILLG='.sxp,.seg,.hxflt,.pkg';
+const PPOS={};
+const pSig=g=>{const b=g.querySelector('button');if(!b)return '';const a=[...b.attributes].find(x=>x.name.startsWith('data-'));return screen+'|'+(a?a.name:g.className)};
 function sxInd(g,instant){
-  if(!g)return;const on=g.querySelector('button.on');let i=g.querySelector('.sxi');
+  if(!g)return;const on=g.querySelector(':scope>button.on');let i=g.querySelector(':scope>.sxi');
   if(!i){i=document.createElement('i');i.className='sxi';i.setAttribute('aria-hidden','true');g.prepend(i);instant=true}
-  if(!on){i.style.opacity='0';return}
-  if(instant)i.style.transition='none';
-  i.style.opacity='1';i.style.width=on.offsetWidth+'px';i.style.height=on.offsetHeight+'px';i.style.transform=`translate(${on.offsetLeft}px,${on.offsetTop}px)`;
-  if(instant){void i.offsetWidth;i.style.transition=''}
+  if(!on||!on.offsetWidth){i.style.opacity='0';return}
+  const r={x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight};
+  const place=p=>{i.style.width=p.w+'px';i.style.height=p.h+'px';i.style.transform=`translate(${p.x}px,${p.y}px)`};
+  i.style.borderRadius=getComputedStyle(on).borderRadius;
+  if(instant){
+    const sg=pSig(g),old=PPOS[sg];
+    i.style.transition='none';i.style.opacity='1';
+    /* the page was redrawn after a tap: slide from where the highlight was */
+    if(old&&Date.now()-old.t<900&&!noMotion()&&(old.x!==r.x||old.y!==r.y||old.w!==r.w)){place(old);void i.offsetWidth;i.style.transition='';place(r)}
+    else{place(r);void i.offsetWidth;i.style.transition=''}
+  }else{i.style.opacity='1';place(r)}
+  PPOS[pSig(g)]={...r,t:instant?0:Date.now()};
 }
+const pillRO=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>{const g=e.target,z=g.offsetWidth+'x'+g.offsetHeight;if(g._sz===z||!g.isConnected)return;g._sz=z;sxInd(g,true)})):null;
+function pillInit(root){root.querySelectorAll(PILLG).forEach(g=>{if(g._pi)return;g._pi=1;g.classList.add('hasind');g._sz=g.offsetWidth+'x'+g.offsetHeight;sxInd(g,true);if(pillRO)pillRO.observe(g)})}
+let pillQ=new Set(),pillAdd=false;
+const pillMO=new MutationObserver(ms=>{
+  for(const m of ms){
+    if(m.type==='childList'){if([...m.addedNodes].some(n=>n.nodeType===1&&n.className!=='sxi'))pillAdd=true;continue}
+    const b=m.target,g=b.parentElement;
+    if(b.tagName==='BUTTON'&&g&&g._pi&&((m.oldValue||'').split(/\s+/).includes('on'))!==b.classList.contains('on'))pillQ.add(g);
+  }
+  /* runs before the next paint, so a redrawn group never flashes */
+  if(pillAdd){pillAdd=false;pillInit(document.body)}pillQ.forEach(g=>{if(g.isConnected)sxInd(g)});pillQ.clear();
+});
+pillMO.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+/* remember where a highlight was just before a page redraw, so the new one can slide from there */
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button');const g=b&&b.parentElement;if(g&&g._pi){const on=g.querySelector(':scope>button.on');if(on)PPOS[pSig(g)]={x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight,t:Date.now()}}},true);
 const sxPick=(g,btn)=>{g.querySelectorAll('button').forEach(x=>{const on=x===btn;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});sxInd(g)};
-const timeCards=()=>REM.t.slice(0,Math.max(REM.n,1)).map((v,i)=>`<label class="sxtime"><b>${t12(v)}</b><small>${t().slots[slotOf(v)]}</small><input type="time" data-rt="${i}" value="${v}" aria-label="${t().remTimes} ${i+1}"></label>`).join('');
+const timeCards=()=>REM.t.slice(0,Math.max(REM.n,1)).map((v,i)=>`<button type="button" class="sxtime" data-rt="${i}" aria-label="${t().remTimes} ${i+1}"><b>${t12(v)}</b><small>${t().slots[slotOf(v)]}</small></button>`).join('');
 function remPanel(){
   const on=REM.n>0;
   return `<section class="sxc">${sxHead('bell',t().remT,t().remSub)}
@@ -1393,7 +1607,7 @@ function remPanel(){
   <div class="sxchips"><button type="button" class="sxchip" id="remTest">${ic('send')}${t().remTestShort}</button><button type="button" class="sxchip" id="remHelpB">${ic('info')}${t().remNoGet}</button></div>`,on)}</section>`;
 }
 function bindTimes(){
-  app.querySelectorAll('[data-rt]').forEach(i=>i.onchange=()=>{const k=+i.dataset.rt;REM.t[k]=i.value||REM.t[k];REM.custom=true;saveRem();const lb=i.closest('.sxtime'),b=lb.querySelector('b'),s=lb.querySelector('small');b.textContent=t12(REM.t[k]);s.textContent=t().slots[slotOf(REM.t[k])];lb.classList.remove('pulse');void lb.offsetWidth;lb.classList.add('pulse');scheduleReminders()});
+  app.querySelectorAll('[data-rt]').forEach(lb=>lb.onclick=()=>{const k=+lb.dataset.rt;pickTime(REM.t[k],val=>{if(!val||val===REM.t[k])return;REM.t[k]=val;REM.custom=true;saveRem();const b=lb.querySelector('b'),s=lb.querySelector('small');b.textContent=t12(REM.t[k]);s.textContent=t().slots[slotOf(REM.t[k])];lb.classList.remove('pulse');void lb.offsetWidth;lb.classList.add('pulse');scheduleReminders()})});
 }
 /* update the reminders card in place (no page rebuild, no jump) */
 function refreshRem(prevN){
@@ -1406,17 +1620,63 @@ function refreshRem(prevN){
     if(prevN>REM.n&&!noMotion()){old.slice(REM.n).forEach(c=>c.classList.add('sxout'));setTimeout(draw,170)}else draw();
   }
   setC('remBody',on);
-  if(on)requestAnimationFrame(()=>sxInd(g,true));
   updRemStatus();
 }
 function drawDate(){
   const w=$('sxdate');if(!w)return;
-  w.innerHTML=`<label class="sxfield ${exDate?'set':''}" id="exdL">${ic('cal')}<span>${exDate?fmtDateL(exDate):t().pickDate}</span>${exDate?'':ic('chevd','chev')}<input type="date" id="exd" value="${exDate}" aria-label="${t().exDateT}"></label>${exDate?`<button class="sq" id="exdx" type="button" aria-label="${t().del}">${ic('x')}</button>`:''}`;
-  const ed=$('exd');
-  $('exdL').onclick=e=>{if(e.target===ed)return;e.preventDefault();try{ed.showPicker()}catch(x){ed.focus();ed.click()}};
+  w.innerHTML=`<button type="button" class="sxfield ${exDate?'set':''}" id="exdL" aria-label="${t().exDateT}">${ic('cal')}<span>${exDate?fmtDateL(exDate):t().pickDate}</span>${ic('chevd','chev')}</button>${exDate?`<button class="sq" id="exdx" type="button" aria-label="${t().del}">${ic('x')}</button>`:''}`;
+  $('exdL').onclick=()=>pickDate(exDate,setD);
   const setD=v=>{exDate=v||'';try{if(exDate)localStorage.setItem('qcm_examdate',exDate);else localStorage.removeItem('qcm_examdate')}catch(x){}scheduleReminders();drawDate();const f=$('exdL');if(f&&!noMotion()){f.classList.add('pulse')}};
-  ed.onchange=e=>setD(e.target.value);
   const xx=$('exdx');if(xx)xx.onclick=()=>setD('');
+}
+/* ---------- v1.8: in-app date & time pickers (same on phones and tablets) ---------- */
+const LOC=()=>L==='ar'?'ar-LB-u-nu-latn':L==='fr'?'fr-FR':'en-GB';
+const p2=n=>String(n).padStart(2,'0');
+function openSheet(html,bind){const s=$('sheet'),b=$('shbox');b.innerHTML=html;b.scrollTop=0;openOv(s);bind(b);const f=b.querySelector('.pri:not(:disabled)')||b.querySelector('button');if(f)f.focus({preventScroll:true})}
+function pickDate(cur,onSet){
+  const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  let sel=null;if(cur){const [y,m,d]=cur.split('-').map(Number);if(y)sel=new Date(y,m-1,d)}
+  let vm=new Date((sel||t0).getFullYear(),(sel||t0).getMonth(),1);
+  const wd=[...Array(7)].map((_,i)=>new Date(2024,0,8+i).toLocaleDateString(LOC(),{weekday:L==='ar'?'narrow':'short'}).replace('.',''));
+  const prevI=L==='ar'?'fwd':'back',nextI=L==='ar'?'back':'fwd';
+  const head=()=>sel?fmtDateL(`${sel.getFullYear()}-${p2(sel.getMonth()+1)}-${p2(sel.getDate())}`):t().pickDate;
+  const grid=()=>{const off=(vm.getDay()+6)%7,n=new Date(vm.getFullYear(),vm.getMonth()+1,0).getDate();let h='<i></i>'.repeat(off);
+    for(let d=1;d<=n;d++){const dt=new Date(vm.getFullYear(),vm.getMonth(),d),past=dt<t0,on=sel&&+dt===+sel,td=+dt===+t0;h+=`<button type="button" data-d="${d}" class="${on?'on':''}${td?' td':''}"${past?' disabled':''} aria-pressed="${!!on}"><bdi>${d}</bdi></button>`}return h};
+  openSheet(`<div class="pkh"><small>${t().exDateT}</small><b id="pkv">${head()}</b></div>
+   <div class="pkm"><button type="button" class="pkn" id="pkp" aria-label="${t().prevM}">${ic(prevI)}</button><b id="pkml"></b><button type="button" class="pkn" id="pkx" aria-label="${t().nextM}">${ic(nextI)}</button></div>
+   <div class="pkw">${wd.map(x=>`<span>${x}</span>`).join('')}</div><div class="pkd" id="pkd" role="group"></div>
+   <div class="pkb">${cur?`<button type="button" class="pri sec" id="pkc">${ic('trash')}${t().clearD}</button>`:`<button type="button" class="pri sec" id="pkc">${t().cancel}</button>`}<button type="button" class="pri" id="pko" ${sel?'':'disabled'}>${ic('check')}${t().done}</button></div>`,b=>{
+    const draw=dir=>{const g=$('pkd');$('pkml').textContent=vm.toLocaleDateString(LOC(),{month:'long',year:'numeric'});g.innerHTML=grid();
+      if(dir&&!noMotion()){g.classList.remove('pkl','pkr');void g.offsetWidth;g.classList.add(dir>0?'pkr':'pkl')}
+      $('pkp').disabled=vm<=new Date(t0.getFullYear(),t0.getMonth(),1);
+      g.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{sel=new Date(vm.getFullYear(),vm.getMonth(),+x.dataset.d);g.querySelectorAll('[data-d]').forEach(y=>{const o=y===x;y.classList.toggle('on',o);y.setAttribute('aria-pressed',o)});tickTxt('pkv',head());$('pko').disabled=false})};
+    draw(0);
+    $('pkp').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()-1,1);draw(-1)};
+    $('pkx').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1);draw(1)};
+    $('pkc').onclick=()=>{closeOv();if(cur)onSet('')};
+    $('pko').onclick=()=>{if(!sel)return;closeOv();onSet(`${sel.getFullYear()}-${p2(sel.getMonth()+1)}-${p2(sel.getDate())}`)};
+  });
+}
+function pickTime(cur,onSet){
+  let [h,m]=String(cur||'17:00').split(':').map(Number);if(isNaN(h))h=17;if(isNaN(m))m=0;
+  const mins=[0,15,30,45];if(!mins.includes(m)){mins.push(m);mins.sort((a,b)=>a-b)}
+  const v=()=>p2(h)+':'+p2(m),pm=()=>h>=12,h12=()=>h%12||12;
+  openSheet(`<div class="pkh"><small>${t().pickTime}</small><b id="pkv" class="pktm"></b><span class="pks" id="pks"></span></div>
+   <div class="seg pkap" role="group"><button type="button" data-ap="0">${t().am}</button><button type="button" data-ap="1">${t().pm}</button></div>
+   <div class="pkl2">${t().hourL}</div><div class="pkg pkhr" role="group">${[...Array(12)].map((_,i)=>`<button type="button" data-h="${i+1}"><bdi>${i+1}</bdi></button>`).join('')}</div>
+   <div class="pkl2">${t().minL}</div><div class="pkg pkmn" role="group">${mins.map(x=>`<button type="button" data-mi="${x}"><bdi>${p2(x)}</bdi></button>`).join('')}</div>
+   <div class="pkb"><button type="button" class="pri sec" id="pkc">${t().cancel}</button><button type="button" class="pri" id="pko">${ic('check')}${t().done}</button></div>`,b=>{
+    const sync=()=>{tickTxt('pkv',t12(v()));tickTxt('pks',t().slots[slotOf(v())]);
+      b.querySelectorAll('[data-ap]').forEach(x=>{const o=+x.dataset.ap===(pm()?1:0);x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});
+      b.querySelectorAll('[data-h]').forEach(x=>{const o=+x.dataset.h===h12();x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});
+      b.querySelectorAll('[data-mi]').forEach(x=>{const o=+x.dataset.mi===m;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)})};
+    sync();
+    b.querySelectorAll('[data-ap]').forEach(x=>x.onclick=()=>{const want=+x.dataset.ap===1;if(want!==pm())h=(h+12)%24;sync()});
+    b.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>{const k=+x.dataset.h%12;h=pm()?k+12:k;sync()});
+    b.querySelectorAll('[data-mi]').forEach(x=>x.onclick=()=>{m=+x.dataset.mi;sync()});
+    $('pkc').onclick=()=>closeOv();
+    $('pko').onclick=()=>{closeOv();onSet(v())};
+  });
 }
 function settingsPage(anim){
   const keep=screen==='settings'?window.scrollY:0;
@@ -1431,6 +1691,9 @@ function settingsPage(anim){
    <div class="fs"><span class="fa s" aria-hidden="true">A</span><div class="fsr"><div class="fdots" aria-hidden="true">${'<i></i>'.repeat(9)}</div><input type="range" id="fsz" min="1" max="9" step="1" value="${fsLevel()}" aria-label="${t().tsize}"></div><span class="fa b" aria-hidden="true">A</span></div>
    <div class="sxsub">${t().accent}</div>
    <div class="dots sxdots">${Object.keys(ACC).map(k=>`<button type="button" class="dot ${ap.accent===k?'on':''}" data-k="a" data-v="${k}" style="background:${ACC[k][0]}" aria-label="${t().themes[k]}" aria-pressed="${ap.accent===k}">${ic('check')}</button>`).join('')}</div></section>
+  <section class="sxc">${sxHead('book',t().practiceT,t().practiceSub)}
+   <label class="sxtog"><span>${t().confirmT}</span><span class="tg"><input type="checkbox" id="pfC" ${PR.confirm?'checked':''} aria-label="${t().confirmT}"><i></i></span></label><p class="sxhint">${t().confirmD}</p>
+   <label class="sxtog"><span>${t().origT}</span><span class="tg"><input type="checkbox" id="pfO" ${PR.orig?'checked':''} aria-label="${t().origT}"><i></i></span></label><p class="sxhint">${t().origD}</p></section>
   <section class="sxc">${sxHead('cal',t().exDateT,t().exDateSub)}<div class="sxdate" id="sxdate"></div></section>
   ${isNative()?remPanel():''}
   <section class="sxc">${sxHead('cloud',t().backup,t().bkSub)}
@@ -1442,6 +1705,7 @@ function settingsPage(anim){
   $('sb').onclick=home;
   $('verBtn').onclick=openChangelog;
   drawDate();
+  $('pfC').onchange=e=>{PR.confirm=e.target.checked;savePR()};$('pfO').onchange=e=>{PR.orig=e.target.checked;savePR()};
   const ro=$('remOn');if(ro)ro.onchange=()=>setRemN(ro.checked?(REM.lastN||2):0);
   app.querySelectorAll('[data-rn]').forEach(b=>b.onclick=()=>{if(+b.dataset.rn===REM.n)return;sxPick($('remN'),b);setRemN(+b.dataset.rn)});
   const rt=$('remTest');if(rt)rt.onclick=testReminder;
@@ -1607,6 +1871,9 @@ function start(list){
 const scoreHTML=()=>S.mode==='exam'?`<button class="tm" id="tm" type="button" role="timer" aria-label="${t().pauseExam} — ${t().timeLeft}">${ic('clock')}<span id="tmv">${fmt(left())}</span>${S.allowPause===false?'':ic('pause','tmp')}</button>`:
   `<b class="g">${S.ok}</b> ${t().ok} · <button class="wbtn" type="button" data-open><b class="r">${S.bad}</b> ${t().bad}</button>`;
 const starIc=on=>ic('star',on?'f':'');
+/* answer letters: nudge each glyph so it sits in the middle of its circle */
+const LOFF={'أ':.3,'ج':-.17,'ب':-.02,'د':0};
+const letter=k=>{const c=t().L[k]||String(k+1),y=c in LOFF?LOFF[c]:.06;return `<i style="transform:translateY(${y}em)">${c}</i>`};
 const MULTI=new Set([101,102,119]),isMulti=q=>MULTI.has(q.code);
 const okSet=(q,l)=>q[l].opts.map((o,i)=>o.ok?i:-1).filter(i=>i>=0);
 const ansKs=a=>a.ks||[a.k];
@@ -1621,8 +1888,8 @@ function show(focus){
   app.className='';
   app.innerHTML=bar(backBtn('back'),exm?'':chip())+`<div class="top2"><span class="score" id="score">${scoreHTML()}</span><span class="qpos">${multi?`<span class="secl">${ic(q.cat)}<b>${t().cats[q.cat]}</b> ${secIdx}/${secN}</span>`:''}<span>${S.i+1} / ${n}</span></span></div>
   <div class="track"><i id="pg" style="width:${lastPct}%"></i></div>
-  <div class="q"><div class="qc">${IMG[q.code]?`<img alt="${t().signAlt}" src="${IMG[q.code]}">`:''}<h2>${esc(qtext(q))}</h2></div><button class="bm ${fav()?'on':''}" id="bm" type="button" aria-label="${fav()?t().saved:t().save}">${starIc(fav())}</button></div>
-  <div id="opts">${d.opts.map((o,k)=>`<button class="opt" data-k="${k}" type="button" style="--d:${k*55+60}ms"><span class="l">${t().L[k]||k+1}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
+  <div class="q">${PR.orig?`<span class="lno qno"><b>${posIn[q.code]}</b><small>${t().orig} ${q.code}</small></span>`:''}<div class="qc">${IMG[q.code]?`<img alt="${t().signAlt}" src="${IMG[q.code]}">`:''}<h2>${esc(qtext(q))}</h2></div><button class="bm ${fav()?'on':''}" id="bm" type="button" aria-label="${fav()?t().saved:t().save}">${starIc(fav())}</button></div>
+  <div id="opts">${d.opts.map((o,k)=>`<button class="opt" data-k="${k}" type="button" style="--d:${k*55+60}ms"><span class="l">${letter(k)}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
   <div class="fb" id="fb" aria-live="polite"></div>
   <div class="nav">${exm?'':`<button class="pri arrow" id="prv" type="button" aria-label="${t().prev}" ${S.i?'':'disabled'}>${ic('back')}</button>`}<button class="pri go" id="next" type="button" disabled>${exm?(S.i+1<n?t().submit:t().submitFinish):(S.i+1<n?t().next:t().finish)}${ic(exm?'check':(S.i+1<n?'fwd':'check'))}</button></div>`;
   window.scrollTo(0,0);
@@ -1633,7 +1900,7 @@ function show(focus){
   if(exm){if(S.paused)showPaused();else{startTimer();tick()}$('tm').onclick=()=>{if(S.allowPause===false){toast(t().noPauseToast);return}pauseExam();showPaused()}}
   $('bm').onclick=()=>{store.favorites=fav()?store.favorites.filter(c=>c!==q.code):[...store.favorites,q.code];save();const b=$('bm');b.classList.toggle('on',fav());b.innerHTML=starIc(fav());b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');b.setAttribute('aria-label',fav()?t().saved:t().save)};
   const btns=[...app.querySelectorAll('.opt')],fb=$('fb'),nx=$('next');
-  const mq=isMulti(q),good=okSet(q,L),nxLbl=nx.innerHTML;
+  const mq=isMulti(q),good=okSet(q,L),nxLbl=nx.innerHTML,cf=!exm&&!mq&&PR.confirm;
   let pick=-1;const picks=new Set();
   const grade=ks=>ks.length===good.length&&ks.every(k=>good.includes(k));
   const sorted=()=>[...picks].sort((x,y)=>x-y);
@@ -1647,9 +1914,10 @@ function show(focus){
     const sc=$('score');sc.innerHTML=scoreHTML();sc.querySelector(ok?'.g':'.r').classList.add('bump');
     nx.focus({preventScroll:true});
   };
-  if(mq&&!exm&&!a){nx.innerHTML=t().confirmAns+ic('check')}
+  if((mq||cf)&&!exm&&!a){nx.innerHTML=t().confirmAns+ic('check')}
   nx.onclick=()=>{
     if(mq&&!exm&&!S.ans[S.i]){if(picks.size)answer(sorted());return}
+    if(cf&&!S.ans[S.i]){if(pick>=0)answer([pick]);return}
     if(exm){
       if(mq){if(!picks.size)return;const ks=sorted();S.ans[S.i]={k:ks[0],ks,l:L,ok:grade(ks)}}
       else{if(pick<0)return;S.ans[S.i]={k:pick,l:L,ok:pick===right}}
@@ -1667,11 +1935,11 @@ function show(focus){
     nx.innerHTML=nxLbl;nx.disabled=false;
   };
   if(a&&!exm){reveal(a);return}
-  if(exm||mq){fb.className='fb hintc';fb.textContent=mq?t().pickHintM:t().pickHint}
+  if(exm||mq||cf){fb.className='fb hintc';fb.textContent=mq?t().pickHintM:t().pickHint}
   btns.forEach(b=>b.onclick=()=>{
     const k=+b.dataset.k;
     if(mq){picks.has(k)?picks.delete(k):picks.add(k);b.classList.toggle('sel',picks.has(k));b.setAttribute('aria-pressed',picks.has(k));nx.disabled=!picks.size;return}
-    if(exm){pick=k;btns.forEach(x=>{const on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});nx.disabled=false;fb.textContent='';return}
+    if(exm||cf){pick=k;btns.forEach(x=>{const on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});nx.disabled=false;fb.textContent='';return}
     answer([k]);
   });
 }
@@ -1712,7 +1980,7 @@ function examResult(h,keep){
   <div class="chips"><span class="k">${ic('trophy')}${t().passPill(ltr(h.need+'/'+h.n))}</span>${h.used?`<span>${ic('clock')}${t().usedOf(mmss(h.used),mmss(examSecs(h.n)))}</span>`:''}<span>${ic(h.v||'car')}${t().veh[h.v||'car']}</span>${h.tu?`<span class="k">${ic('clock')}${t().timeUpNote(un)}</span>`:''}</div>
   ${SECT.some(s=>ds[s]&&ds[s][1])?`<hr><div class="sx">${SECT.filter(s=>ds[s]&&ds[s][1]).map(s=>{const [a,n]=ds[s],q=a/n*100;return `<div><b>${a}/${n}</b><small>${t().cats[s]}</small><i style="--w:${q}%" class="${barLv(q)}"></i></div>`}).join('')}</div>`:''}</div>
   <div class="ra">${answered?(wrongQs.length?`<button class="p f" id="rsw" type="button">${ic('redo')}${t().redo(wrongQs.length)}</button>`:''):`<button class="p f" id="rsn" type="button">${ic('redo')}${t().retryExam}</button>`}
-   ${ok?`<button id="rss" type="button">${ic('share')}${t().share}</button>`:answered?`<button id="rsn" type="button">${ic('play')}${t().newExam}</button>`:''}<button id="rsh" type="button" class="${ok||answered?'':'f'}">${ic('home')}${t().menu}</button></div>`;
+   ${ok?`<button id="rss" type="button">${ic('share')}${t().share}</button>`:answered?`<button id="rsn" type="button">${ic('play')}${t().newExam}</button><button id="rss" type="button">${ic('share')}${t().share}</button>`:''}<button id="rsh" type="button" class="${ok?'':'f'}">${ic('home')}${t().menu}</button></div>`;
   if(A.length){
     html+=`<div class="lb2">${t().yourAnswers}</div><div class="hxflt" role="group">${[['all',t().fAll,A.length],['wrong',t().fWrong,bad.length],['right',t().fRight,good.length]].map(([k,n,cn])=>`<button type="button" data-rf="${k}" class="${RF===k?'on':''}" aria-pressed="${RF===k}">${n} <i>${cn}</i></button>`).join('')}</div>`;
     html+=list.map(({i,q,l,ks,ok:o},j)=>{const d=q[l],right=d.opts.filter(x=>x.ok).map(x=>x.t).join(' + '),mine=ks?ks.map(k=>d.opts[k]).filter(Boolean).map(x=>x.t).join(' + '):'';
@@ -1725,11 +1993,42 @@ function examResult(h,keep){
   $('rsb').onclick=home;$('rsh').onclick=home;
   const w=$('rsw');if(w)w.onclick=()=>{S.mode='practice';S.shuffle=true;start(shuf(wrongQs))};
   const nn=$('rsn');if(nn)nn.onclick=startExam;
-  const sh=$('rss');if(sh)sh.onclick=()=>shareResult(p,h.ok,h.n,h.d);
+  const sh=$('rss');if(sh)sh.onclick=()=>shareResult(h);
   app.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>{if(RF===b.dataset.rf)return;RF=b.dataset.rf;examResult(h,true)});
+}
+/* ---------- v1.8: practice result (same look as the exam result) ---------- */
+let PF='all';
+function practiceResult(keep){
+  screen='result';app.className='';stopTimer();closeAll();pushEntry();
+  const y=keep?scrollY:0,n=S.list.length,A=S.list.map((q,i)=>{const a=S.ans[i];return a?{i,q,l:q[a.l]?a.l:L,ks:ansKs(a),ok:a.ok}:null}).filter(Boolean),bad=A.filter(x=>!x.ok),good=A.filter(x=>x.ok);
+  const p=n?Math.round(S.ok/n*100):0,R=68,C=2*Math.PI*R,wq=uniq(bad.map(x=>x.q));
+  if(!keep)PF=bad.length?'wrong':'all';
+  const list=PF==='wrong'?bad:PF==='right'?good:A;
+  const ds={};A.forEach(x=>{const c=x.q.cat;ds[c]=ds[c]||[0,0];ds[c][1]++;if(x.ok)ds[c][0]++});const cs=SECT.filter(c=>ds[c]);
+  const md=t().modeL[S.mode==='review'?'review':'practice'];
+  let html=top1(backBtn('rsb'),t().result)+`
+  <div class="rz pr" style="--c:var(--brand)"><div class="hl">${p>=80?t().prGood:p>=50?t().prMid:t().prLow}</div><div class="sl">${t().prSub(S.ok,n)}</div>
+  <div class="rg"><svg viewBox="0 0 156 156" aria-hidden="true"><circle cx="78" cy="78" r="${R}" stroke="var(--surface)"/>${p>0?`<circle id="rzarc" cx="78" cy="78" r="${R}" stroke="var(--brand)" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}"/>`:''}</svg><div class="in"><b>${S.ok}/${n}</b><small>${p}%</small></div></div>
+  <div class="chips"><span class="k">${ic(S.mode==='review'?'rev':'book')}${md}</span>${bad.length?`<span>${ic('x')}${t().fWrong} <bdi>${bad.length}</bdi></span>`:''}</div>
+  ${cs.length>1?`<hr><div class="sx">${cs.map(s=>{const [a,m]=ds[s],q=a/m*100;return `<div><b>${a}/${m}</b><small>${t().cats[s]}</small><i style="--w:${q}%" class="${barLv(q)}"></i></div>`}).join('')}</div>`:''}</div>
+  <div class="ra">${wq.length?`<button class="p f" id="rsw" type="button">${ic('redo')}${t().redo(wq.length)}</button>`:''}<button id="rsa" type="button">${ic('play')}${t().again}</button><button id="rsh" type="button">${ic('home')}${t().menu}</button></div>`;
+  if(A.length){
+    html+=`<div class="lb2">${t().yourAnswers}</div><div class="hxflt" role="group">${[['all',t().fAll,A.length],['wrong',t().fWrong,bad.length],['right',t().fRight,good.length]].map(([k,nm,cn])=>`<button type="button" data-pf="${k}" class="${PF===k?'on':''}" aria-pressed="${PF===k}">${nm} <i>${cn}</i></button>`).join('')}</div>`;
+    html+=list.map(({i,q,l,ks,ok:o},j)=>{const d=q[l],right=d.opts.filter(x=>x.ok).map(x=>x.t).join(' + '),mine=ks.map(k=>d.opts[k]).filter(Boolean).map(x=>x.t).join(' + ');
+      return `<div class="qz${keep?' sxin':''}" style="animation-delay:${Math.min(j,8)*30}ms"><div class="qh"><span class="qn">${i+1}</span><span class="qt">${esc(d.q||t().sign)}</span></div>${IMG[q.code]?`<img src="${IMG[q.code]}" alt="${t().signAlt}">`:''}
+      ${o?`<div class="an ok">${ic('check')}<span>${esc(mine)}</span></div>`:`<div class="an no">${ic('x')}<span>${esc(mine)}</span></div><div class="an ok">${ic('check')}<span>${esc(right)}</span></div>`}</div>`}).join('')||`<p class="empty">${t().noHistF}</p>`;
+  }
+  app.innerHTML=html;
+  if(!keep){enter();window.scrollTo(0,0);const a=$('rzarc');if(a&&a.animate&&!noMotion())a.animate([{strokeDasharray:'0 '+C},{strokeDasharray:C*p/100+' '+C}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'})}
+  else window.scrollTo(0,y);
+  $('rsb').onclick=home;$('rsh').onclick=home;
+  const w=$('rsw');if(w)w.onclick=()=>{S.mode='practice';S.shuffle=true;start(shuf(wq))};
+  const src=S.list.slice();$('rsa').onclick=()=>start(shuf(src));
+  app.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{if(PF===b.dataset.pf)return;PF=b.dataset.pf;practiceResult(true)});
 }
 function result(){
   if(S.mode==='exam'&&S.lastH)return examResult(S.lastH);
+  if(S.mode!=='exam')return practiceResult();
   screen='result';app.className='';stopTimer();closeAll();pushEntry();
   const wm=new Map();S.list.forEach((q,i)=>{const a=S.ans[i];if(a&&a.ok)return;if(!a&&S.mode!=='exam')return;const e=wm.get(q.code)||{q,as:[],un:0};if(a)e.as.push(a);else e.un++;wm.set(q.code,e)});const wl=[...wm.values()];
   const n=S.list.length,p=Math.round(S.ok/n*100),exm=S.mode==='exam',need=S.need||passNeed(n),pass=S.ok>=need,c=exm?(pass?'var(--ok)':'var(--bad)'):'var(--brand)';
@@ -1851,7 +2150,7 @@ function drawLessons(anim){
 }
 
 /* ---------- backup / restore ---------- */
-const BK_KEYS=['qcm_wrong','qcm_wa','qcm_favorites','qcm_exam','qcm_examseen','qcm_history','qcm_appearance','qcm_lang','qcm_srs','qcm_days','qcm_examdate','qcm_rem','qcm_pveh'];
+const BK_KEYS=['qcm_wrong','qcm_wa','qcm_favorites','qcm_exam','qcm_examseen','qcm_history','qcm_appearance','qcm_lang','qcm_srs','qcm_days','qcm_examdate','qcm_rem','qcm_pveh','qcm_prefs'];
 function saveBackup(){
   const data={app:'lebanese-driving-quiz',v:1,date:new Date().toISOString(),keys:{}};
   try{BK_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)data.keys[k]=v})}catch(e){}
@@ -1937,14 +2236,14 @@ function histPage(from,keep){
     html+=`<div class="hxcard" style="--c:${c}"><div class="hxr1"><span class="sco">${h.ok}/${h.n}</span><span class="hxst">${ok?t().pass:t().fail}</span><span class="hxpc">${ltr(p+'%')}</span></div>
      <div class="hxmeta2">${t().examN(h.no)} · ${hTime(h.d)}${h.used?` · ${t().durL} <bdi dir="ltr">${mmss(h.used)}</bdi>`:''}${h.off?'':`<span class="hxtag">${t().tagCustom}</span>`}${h.tu?`<span class="hxtag r">${t().tagTimeUp}</span>`:''}</div>
      ${secs?`<div class="hxsecs">${secs}</div>`:''}
-     <div class="hxacts2${ok?'':' two'}"><button type="button" data-hv="${ix}">${ic('eye')}${t().detailsL}</button>${ok?`<button type="button" data-hs="${ix}">${ic('share')}${t().share}</button>`:''}<button type="button" class="d" data-hd="${ix}">${ic('trash')}${t().delYes}</button></div></div>`;
+     <div class="hxacts2"><button type="button" data-hv="${ix}">${ic('eye')}${t().detailsL}</button><button type="button" data-hs="${ix}">${ic('share')}${t().share}</button><button type="button" class="d" data-hd="${ix}">${ic('trash')}${t().delYes}</button></div></div>`;
   });
   html+=`<button class="hxclr" id="hxclr" type="button">${ic('trash')}<span>${t().clearExams}</span></button>`;
   app.innerHTML=html;if(keep){window.scrollTo(0,ky);app.querySelectorAll('.hxcard,.hxqa,.hxprow,.sbar').forEach((e,k)=>{if(!noMotion()){e.classList.add('sxin');e.style.animationDelay=Math.min(k,8)*25+'ms'}})}else{enter();window.scrollTo(0,0)}
   $('hxb').onclick=()=>HO==='progress'?progressPage():home();
   app.querySelectorAll('[data-hf]').forEach(b=>b.onclick=()=>{if(HF===b.dataset.hf)return;HF=b.dataset.hf;histPage(null,true)});
   app.querySelectorAll('[data-hv]').forEach(b=>b.onclick=()=>examDetail(hist[+b.dataset.hv],'hist'));
-  app.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{const h=hist[+b.dataset.hs];shareResult(pctOf(h),h.ok,h.n,h.d)});
+  app.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>shareResult(hist[+b.dataset.hs]));
   app.querySelectorAll('[data-hd]').forEach(b=>b.onclick=()=>delExam(hist[+b.dataset.hd],()=>histPage()));
   $('hxclr').onclick=()=>openModal(t().clearExamsQ,t().clearExamsT,t().cancel,t().delYes,()=>{hist=[];saveHist();ringLast=null;histPage()});
 }
@@ -1959,7 +2258,7 @@ function examDetail(h,from,keep){
   <span class="hxpill">${ic(ok?'check':'x')}${(ok?t().passPillD:t().failPillD)(h.need+'/'+h.n)}</span>
   <div class="hxmeta">${h.used?`<span>${ic('clock')}${t().usedOf(mmss(h.used),mmss(examSecs(h.n)))}</span>`:''}<span>${ic('exam')}${h.off?t().fmtOff:t().customExam}</span><span>${ic(h.v||'car')}${t().veh[h.v||'car']}</span>${h.tu?`<span class="r">${ic('clock')}${t().tagTimeUp}</span>`:''}${h.np?`<span>⏱️ ${t().noPause}</span>`:''}</div></div>
   ${SECT.some(s=>DS[s]&&DS[s][1])?`<section class="panel hxdsec"><div class="pt">${t().secTitle}</div>${SECT.filter(s=>DS[s]&&DS[s][1]).map(s=>{const [a,n]=DS[s],q=Math.round(a/n*100);return `<div class="sbar"><span class="sn">${t().cats[s]}</span><span class="st"><i style="--w:${q}%" class="${barLv(q)}"></i></span><b>${a}/${n}</b></div>`}).join('')}</section>`:''}
-  <div class="hxdact">${wrongQs.length?`<button class="hxdbtn p full" id="dxr" type="button">${ic('redo')}${t().redoWrongN(wrongQs.length)}</button>`:''}${ok?`<button class="hxdbtn" id="dxs" type="button">${ic('share')}${t().shareRes2}</button>`:''}<button class="hxdbtn d${ok?'':' full'}" id="dxd" type="button">${ic('trash')}${t().delExam}</button></div>
+  <div class="hxdact">${wrongQs.length?`<button class="hxdbtn p full" id="dxr" type="button">${ic('redo')}${t().redoWrongN(wrongQs.length)}</button>`:''}<button class="hxdbtn" id="dxs" type="button">${ic('share')}${t().shareRes2}</button><button class="hxdbtn d" id="dxd" type="button">${ic('trash')}${t().delExam}</button></div>
   <div class="hxdsub">${t().yourAnswers}</div>`;
   if(!A.length)html+=`<p class="note hxold">${ic('info')}<span>${t().ansOld}</span></p>`;
   else{
@@ -1974,12 +2273,12 @@ function examDetail(h,from,keep){
   $('dxb').onclick=back;
   app.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{if(DF===b.dataset.df)return;DF=b.dataset.df;examDetail(h,null,true)});
   const r=$('dxr');if(r)r.onclick=()=>{S.mode='practice';S.shuffle=true;start(shuf(wrongQs))};
-  const s=$('dxs');if(s)s.onclick=()=>shareResult(p,h.ok,h.n,h.d);
+  const s=$('dxs');if(s)s.onclick=()=>shareResult(h);
   $('dxd').onclick=()=>delExam(h,back);
 }
 function fitTops(){app.querySelectorAll('.sxtop').forEach(r=>{const b=r.querySelector('.back'),h=r.querySelector('h1');if(!b||!h)return;const bw=b.offsetWidth+10;r.style.setProperty('--bw',bw+'px');h.classList.remove('shift');if(h.scrollWidth>h.clientWidth+1||h.offsetHeight>parseFloat(getComputedStyle(h).lineHeight)*1.5)h.classList.add('shift')})}
 new MutationObserver(()=>requestAnimationFrame(fitTops)).observe(app,{childList:true});addEventListener('resize',()=>fitTops());
-applyAppearance();applyLang();home();initNative();
+applyAppearance();applyLang();home();initNative();initWidget();
 </script>
 </body>
 </html>
