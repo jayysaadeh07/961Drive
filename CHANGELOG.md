@@ -6,6 +6,8 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## 1.8.4 — 2026-10-08
 
+- Added an iPhone and iPad IPA to the GitHub release after the original Android launch. It requires signing during sideloading. Home screen widgets remain Android-only.
+
 **GitHub edition** — Replaced Dubai with Tajawal in the interface and widgets. Split study data into separate JavaScript files and prepared a signed Android release.
 
 - The home screen and the calendar now count in months and days: “5 months and 10 days until your exam” instead of “161 days”, using real calendar months. Prefer days only? Turn off “Count in months and days” in Settings.

@@ -4,11 +4,11 @@
 
 # 961Drive
 
-### Study for the Lebanese driving licence theory test in العربية · English · Français on Android.
+### Study for the Lebanese driving licence theory test in العربية · English · Français on Android and iOS.
 
 </div>
 
-[Download the latest APK](https://github.com/jayysaadeh07/961Drive/releases/latest) · [Version 1.8.4](CHANGELOG.md) · Android 7.0 and later
+[Android APK](https://github.com/jayysaadeh07/961Drive/releases/download/v1.8.4/961Drive-v1.8.4.apk) · [iPhone and iPad IPA](https://github.com/jayysaadeh07/961Drive/releases/download/v1.8.4/961Drive-v1.8.4.ipa) · [Version 1.8.4](CHANGELOG.md)
 
 | English dashboard | Arabic sign practice | French settings |
 | --- | --- | --- |
@@ -26,7 +26,19 @@
 
 961Drive is an independent study aid. Check current rules and exam requirements with your driving school or the relevant Lebanese authority.
 
+## Install on iPhone or iPad
+
+The iOS 15+ sideload build is available for **1.8.4 only**. It passed build and packaging checks. Testing on a physical device is still pending. Home screen widgets are Android-only.
+
+1. Set up [AltStore Classic](https://faq.altstore.io/altstore-classic/your-altstore) or [SideStore](https://sidestore.io/).
+2. Download the [1.8.4 IPA](https://github.com/jayysaadeh07/961Drive/releases/download/v1.8.4/961Drive-v1.8.4.ipa) to Files.
+3. In the sideloading app, open **My Apps**, tap **+** and select the IPA. The app signs it for your device. Follow its refresh instructions to keep the installation active.
+
+The [iOS project](ios) was added after the original Android tag. See the [exact build source](https://github.com/jayysaadeh07/961Drive/tree/287fcc20057fca9c53152d4681b6b555de489a3b) and [Xcode build](https://github.com/jayysaadeh07/961Drive/actions/runs/50498788344).
+
 ## Install on Android
+
+Requires Android 7.0 or later.
 
 1. Open the [latest release](https://github.com/jayysaadeh07/961Drive/releases/latest) on your phone. Under **Assets**, download the file ending in `.apk`.
 2. Open the download. If prompted, open **Settings → Install unknown apps** and enable **Allow from this source** for the browser or file manager you used. Older devices may call this **Unknown sources**.
