@@ -4,6 +4,14 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## Unreleased
 
+## 1.6.1 — 2026-10-04
+
+- Settings: the language, appearance, reminder and color buttons now stay in the same order in every language, and the switch always works the same way.
+- Smooth settings: the highlight slides to the new choice, reminder times appear and disappear smoothly, and the page no longer jumps.
+- Simpler exam history cards: score, time and sections in 3 lines, with Details, Share and Delete buttons at the bottom.
+- Progress page without repetition: stats and the chart now live only in the exam history, and the “Practice…” arrow comes after the text.
+- No more “Next reminder: today” after you practised, no dot in a 0% ring, and 5 PM now counts as afternoon.
+
 ## 1.6.0 — 2026-10-04
 
 - Exam history: every exam with its score, time and accuracy per section, a Passed / Not passed filter, and share or delete for each exam.
