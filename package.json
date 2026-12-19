@@ -1,6 +1,6 @@
 {
   "name": "lebanese-driving-license",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "private": true,
   "description": "Lebanese driving license study app (Capacitor wrapper)",
   "dependencies": {

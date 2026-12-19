@@ -2,7 +2,7 @@
 
 Study for the Lebanese driving licence theory test in **العربية · English · Français** on Android.
 
-[Download the latest APK](https://github.com/jayysaadeh07/961Drive/releases/latest) · [Version 1.4.1](CHANGELOG.md) · Android 7.0 and later
+[Download the latest APK](https://github.com/jayysaadeh07/961Drive/releases/latest) · [Version 1.4.2](CHANGELOG.md) · Android 7.0 and later
 
 | English dashboard | Arabic sign practice | French settings |
 | --- | --- | --- |

@@ -4,6 +4,11 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## Unreleased
 
+## 1.4.2 — 2026-10-03
+
+- Sharper, bigger icon: the cedar and car now fill the whole icon shape in high resolution.
+- The readiness ring no longer spins every time you return to the home screen; it animates once when the app opens, or when your score changes.
+
 ## 1.4.1 — 2026-10-03
 
 - New, bigger app icon: a Lebanese cedar and a car that fill the icon.

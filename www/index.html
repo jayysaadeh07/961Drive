@@ -455,8 +455,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(var(--sa
 [dir=rtl] .ring svg{transform:rotate(-90deg) scaleY(-1)}
 .ring circle{fill:none;stroke-width:8;stroke-linecap:round}
 .ring .rt{stroke:var(--surface)}
-.ring .rf{stroke:var(--bad);transition:stroke-dasharray .8s var(--ease,ease-out)}
-.ring.ok .rf{stroke:var(--ok)}
+.ring .hrf{stroke:var(--bad)}
+.ring.ok .hrf{stroke:var(--ok)}
 .ring b{position:relative;font:800 21px/1 system-ui,sans-serif;color:var(--ink)}
 .rtx{display:flex;flex-direction:column;gap:2px;min-width:0}
 .rtx small{color:var(--mute);font-size:14px;font-weight:700}
@@ -623,19 +623,22 @@ const FSZ={phone:[.85,.88,.92,.96,1,1.06,1.12,1.18,1.25],wide:[.9,.98,1.06,1.13,
 const fsZoom=v=>(wide()?FSZ.wide:FSZ.phone)[v-1];
 addEventListener('resize',()=>{const z=String(fsZoom(fsLevel())),r=document.documentElement;if(r.style.zoom!==z){r.style.zoom=z;r.style.setProperty('--z',z)}});
 mq.addEventListener&&mq.addEventListener('change',()=>{if(ap.mode==='system')applyAppearance()});
-const APP_VERSION='1.4.1';
+const APP_VERSION='1.4.2';
 const CHANGES={
 ar:[
+['1.4.2','3 تشرين الأول 2026',['الأيقونة أكبر وأوضح: الأرزة والسيارة تملآن شكل الأيقونة بالكامل وبدقة عالية.','دائرة الجاهزية لم تعد تدور في كل مرة تعود فيها إلى الصفحة الرئيسية؛ تتحرك مرة واحدة عند فتح التطبيق فقط أو عندما تتغيّر نتيجتك.']],
 ['1.4.1','3 تشرين الأول 2026',['أيقونة جديدة أكبر وأوضح: أرزة لبنانية وسيارة تملآن الأيقونة.','زر الرجوع في الصفحة الرئيسية يخرج من التطبيق بضغطة واحدة.','دائرة الجاهزية لم تعد تتحرك في كل مرة تعود فيها إلى الصفحة الرئيسية، بل فقط عندما تتغيّر نتيجتك.','اضغط على رقم الإصدار في الإعدادات لرؤية سجل التغييرات.']],
 ['1.4.0','3 تشرين الأول 2026',['صفحة رئيسية جديدة: إحصائياتي، ثم الامتحان التجريبي، ثم التعلّم، ثم التدريب.','دائرة "جاهزيتك للامتحان" تعرض معدل آخر 3 امتحانات وكم ينقصك للنجاح.','بطاقات الأقسام تعرض دقّتك، وعلامة "الأضعف" على القسم الذي تحتاج إليه أكثر.','شعار 961Drive مع الأرزة في أعلى الصفحة.']],
 ['1.3.1','3 تشرين الأول 2026',['اسم التطبيق الجديد: 961Drive.','زر الرجوع في أندرويد يعود داخل التطبيق بدل إغلاقه.','العنوان لم يعد قريباً من الكاميرا، ولا يظهر المحتوى خلف شريط الحالة.','إصلاح الشريط الأحمر في "دقّتك في كل قسم"، وألوان جديدة: أخضر وأصفر وأحمر.','فتح ملفات PDF مباشرة في عارض PDF.','إصلاح الأزرار المقطوعة عند تكبير الخط.']],
 ['1.3.0','3 تشرين الأول 2026',['أول نسخة من تطبيق أندرويد.','أيقونة الأرزة والسيارة.','مشاركة ملفات PDF والنسخة الاحتياطية من التطبيق.']]],
 en:[
+['1.4.2','3 Oct 2026',['Sharper, bigger icon: the cedar and car now fill the whole icon shape in high resolution.','The readiness ring no longer spins every time you return to the home screen; it animates once when the app opens, or when your score changes.']],
 ['1.4.1','3 Oct 2026',['New, bigger app icon: a Lebanese cedar and a car that fill the icon.','Back on the home screen now leaves the app with one press.','The readiness ring no longer re-animates every time you return home, only when your score changes.','Tap the version number in Settings to see this changelog.']],
 ['1.4.0','3 Oct 2026',['New home screen: My stats, then Mock exam, then Learning, then Practice.','“Exam readiness” ring shows your last 3 exams’ average and how far you are from passing.','Section cards show your accuracy, with a “Weakest” tag on the section to focus on.','961Drive logo with the cedar at the top.']],
 ['1.3.1','3 Oct 2026',['New app name: 961Drive.','Android back goes back inside the app instead of closing it.','The title is no longer next to the camera, and content no longer shows behind the status bar.','Fixed the red bar in “Accuracy by section”; bars are now teal, amber or red.','PDFs open directly in a PDF viewer.','Fixed buttons cut off at large text sizes.']],
 ['1.3.0','3 Oct 2026',['First Android app.','Cedar-and-car app icon.','Share PDFs and backups from the app.']]],
 fr:[
+['1.4.2','3 oct. 2026',['Icône plus grande et plus nette : le cèdre et la voiture remplissent toute la forme de l’icône.','Le cercle de préparation ne tourne plus à chaque retour à l’accueil ; il s’anime une fois à l’ouverture ou quand votre score change.']],
 ['1.4.1','3 oct. 2026',['Nouvelle icône plus grande : un cèdre libanais et une voiture qui remplissent l’icône.','Le bouton Retour sur l’accueil quitte l’application en un seul appui.','Le cercle de préparation ne se ré-anime plus à chaque retour à l’accueil, seulement quand votre score change.','Touchez le numéro de version dans les Paramètres pour voir cet historique.']],
 ['1.4.0','3 oct. 2026',['Nouvel accueil : Mes stats, puis Examen blanc, puis Apprentissage, puis Entraînement.','Le cercle « Votre niveau » montre la moyenne de vos 3 derniers examens et l’écart avec la réussite.','Les cartes de section affichent votre précision, avec l’étiquette « Le plus faible ».','Logo 961Drive avec le cèdre en haut.']],
 ['1.3.1','3 oct. 2026',['Nouveau nom : 961Drive.','Le bouton Retour d’Android revient en arrière dans l’application au lieu de la fermer.','Le titre n’est plus collé à la caméra et le contenu n’apparaît plus derrière la barre d’état.','Barre rouge corrigée dans « Précision par section » ; barres en vert, ambre ou rouge.','Les PDF s’ouvrent directement dans un lecteur PDF.','Boutons coupés corrigés avec un grand texte.']],
@@ -823,7 +826,7 @@ function home(){
   app.innerHTML=`<div class="htop"><div class="brand2" dir="ltr">${CEDAR}<span><b>961<i>Drive</i></b><h1 dir="${L==='ar'?'rtl':'ltr'}">${t().title}</h1></span></div><button class="ib" id="gear" type="button" aria-label="${t().settings}">${ic('gear')}</button></div>
   <div class="sect first">${t().secStats}</div>
   <button class="rdy rcard" id="progBtn" type="button" aria-label="${t().progress}">
-    <span class="ring ${ok?'ok':''}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${R}" class="rt"/>${rd===null?'':`<circle cx="40" cy="40" r="${R}" class="rf" id="rf" style="stroke-dasharray:${from} ${C}"/>`}</svg><b>${rd===null?'—':rd+'%'}</b></span>
+    <span class="ring ${ok?'ok':''}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${R}" class="rt"/>${rd===null?'':`<circle cx="40" cy="40" r="${R}" class="hrf" id="rf" style="stroke-dasharray:${dash} ${C}"/>`}</svg><b>${rd===null?'—':rd+'%'}</b></span>
     <span class="rtx"><small>${t().readyTitle}</small><b>${rd===null?t().readyNone:ok?t().readyOk:t().readyGap(80-rd)}</b><em>${rd===null?t().readyNeed:t().readyAvg(last.length)+' • '+t().readyNeed}</em></span>
     ${ic(L==='ar'?'back':'fwd','chev')}
   </button>
@@ -845,7 +848,7 @@ function home(){
   <label class="row"><span>${t().shuffle}</span><span class="tg"><input type="checkbox" id="sh" ${S.shuffle?'checked':''}><i></i></span></label>
 `;
   enter();window.scrollTo(0,0);
-  if(rd!==null&&from!==dash)requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=$('rf');if(f)f.style.strokeDasharray=dash+' '+C}));
+  if(rd!==null&&rd!==ringLast&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const f=$('rf');if(f&&f.animate)f.animate([{strokeDasharray:from+' '+C},{strokeDasharray:dash+' '+C}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'})}
   ringLast=rd;
   $('gear').onclick=()=>settingsPage();
   const go=l=>{S.shuffle=$('sh').checked;S.mode='practice';start(S.shuffle?shuf(l):l)};
