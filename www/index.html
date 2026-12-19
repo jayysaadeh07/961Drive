@@ -1054,6 +1054,53 @@ span.ph{opacity:.35}
 .pqseg{direction:var(--dir,ltr)}
 .pkdate .pkd button.past{background:color-mix(in srgb,var(--surface) 60%,transparent)}
 .vseg{grid-auto-columns:auto}
+
+/* ================= v1.8.3 ================= */
+/* sheets: the panel stays solid and slides; only the dim background fades (no see-through text) */
+.sheet{opacity:1!important;background:rgba(4,11,15,0);backdrop-filter:none;visibility:hidden;transition:background-color var(--m3) var(--ease),visibility 0s linear var(--m3)!important}
+.sheet.open{visibility:visible;background:rgba(4,11,15,calc(.55 * var(--sd,1)));transition:background-color var(--m3) var(--ease),visibility 0s!important}
+.shbox{transform:translateY(calc(100% + 40px));transition:transform .32s cubic-bezier(.2,.8,.2,1),height .32s cubic-bezier(.2,.8,.2,1)}
+.sheet.open .shbox{transform:none}
+.pkdate{transition:transform .32s cubic-bezier(.2,.8,.2,1),--ex .32s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:700px){.shbox{transform:translateY(24px) scale(.96);opacity:0;transition:transform .26s var(--ease),opacity .2s var(--ease)}.sheet.open .shbox{transform:none;opacity:1}}
+/* "what's new" cards appear after the sheet has slid in */
+.chl .clv.fresh{animation-delay:calc(var(--d,0ms) + 160ms)}
+/* time: typing shows the old value as "selected"; every-minute ring on the hand */
+.selv{background:color-mix(in srgb,var(--brand) 30%,transparent);border-radius:6px;padding:0 2px;color:var(--ink)}
+.tpb i.cur{margin-inline-start:2px}
+#tpn button{transition:none}
+.tpsel{opacity:0}.tpsel.on{opacity:1}
+.tpsel .tpsk{fill:var(--brand)}.tpsel .tpsd{fill:var(--brand-ink)}
+/* date: the "in … days" pill takes no space when there's nothing to show */
+.pkrel{transition:opacity var(--m2),max-height var(--m2) var(--ease),margin var(--m2) var(--ease),padding var(--m2);max-height:30px;overflow:hidden;vertical-align:top}
+.pkrel.off{opacity:0;max-height:0;margin-top:0;padding-top:0;padding-bottom:0}
+.pkrel.past{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+/* practice sheet: height follows the chosen view; shuffle switch lives here now */
+.pqbody{transition:height var(--m3) var(--ease);overflow:hidden}
+.pqv{align-self:start}
+.pq .pqmix{margin-top:12px;padding:10px 14px;min-height:0}
+.pq .pqmix span:first-child{font-size:15px}
+/* text under titles in cards: normal line spacing (was huge when it wrapped) */
+.lescard .nm,.rtx{line-height:1.35}
+.lescard .nm small,.lescard .nm em{display:block;line-height:1.45;margin-top:3px}
+.rtx em,.rtx small{display:block;line-height:1.45}
+.lescard .nm b{display:block;line-height:1.3}
+/* reminders: clear space between the ×1 ×2 ×3 choice and the time cards; status lines with their icon */
+#remN{margin-bottom:14px}
+.sxstat{flex-direction:column;align-items:center;gap:4px}
+.sxstat .rl{display:flex;align-items:flex-start;justify-content:center;gap:7px;text-align:start;line-height:1.45}
+.sxstat .rl svg{margin-top:.2em}
+.sxstat .rl.ok{color:var(--ok)}
+.rz .hl .hli{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-inline-end:8px}
+.pill svg.i{flex:none}
+/* lists (what's new, my mistakes) open at about two thirds of the screen; swipe up for full screen */
+.shbox.chl:not(.full){max-height:min(68dvh,calc(100dvh - var(--sat) - 24px))}
+@media(min-width:700px){.shbox.chl:not(.full){max-height:calc(100dvh - 60px)}}
+.pkrel{display:block;width:fit-content;margin:4px auto 0}
+.pkrel.off{margin-top:0}
+/* share picture preview */
+.shprev{display:block;width:min(100%,330px);aspect-ratio:1080/1350;margin:4px auto 0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.shbox.shp:not(.full){max-height:calc(100dvh - var(--sat) - 24px)}
 </style>
 </head>
 <body>
@@ -1106,9 +1153,9 @@ Object.assign(T.fr,{title:'Permis de conduire libanais',sub:'Entraînez-vous, é
 T.ar.mins=s=>{const m=Math.floor(s/60),r=s%60;return (m?arN(m,AM):'')+(r?(m?' و':'')+r+' ثانية':'')};
 T.en.mins=s=>{const m=Math.floor(s/60),r=s%60;return (m?m+' min':'')+(r?(m?' ':'')+r+' s':'')};
 T.fr.mins=s=>{const m=Math.floor(s/60),r=s%60;return (m?m+' min':'')+(r?(m?' ':'')+r+' s':'')};
-Object.assign(T.ar,{remTest:'إرسال تذكير تجريبي',remTestBody:'هكذا ستصلك التذكيرات من 961Drive 🚗',remTestSent:'ستصلك رسالة تجريبية خلال 5 ثوانٍ',remTestFail:'تعذّر إرسال التذكير التجريبي',remNext:x=>'التذكير القادم: '+x,remSkipToday:'تدرّبت اليوم ✅ لذلك لا تذكيرات اليوم.',remExact:'لتصل التذكيرات في وقتها تماماً: اسمح بـ«المنبّهات والتذكيرات»',today:'اليوم',tomorrow:'غداً',pickDate:'اختر التاريخ',pauseExam:'إيقاف مؤقت',pausedTitle:'الامتحان متوقف مؤقتاً',pausedText:x=>'الوقت المتبقي: '+x+'. لا يُحتسب الوقت أثناء الإيقاف.',resume:'متابعة الامتحان',streakT:'أيام تدريب متتالية',streakDays:n=>n===1?'يوم':n===2?'يومان':n<=10?'أيام':'يوماً',cdPast:'بالتوفيق في امتحانك! 🍀',cdToday:'امتحانك اليوم! بالتوفيق 🍀',cdTomorrow:'امتحانك بكرا! راجع أخطاءك اليوم',cdLeft:n=>'باقي '+n+' '+(n<=10?'أيام':'يوماً')+' على امتحانك',revTitle:'مراجعة اليوم',revDue:n=>n===1?'سؤال واحد حان وقت مراجعته':n+' أسئلة أخطأت فيها حان وقت مراجعتها',revNone:d=>d?'لا مراجعة اليوم ✅ • التالية بعد '+(d===1?'يوم':d===2?'يومين':d+' أيام'):'لا مراجعة اليوم ✅',revEmpty:'أي سؤال تخطئ فيه سيعود هنا للمراجعة بعد يوم، ثم 3 أيام، ثم 7 أيام.',exDateT:'موعد امتحانك',exDateHelp:'أدخل تاريخ امتحان الرخصة لترى العدّ التنازلي في الصفحة الرئيسية.',shareRes:'شارك نتيجتك',sharePass:'نجحت في الامتحان التجريبي!',shareFoot:'رخصة السوق اللبنانية • 961Drive',shareText:p=>'نجحت بـ '+p+'% في امتحان رخصة السوق التجريبي على 961Drive 🇱🇧🚗',remT:'تذكير بالتدرّب',remHelp:'كم مرة في اليوم؟ رسالة مختلفة كل مرة، ولا تذكير في اليوم الذي تدرّبت فيه.',remOff:'إيقاف',remN:n=>n+'×',remTimes:'وقت التذكير',remBattery:'إذا لم تصلك التذكيرات: الإعدادات ← التطبيقات ← 961Drive ← البطارية ← غير مقيّد.',remDenied:'لم يُسمح بالإشعارات. فعّلها من إعدادات الهاتف.',remOn:n=>'تم! ستصلك '+(n===1?'رسالة واحدة':n===2?'رسالتان':'3 رسائل')+' يومياً',whatsNew:'ما الجديد؟',changelog:'سجل التغييرات',current:'الحالي',readyTitle:'جاهزيتك للامتحان',readyNone:'ابدأ أول امتحان تجريبي لمعرفة مستواك',readyOk:'أنت جاهز! حافظ على مستواك',readyGap:g=>'ينقصك \u2066'+g+'%\u2069 للنجاح',readyAvg:n=>n===1?'آخر امتحان':'معدل آخر '+n+' امتحانات',readyNeed:'النجاح من \u206680%\u2069',weakest:'الأضعف',accShort:a=>'دقّتك \u2066'+a+'%\u2069',exitAgain:'ارجع مرة أخرى للخروج من التطبيق',practiceTitle:'تدرّب حسب القسم',advanced:'خيارات متقدمة',twiceWrong:'أخطأت فيه مرتين',progress:'تقدّمي',progSub:'نتائج امتحاناتك التجريبية وأين تحتاج إلى التركيز.',progEmpty:'أكمل امتحاناً تجريبياً لترى تقدّمك هنا.',kExams:'امتحانات',kPassed:'نجحت فيها',kAvg5:'معدل آخر 5',kBest:'أفضل نتيجة',trendTitle:'نتائجك الأخيرة',trendNote:n=>'عدد الامتحانات المعروضة: '+n+' • الخط المتقطّع = علامة النجاح 80%',secTitle:'دقّتك في كل قسم',weakTip:(c,a)=>'أضعف قسم لديك: '+c+' ('+a+'%). ركّز عليه.',practiceWeak:c=>'تدرّب على '+c,histTitle:'سجل الامتحانات',clearHist:'مسح سجل النتائج',backup:'نسخة احتياطية',backupHelp:'احفظ أخطاءك والمفضلة ونتائجك في ملف، واسترجعها على جهاز آخر أو بعد مسح المتصفح.',backupSave:'حفظ نسخة احتياطية',backupLoad:'استرجاع من ملف',backupDone:'تم حفظ النسخة الاحتياطية',backupBad:'هذا الملف ليس نسخة احتياطية صالحة',restoreTitle:'استرجاع النسخة؟',restoreText:'سيتم استبدال تقدّمك الحالي بما في الملف.',restoreYes:'استرجاع'});
-Object.assign(T.en,{remTest:'Send a test reminder',remTestBody:'This is how 961Drive reminders will look 🚗',remTestSent:'A test reminder will arrive in 5 seconds',remTestFail:'Could not send the test reminder',remNext:x=>'Next reminder: '+x,remSkipToday:'You practised today ✅ so no more reminders today.',remExact:'For on-time reminders: allow “Alarms & reminders”',today:'today',tomorrow:'tomorrow',pickDate:'Pick a date',pauseExam:'Pause',pausedTitle:'Exam paused',pausedText:x=>'Time left: '+x+'. The clock is stopped while paused.',resume:'Resume exam',streakT:'Days of practice in a row',streakDays:n=>n===1?'day':'days',cdPast:'Good luck with your exam! 🍀',cdToday:'Your exam is today! Good luck 🍀',cdTomorrow:'Your exam is tomorrow! Review your mistakes today',cdLeft:n=>n+' days until your exam',revTitle:'Today’s review',revDue:n=>n===1?'1 question is due for review':n+' questions you got wrong are due for review',revNone:d=>d?'Nothing to review today ✅ • next in '+d+(d===1?' day':' days'):'Nothing to review today ✅',revEmpty:'Questions you get wrong come back here after 1 day, then 3, then 7.',exDateT:'Your exam date',exDateHelp:'Enter the date of your driving test to see a countdown on the home screen.',shareRes:'Share your result',sharePass:'I passed the mock exam!',shareFoot:'Lebanese Driving License • 961Drive',shareText:p=>'I scored '+p+'% on the Lebanese driving license mock exam with 961Drive 🇱🇧🚗',remT:'Study reminders',remHelp:'How many times a day? A different message each time, and no reminder on days you already practised.',remOff:'Off',remN:n=>n+'×',remTimes:'Reminder time',remBattery:'Not getting reminders? Settings → Apps → 961Drive → Battery → Unrestricted.',remDenied:'Notifications are not allowed. Turn them on in your phone settings.',remOn:n=>'Done! You’ll get '+n+(n===1?' reminder':' reminders')+' a day',whatsNew:'What’s new?',changelog:'Changelog',current:'Current',readyTitle:'Exam readiness',readyNone:'Take your first mock exam to see your level',readyOk:'You’re ready! Keep it up',readyGap:g=>g+'% more to pass',readyAvg:n=>n===1?'Last exam':'Average of last '+n+' exams',readyNeed:'Pass mark 80%',weakest:'Weakest',accShort:a=>'Accuracy '+a+'%',exitAgain:'Go back again to exit the app',practiceTitle:'Practice by section',advanced:'Advanced options',twiceWrong:'Wrong twice',progress:'My progress',progSub:'Your mock exam results and where to focus.',progEmpty:'Finish a mock exam to see your progress here.',kExams:'Exams',kPassed:'Passed',kAvg5:'Last 5 average',kBest:'Best score',trendTitle:'Your recent scores',trendNote:n=>'Last '+n+' exams • dashed line = 80% pass mark',secTitle:'Accuracy by section',weakTip:(c,a)=>'Your weakest section: '+c+' ('+a+'%). Focus on it.',practiceWeak:c=>'Practice '+c,histTitle:'Exam history',clearHist:'Clear results history',backup:'Backup',backupHelp:'Save your mistakes, favorites and results to a file, and restore them on another device or after clearing the browser.',backupSave:'Save backup',backupLoad:'Restore from file',backupDone:'Backup saved',backupBad:'This file is not a valid backup',restoreTitle:'Restore backup?',restoreText:'Your current progress will be replaced by the file.',restoreYes:'Restore'});
-Object.assign(T.fr,{remTest:'Envoyer un rappel test',remTestBody:'Voici à quoi ressembleront les rappels 961Drive 🚗',remTestSent:'Un rappel test arrive dans 5 secondes',remTestFail:'Impossible d’envoyer le rappel test',remNext:x=>'Prochain rappel : '+x,remSkipToday:'Vous vous êtes entraîné aujourd’hui ✅ donc plus de rappels aujourd’hui.',remExact:'Pour des rappels à l’heure : autorisez « Alarmes et rappels »',today:'aujourd’hui',tomorrow:'demain',pickDate:'Choisir une date',pauseExam:'Pause',pausedTitle:'Examen en pause',pausedText:x=>'Temps restant : '+x+'. Le chrono est arrêté pendant la pause.',resume:'Reprendre l’examen',streakT:'Jours d’entraînement d’affilée',streakDays:n=>n===1?'jour':'jours',cdPast:'Bonne chance pour votre examen ! 🍀',cdToday:'Votre examen est aujourd’hui ! Bonne chance 🍀',cdTomorrow:'Votre examen est demain ! Révisez vos erreurs aujourd’hui',cdLeft:n=>'Plus que '+n+' jours avant votre examen',revTitle:'Révision du jour',revDue:n=>n===1?'1 question à réviser':n+' questions ratées à réviser',revNone:d=>d?'Rien à réviser aujourd’hui ✅ • prochaine dans '+d+(d===1?' jour':' jours'):'Rien à réviser aujourd’hui ✅',revEmpty:'Les questions ratées reviennent ici après 1 jour, puis 3, puis 7.',exDateT:'Date de votre examen',exDateHelp:'Indiquez la date de votre examen pour voir un compte à rebours sur l’accueil.',shareRes:'Partager mon résultat',sharePass:'J’ai réussi l’examen blanc !',shareFoot:'Permis de conduire libanais • 961Drive',shareText:p=>'J’ai obtenu '+p+' % à l’examen blanc du permis libanais avec 961Drive 🇱🇧🚗',remT:'Rappels d’entraînement',remHelp:'Combien de fois par jour ? Un message différent à chaque fois, et pas de rappel les jours où vous vous êtes déjà entraîné.',remOff:'Non',remN:n=>n+'×',remTimes:'Heure du rappel',remBattery:'Pas de rappels ? Paramètres → Applications → 961Drive → Batterie → Sans restriction.',remDenied:'Les notifications ne sont pas autorisées. Activez-les dans les réglages du téléphone.',remOn:n=>'C’est fait ! '+n+(n===1?' rappel':' rappels')+' par jour',whatsNew:'Quoi de neuf ?',changelog:'Historique des versions',current:'Actuelle',readyTitle:'Votre niveau',readyNone:'Passez un premier examen blanc pour voir votre niveau',readyOk:'Vous êtes prêt ! Continuez',readyGap:g=>'Encore '+g+' % pour réussir',readyAvg:n=>n===1?'Dernier examen':'Moyenne des '+n+' derniers examens',readyNeed:'Réussite à 80 %',weakest:'Le plus faible',accShort:a=>'Précision '+a+' %',exitAgain:'Revenez encore en arrière pour quitter l’application',practiceTitle:'S’entraîner par section',advanced:'Options avancées',twiceWrong:'Ratée deux fois',progress:'Ma progression',progSub:'Vos résultats aux examens blancs et où vous concentrer.',progEmpty:'Terminez un examen blanc pour voir votre progression ici.',kExams:'Examens',kPassed:'Réussis',kAvg5:'Moyenne des 5 derniers',kBest:'Meilleur score',trendTitle:'Vos derniers scores',trendNote:n=>n+' derniers examens • ligne pointillée = seuil de 80 %',secTitle:'Précision par section',weakTip:(c,a)=>'Votre section la plus faible : '+c+' ('+a+' %). Concentrez-vous dessus.',practiceWeak:c=>'S’entraîner : '+c,histTitle:'Historique des examens',clearHist:'Effacer l’historique',backup:'Sauvegarde',backupHelp:'Enregistrez vos erreurs, favoris et résultats dans un fichier, puis restaurez-les sur un autre appareil ou après avoir vidé le navigateur.',backupSave:'Enregistrer une sauvegarde',backupLoad:'Restaurer depuis un fichier',backupDone:'Sauvegarde enregistrée',backupBad:'Ce fichier n’est pas une sauvegarde valide',restoreTitle:'Restaurer la sauvegarde ?',restoreText:'Votre progression actuelle sera remplacée par celle du fichier.',restoreYes:'Restaurer'});
+Object.assign(T.ar,{remTest:'إرسال تذكير تجريبي',remTestBody:'هكذا ستصلك التذكيرات من 961Drive 🚗',remTestSent:'ستصلك رسالة تجريبية خلال 5 ثوانٍ',remTestFail:'تعذّر إرسال التذكير التجريبي',remNext:x=>'التذكير القادم: '+x,remSkipToday:'تدرّبت اليوم، فلا تذكيرات أخرى اليوم',remExact:'لتصل التذكيرات في وقتها تماماً: اسمح بـ«المنبّهات والتذكيرات»',today:'اليوم',tomorrow:'غداً',pickDate:'اختر التاريخ',pauseExam:'إيقاف مؤقت',pausedTitle:'الامتحان متوقف مؤقتاً',pausedText:x=>'الوقت المتبقي: '+x+'. لا يُحتسب الوقت أثناء الإيقاف.',resume:'متابعة الامتحان',streakT:'أيام تدريب متتالية',streakDays:n=>n===1?'يوم':n===2?'يومان':n<=10?'أيام':'يوماً',cdPast:'بالتوفيق في امتحانك!',cdToday:'امتحانك اليوم! بالتوفيق',cdTomorrow:'امتحانك بكرا! راجع أخطاءك اليوم',cdLeft:n=>'باقي '+n+' '+(n<=10?'أيام':'يوماً')+' على امتحانك',revTitle:'مراجعة اليوم',revDue:n=>n===1?'سؤال واحد حان وقت مراجعته':n+' أسئلة أخطأت فيها حان وقت مراجعتها',revNone:d=>d?'لا مراجعة اليوم • التالية بعد '+(d===1?'يوم':d===2?'يومين':d+' أيام'):'لا مراجعة اليوم',revEmpty:'أي سؤال تخطئ فيه سيعود هنا للمراجعة بعد يوم، ثم 3 أيام، ثم 7 أيام.',exDateT:'موعد امتحانك',exDateHelp:'أدخل تاريخ امتحان الرخصة لترى العدّ التنازلي في الصفحة الرئيسية.',shareRes:'شارك نتيجتك',sharePass:'نجحت في الامتحان التجريبي!',shareFoot:'رخصة السوق اللبنانية • 961Drive',shareText:p=>'نجحت بـ '+p+'% في امتحان رخصة السوق التجريبي على 961Drive 🇱🇧🚗',remT:'تذكير بالتدرّب',remHelp:'كم مرة في اليوم؟ رسالة مختلفة كل مرة، ولا تذكير في اليوم الذي تدرّبت فيه.',remOff:'إيقاف',remN:n=>n+'×',remTimes:'وقت التذكير',remBattery:'إذا لم تصلك التذكيرات: الإعدادات ← التطبيقات ← 961Drive ← البطارية ← غير مقيّد.',remDenied:'لم يُسمح بالإشعارات. فعّلها من إعدادات الهاتف.',remOn:n=>'تم! ستصلك '+(n===1?'رسالة واحدة':n===2?'رسالتان':'3 رسائل')+' يومياً',whatsNew:'ما الجديد؟',changelog:'سجل التغييرات',current:'الحالي',readyTitle:'جاهزيتك للامتحان',readyNone:'ابدأ أول امتحان تجريبي لمعرفة مستواك',readyOk:'أنت جاهز! حافظ على مستواك',readyGap:g=>'ينقصك \u2066'+g+'%\u2069 للنجاح',readyAvg:n=>n===1?'آخر امتحان':'معدل آخر '+n+' امتحانات',readyNeed:'النجاح من \u206680%\u2069',weakest:'الأضعف',accShort:a=>'دقّتك \u2066'+a+'%\u2069',exitAgain:'ارجع مرة أخرى للخروج من التطبيق',practiceTitle:'تدرّب حسب القسم',advanced:'خيارات متقدمة',twiceWrong:'أخطأت فيه مرتين',progress:'تقدّمي',progSub:'نتائج امتحاناتك التجريبية وأين تحتاج إلى التركيز.',progEmpty:'أكمل امتحاناً تجريبياً لترى تقدّمك هنا.',kExams:'امتحانات',kPassed:'نجحت فيها',kAvg5:'معدل آخر 5',kBest:'أفضل نتيجة',trendTitle:'نتائجك الأخيرة',trendNote:n=>'عدد الامتحانات المعروضة: '+n+' • الخط المتقطّع = علامة النجاح 80%',secTitle:'دقّتك في كل قسم',weakTip:(c,a)=>'أضعف قسم لديك: '+c+' ('+a+'%). ركّز عليه.',practiceWeak:c=>'تدرّب على '+c,histTitle:'سجل الامتحانات',clearHist:'مسح سجل النتائج',backup:'نسخة احتياطية',backupHelp:'احفظ أخطاءك والمفضلة ونتائجك في ملف، واسترجعها على جهاز آخر أو بعد مسح المتصفح.',backupSave:'حفظ نسخة احتياطية',backupLoad:'استرجاع من ملف',backupDone:'تم حفظ النسخة الاحتياطية',backupBad:'هذا الملف ليس نسخة احتياطية صالحة',restoreTitle:'استرجاع النسخة؟',restoreText:'سيتم استبدال تقدّمك الحالي بما في الملف.',restoreYes:'استرجاع'});
+Object.assign(T.en,{remTest:'Send a test reminder',remTestBody:'This is how 961Drive reminders will look 🚗',remTestSent:'A test reminder will arrive in 5 seconds',remTestFail:'Could not send the test reminder',remNext:x=>'Next reminder: '+x,remSkipToday:'You practised today, so no more reminders today',remExact:'For on-time reminders: allow “Alarms & reminders”',today:'today',tomorrow:'tomorrow',pickDate:'Pick a date',pauseExam:'Pause',pausedTitle:'Exam paused',pausedText:x=>'Time left: '+x+'. The clock is stopped while paused.',resume:'Resume exam',streakT:'Days of practice in a row',streakDays:n=>n===1?'day':'days',cdPast:'Good luck with your exam!',cdToday:'Your exam is today! Good luck',cdTomorrow:'Your exam is tomorrow! Review your mistakes today',cdLeft:n=>n+' days until your exam',revTitle:'Today’s review',revDue:n=>n===1?'1 question is due for review':n+' questions you got wrong are due for review',revNone:d=>d?'Nothing to review today • next in '+d+(d===1?' day':' days'):'Nothing to review today',revEmpty:'Questions you get wrong come back here after 1 day, then 3, then 7.',exDateT:'Your exam date',exDateHelp:'Enter the date of your driving test to see a countdown on the home screen.',shareRes:'Share your result',sharePass:'I passed the mock exam!',shareFoot:'Lebanese Driving License • 961Drive',shareText:p=>'I scored '+p+'% on the Lebanese driving license mock exam with 961Drive 🇱🇧🚗',remT:'Study reminders',remHelp:'How many times a day? A different message each time, and no reminder on days you already practised.',remOff:'Off',remN:n=>n+'×',remTimes:'Reminder time',remBattery:'Not getting reminders? Settings → Apps → 961Drive → Battery → Unrestricted.',remDenied:'Notifications are not allowed. Turn them on in your phone settings.',remOn:n=>'Done! You’ll get '+n+(n===1?' reminder':' reminders')+' a day',whatsNew:'What’s new?',changelog:'Changelog',current:'Current',readyTitle:'Exam readiness',readyNone:'Take your first mock exam to see your level',readyOk:'You’re ready! Keep it up',readyGap:g=>g+'% more to pass',readyAvg:n=>n===1?'Last exam':'Average of last '+n+' exams',readyNeed:'Pass mark 80%',weakest:'Weakest',accShort:a=>'Accuracy '+a+'%',exitAgain:'Go back again to exit the app',practiceTitle:'Practice by section',advanced:'Advanced options',twiceWrong:'Wrong twice',progress:'My progress',progSub:'Your mock exam results and where to focus.',progEmpty:'Finish a mock exam to see your progress here.',kExams:'Exams',kPassed:'Passed',kAvg5:'Last 5 average',kBest:'Best score',trendTitle:'Your recent scores',trendNote:n=>'Last '+n+' exams • dashed line = 80% pass mark',secTitle:'Accuracy by section',weakTip:(c,a)=>'Your weakest section: '+c+' ('+a+'%). Focus on it.',practiceWeak:c=>'Practice '+c,histTitle:'Exam history',clearHist:'Clear results history',backup:'Backup',backupHelp:'Save your mistakes, favorites and results to a file, and restore them on another device or after clearing the browser.',backupSave:'Save backup',backupLoad:'Restore from file',backupDone:'Backup saved',backupBad:'This file is not a valid backup',restoreTitle:'Restore backup?',restoreText:'Your current progress will be replaced by the file.',restoreYes:'Restore'});
+Object.assign(T.fr,{remTest:'Envoyer un rappel test',remTestBody:'Voici à quoi ressembleront les rappels 961Drive 🚗',remTestSent:'Un rappel test arrive dans 5 secondes',remTestFail:'Impossible d’envoyer le rappel test',remNext:x=>'Prochain rappel : '+x,remSkipToday:'Entraînement fait aujourd’hui : plus de rappels aujourd’hui',remExact:'Pour des rappels à l’heure : autorisez « Alarmes et rappels »',today:'aujourd’hui',tomorrow:'demain',pickDate:'Choisir une date',pauseExam:'Pause',pausedTitle:'Examen en pause',pausedText:x=>'Temps restant : '+x+'. Le chrono est arrêté pendant la pause.',resume:'Reprendre l’examen',streakT:'Jours d’entraînement d’affilée',streakDays:n=>n===1?'jour':'jours',cdPast:'Bonne chance pour votre examen !',cdToday:'Votre examen est aujourd’hui ! Bonne chance',cdTomorrow:'Votre examen est demain ! Révisez vos erreurs aujourd’hui',cdLeft:n=>'Plus que '+n+' jours avant votre examen',revTitle:'Révision du jour',revDue:n=>n===1?'1 question à réviser':n+' questions ratées à réviser',revNone:d=>d?'Rien à réviser aujourd’hui • prochaine dans '+d+(d===1?' jour':' jours'):'Rien à réviser aujourd’hui',revEmpty:'Les questions ratées reviennent ici après 1 jour, puis 3, puis 7.',exDateT:'Date de votre examen',exDateHelp:'Indiquez la date de votre examen pour voir un compte à rebours sur l’accueil.',shareRes:'Partager mon résultat',sharePass:'J’ai réussi l’examen blanc !',shareFoot:'Permis de conduire libanais • 961Drive',shareText:p=>'J’ai obtenu '+p+' % à l’examen blanc du permis libanais avec 961Drive 🇱🇧🚗',remT:'Rappels d’entraînement',remHelp:'Combien de fois par jour ? Un message différent à chaque fois, et pas de rappel les jours où vous vous êtes déjà entraîné.',remOff:'Non',remN:n=>n+'×',remTimes:'Heure du rappel',remBattery:'Pas de rappels ? Paramètres → Applications → 961Drive → Batterie → Sans restriction.',remDenied:'Les notifications ne sont pas autorisées. Activez-les dans les réglages du téléphone.',remOn:n=>'C’est fait ! '+n+(n===1?' rappel':' rappels')+' par jour',whatsNew:'Quoi de neuf ?',changelog:'Historique des versions',current:'Actuelle',readyTitle:'Votre niveau',readyNone:'Passez un premier examen blanc pour voir votre niveau',readyOk:'Vous êtes prêt ! Continuez',readyGap:g=>'Encore '+g+' % pour réussir',readyAvg:n=>n===1?'Dernier examen':'Moyenne des '+n+' derniers examens',readyNeed:'Réussite à 80 %',weakest:'Le plus faible',accShort:a=>'Précision '+a+' %',exitAgain:'Revenez encore en arrière pour quitter l’application',practiceTitle:'S’entraîner par section',advanced:'Options avancées',twiceWrong:'Ratée deux fois',progress:'Ma progression',progSub:'Vos résultats aux examens blancs et où vous concentrer.',progEmpty:'Terminez un examen blanc pour voir votre progression ici.',kExams:'Examens',kPassed:'Réussis',kAvg5:'Moyenne des 5 derniers',kBest:'Meilleur score',trendTitle:'Vos derniers scores',trendNote:n=>n+' derniers examens • ligne pointillée = seuil de 80 %',secTitle:'Précision par section',weakTip:(c,a)=>'Votre section la plus faible : '+c+' ('+a+' %). Concentrez-vous dessus.',practiceWeak:c=>'S’entraîner : '+c,histTitle:'Historique des examens',clearHist:'Effacer l’historique',backup:'Sauvegarde',backupHelp:'Enregistrez vos erreurs, favoris et résultats dans un fichier, puis restaurez-les sur un autre appareil ou après avoir vidé le navigateur.',backupSave:'Enregistrer une sauvegarde',backupLoad:'Restaurer depuis un fichier',backupDone:'Sauvegarde enregistrée',backupBad:'Ce fichier n’est pas une sauvegarde valide',restoreTitle:'Restaurer la sauvegarde ?',restoreText:'Votre progression actuelle sera remplacée par celle du fichier.',restoreYes:'Restaurer'});
 
 Object.assign(T.ar,{pdfSec:'ملفات PDF',orgPdf:'الدليل المنظَّم',orgNote:'مرتّب في 3 أقسام مع تمييز الإجابة • 42 صفحة',origPdf:'الملف الأصلي',origNote:'كتيّب الدراسة كما هو • 32 صفحة',openPdf:'فتح'});
 Object.assign(T.en,{pdfSec:'PDF files',orgPdf:'Organized guide',orgNote:'Sorted into 3 sections, answers highlighted • 45 pages',origPdf:'Original file',origNote:'The study manual as it is • 35 pages',openPdf:'Open'});
@@ -1160,9 +1207,9 @@ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
 tune:'<path d="M5 21v-7M5 10V3M12 21v-9M12 8V3M19 21v-5M19 12V3M2 14h6M9 8h6M16 16h6"/>'};
 const ic=(n,c='')=>`<svg class="i ${c}" aria-hidden="true" viewBox="0 0 24 24">${P[n]}</svg>`;
 /* ---------- v1.6.0 ---------- */
-Object.assign(P,{chl:'<path d="M15 6l-6 6 6 6"/>',chr:'<path d="M9 6l6 6-6 6"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',palette:'<path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.2-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/>',cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',chevd:'<path d="M6 9l6 6 6-6"/>',kbd:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>'});
+Object.assign(P,{nopause:'<circle cx="12" cy="13" r="8"/><path d="M10 2h4M12 2v3M10 10.5v5M14 10.5v5M4 4l16 18"/>',party:'<path d="M4 20l4.5-12L16 15.5z"/><path d="M13 4v2M18 8h2M16.5 5.5l1.5-1.5M14 11c1.5-1.5 3.5-2 5-1.5"/>',chl:'<path d="M15 6l-6 6 6 6"/>',chr:'<path d="M9 6l6 6-6 6"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',palette:'<path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.2-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/>',cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',chevd:'<path d="M6 9l6 6 6-6"/>',kbd:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>'});
 const ltr=s=>'⁦'+s+'⁩';
-Object.assign(T.ar,{resPassH:'🎉 مبروك! نجحت',resPassS:'جاهز للامتحان الحقيقي، استمر هكذا',resFailH:'لم تنجح هذه المرة',resFailS:n=>'ينقصك '+arN(n,AQ)+' فقط للنجاح',resNoneS:'انتهى الوقت قبل أن تُجيب على أي سؤال',retryExam:'أعد الامتحان',newExam:'امتحان جديد',durL:'المدة',detailsL:'التفاصيل',cancel:'إلغاء',todayC:'اليوم',pass:'نجحت',weakTip:(c,a)=>'أضعف قسم لديك: '+c+' ('+ltr(a+'%')+'). ركّز عليه.',trendNote:n=>'عدد الامتحانات المعروضة: '+n+' • الخط المتقطّع = علامة النجاح '+ltr('80%'),
+Object.assign(T.ar,{resPassH:'مبروك! نجحت',resPassS:'جاهز للامتحان الحقيقي، استمر هكذا',resFailH:'لم تنجح هذه المرة',resFailS:n=>'ينقصك '+arN(n,AQ)+' فقط للنجاح',resNoneS:'انتهى الوقت قبل أن تُجيب على أي سؤال',retryExam:'أعد الامتحان',newExam:'امتحان جديد',durL:'المدة',detailsL:'التفاصيل',cancel:'إلغاء',todayC:'اليوم',pass:'نجحت',weakTip:(c,a)=>'أضعف قسم لديك: '+c+' ('+ltr(a+'%')+'). ركّز عليه.',trendNote:n=>'عدد الامتحانات المعروضة: '+n+' • الخط المتقطّع = علامة النجاح '+ltr('80%'),
   pickHintM:'اختر الإجابة أو الإجابات الصحيحة ثم اضغط «تأكيد الإجابة»',confirmAns:'تأكيد الإجابة',
   pauseT:'السماح بالإيقاف المؤقت',pauseSub:'إذا أوقفته، يستمر الوقت حتى لو خرجت من التطبيق أو أطفأت الشاشة، مثل الامتحان الحقيقي.',noPause:'بدون إيقاف',noPauseToast:'الإيقاف المؤقت غير مفعّل في هذا الامتحان',
   hExams:'امتحانات',hPassed:'نجحت فيها',hAvg:'المعدل',hLastN:n=>n===1?'آخر امتحان':'آخر '+n+' امتحانات',hPassLine:'النجاح',fAll:'الكل',fPass:'نجحت',fFail:'لم تنجح',yesterday:'أمس',examN:n=>'امتحان '+n,tagCustom:'مخصّص',tagTimeUp:'انتهى الوقت',
@@ -1172,7 +1219,7 @@ Object.assign(T.ar,{resPassH:'🎉 مبروك! نجحت',resPassS:'جاهز لل
   ansOld:'الأجوبة متاحة فقط للامتحانات التي أجريتها بعد تحديث 1.6.0.',viewAll:'عرض كل الامتحانات',noHistF:'لا توجد امتحانات هنا',view:'عرض',share:'مشاركة',
   langT:'اللغة',lookT:'المظهر',exDateSub:'للعدّ التنازلي في الصفحة الرئيسية',remSub:'رسالة مختلفة كل مرة',remEnable:'تفعيل التذكير',remHow:'كم مرة في اليوم؟',slots:['صباحاً','بعد الظهر','مساءً'],remTestShort:'تذكير تجريبي',remNoGet:'لا تصلك؟',remNoGetT:'لا تصلك التذكيرات؟',close:'إغلاق',
   bkSub:'أخطاؤك، المفضلة، نتائجك والمراجعة',bkSave:'حفظ',bkLoad:'استرجاع',lastBk:d=>'آخر نسخة: '+d,lastBkNone:'آخر نسخة: لم تُحفظ بعد'});
-Object.assign(T.en,{resPassH:'🎉 Congrats! You passed',resPassS:'You’re ready for the real exam, keep it up',resFailH:'Not this time',resFailS:n=>n===1?'Just 1 more correct answer to pass':'Just '+n+' more correct answers to pass',resNoneS:'Time ran out before you answered any question',retryExam:'Retake the exam',newExam:'New exam',durL:'time',detailsL:'Details',cancel:'Cancel',todayC:'Today',
+Object.assign(T.en,{resPassH:'Congrats! You passed',resPassS:'You’re ready for the real exam, keep it up',resFailH:'Not this time',resFailS:n=>n===1?'Just 1 more correct answer to pass':'Just '+n+' more correct answers to pass',resNoneS:'Time ran out before you answered any question',retryExam:'Retake the exam',newExam:'New exam',durL:'time',detailsL:'Details',cancel:'Cancel',todayC:'Today',
   pickHintM:'Select the correct answer or answers, then tap Submit',confirmAns:'Submit answer',
   pauseT:'Allow pausing',pauseSub:'When off, the timer keeps running even if you leave the app or turn off the screen, just like the real exam.',noPause:'No pausing',noPauseToast:'Pausing is turned off for this exam',
   hExams:'Exams',hPassed:'Passed',hAvg:'Average',hLastN:n=>n===1?'Last exam':'Last '+n+' exams',hPassLine:'Pass',fAll:'All',fPass:'Passed',fFail:'Not passed',yesterday:'Yesterday',examN:n=>'Exam '+n,tagCustom:'Custom',tagTimeUp:'Time’s up',
@@ -1182,7 +1229,7 @@ Object.assign(T.en,{resPassH:'🎉 Congrats! You passed',resPassS:'You’re read
   ansOld:'Answers are only available for exams taken after the 1.6.0 update.',viewAll:'View all exams',noHistF:'No exams here',view:'View',share:'Share',
   langT:'Language',lookT:'Appearance',exDateSub:'For the countdown on the home screen',remSub:'A different message each time',remEnable:'Turn on reminders',remHow:'How many times a day?',slots:['Morning','Afternoon','Evening'],remTestShort:'Test reminder',remNoGet:'Not arriving?',remNoGetT:'Reminders not arriving?',close:'Close',
   bkSub:'Your mistakes, favorites, results and reviews',bkSave:'Save',bkLoad:'Restore',lastBk:d=>'Last backup: '+d,lastBkNone:'Last backup: never'});
-Object.assign(T.fr,{resPassH:'🎉 Bravo ! Réussi',resPassS:'Prêt pour l’examen réel, continuez ainsi',resFailH:'Pas cette fois',resFailS:n=>n===1?'Plus qu’une bonne réponse pour réussir':'Plus que '+n+' bonnes réponses pour réussir',resNoneS:'Le temps s’est écoulé avant la première réponse',retryExam:'Refaire l’examen',newExam:'Nouvel examen',durL:'durée',detailsL:'Détails',cancel:'Annuler',todayC:'Aujourd’hui',weakTip:(c,a)=>'Votre section la plus faible : '+c+' ('+a+' %). Concentrez-vous dessus.',
+Object.assign(T.fr,{resPassH:'Bravo ! Réussi',resPassS:'Prêt pour l’examen réel, continuez ainsi',resFailH:'Pas cette fois',resFailS:n=>n===1?'Plus qu’une bonne réponse pour réussir':'Plus que '+n+' bonnes réponses pour réussir',resNoneS:'Le temps s’est écoulé avant la première réponse',retryExam:'Refaire l’examen',newExam:'Nouvel examen',durL:'durée',detailsL:'Détails',cancel:'Annuler',todayC:'Aujourd’hui',weakTip:(c,a)=>'Votre section la plus faible : '+c+' ('+a+' %). Concentrez-vous dessus.',
   pickHintM:'Sélectionnez la ou les bonnes réponses, puis validez',confirmAns:'Valider la réponse',
   pauseT:'Autoriser la pause',pauseSub:'Désactivée, le chrono continue même si vous quittez l’appli ou éteignez l’écran, comme à l’examen réel.',noPause:'Sans pause',noPauseToast:'La pause est désactivée pour cet examen',
   hExams:'Examens',hPassed:'Réussis',hAvg:'Moyenne',hLastN:n=>n===1?'Dernier examen':n+' derniers examens',hPassLine:'Réussite',fAll:'Tous',fPass:'Réussis',fFail:'Non réussis',yesterday:'Hier',examN:n=>'Examen '+n,tagCustom:'Personnalisé',tagTimeUp:'Temps écoulé',
@@ -1194,23 +1241,23 @@ Object.assign(T.fr,{resPassH:'🎉 Bravo ! Réussi',resPassS:'Prêt pour l’exa
   bkSub:'Vos erreurs, favoris, résultats et révisions',bkSave:'Enregistrer',bkLoad:'Restaurer',lastBk:d=>'Dernière sauvegarde : '+d,lastBkNone:'Dernière sauvegarde : jamais'});
 /* ---- v1.8.0 strings ---- */
 const AD=['يوم واحد','يومين','أيام','يوماً','يوم'];
-Object.assign(T.ar,{wdS:['إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت','أحد'],inDays:n=>n===0?'اليوم':n===1?'غداً':n===2?'بعد يومين':'بعد '+n+' '+(n<=10?'أيام':'يوماً'),todayS:'اليوم',backClock:'الرجوع للساعة',nextK:'التالي',verNow:'الإصدار الحالي',pqAll:'كل الأسئلة',pqSome:'عدد محدّد',pqOf:n=>'من '+T.ar.qn(n),pqAllSub:s=>s?'كل أسئلة القسم بترتيب عشوائي':'كل أسئلة القسم بالترتيب',pqGo:n=>'ابدأ '+T.ar.qn(n),ordRand:'ترتيب عشوائي',ordSeq:'بالترتيب',pqMax:n=>'الحد الأقصى '+n,
+Object.assign(T.ar,{shotT:'صورة المشاركة',shotSub:'الصورة التي ترسلها بعد الامتحان',shotNew:'الجديدة',shotOld:'الكلاسيكية',shotPrev:'معاينة',shotNone:'قدّم امتحاناً تجريبياً أولاً لترى الصورة',datePast:d=>'الموعد السابق انتهى ('+d+')',ordT:'ترتيب عشوائي',wdS:['إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت','أحد'],inDays:n=>n===0?'اليوم':n===1?'غداً':n===2?'بعد يومين':'بعد '+n+' '+(n<=10?'أيام':'يوماً'),todayS:'اليوم',backClock:'الرجوع للساعة',nextK:'التالي',verNow:'الإصدار الحالي',pqAll:'كل الأسئلة',pqSome:'عدد محدّد',pqOf:n=>'من '+T.ar.qn(n),pqAllSub:s=>s?'كل أسئلة القسم بترتيب عشوائي':'كل أسئلة القسم بالترتيب',pqGo:n=>'ابدأ '+T.ar.qn(n),ordRand:'ترتيب عشوائي',ordSeq:'بالترتيب',pqMax:n=>'الحد الأقصى '+n,
 pickYear:'اختر السنة',pickMonth:'اختر الشهر',typeTime:'اكتب الوقت',wLeaveT:'ترك التدريب؟',wLeaveD:'أنت في منتصف تدريب. هل تريد تركه؟',wLeaveK:'متابعة التدريب',wLeaveExam:'ابدأ الامتحان',wLeaveRev:'ابدأ المراجعة',practiceT:'التدريب',practiceSub:'طريقة عرض الأسئلة',confirmT:'تأكيد الإجابة قبل التصحيح',confirmD:'اختر جوابك ثم اضغط «تأكيد الإجابة»، مثل الامتحان.',origT:'إظهار رقم السؤال الأصلي',origD:'رقم السؤال في الدليل المنظَّم وفي الملف الأصلي، في التدريب والامتحان.',
  done:'تم',clearD:'مسح التاريخ',pickTime:'اختر وقت التذكير',am:'صباحاً',pm:'مساءً',amS:'ص',pmS:'م',hourL:'الساعة',minL:'الدقائق',prevM:'الشهر السابق',nextM:'الشهر التالي',
  shareFailH:'أقترب من النجاح!',shareNeed:n=>n===1?'ينقصني سؤال واحد للنجاح':'ينقصني '+arN(n,AQ)+' للنجاح',shareTextF:p=>'حصلت على '+p+'% في امتحان رخصة السوق التجريبي على 961Drive، وأتدرّب للنجاح 💪 🇱🇧🚗',shareImgFail:'مشاركة كصورة',
- prGood:'👏 أحسنت!',prMid:'جيد، تابع التدرّب',prLow:'لا بأس، التدريب يصنع الفرق',prSub:(a,n)=>a+' صحيح من '+n,again:'تدرّب مرة أخرى',modeL:{practice:'تدريب',review:'مراجعة اليوم',wrong:'أخطائي',fav:'المفضلة'},
+ prGood:'أحسنت!',prMid:'جيد، تابع التدرّب',prLow:'لا بأس، التدريب يصنع الفرق',prSub:(a,n)=>a+' صحيح من '+n,again:'تدرّب مرة أخرى',modeL:{practice:'تدريب',review:'مراجعة اليوم',wrong:'أخطائي',fav:'المفضلة'},
  wReady:'جاهزيتك',wLast:'آخر امتحان',wPassed:'مرات النجاح',wBest:'أفضل نتيجة',wStart:'ابدأ امتحاناً',wExam:'امتحان',wReview:'مراجعة',wToday:'امتحانك اليوم!',wIn:n=>n===1?'غداً':'بعد '+arN(n,AD),wInL:'امتحانك بعد',wDays:n=>arN(n,AD),wNone:'لم تقدّم أي امتحان بعد',wNoneS:'امتحان تجريبي واحد يكفي لمعرفة جاهزيتك',wFirst:'ابدأ أول امتحان',wFirstS:'لمعرفة جاهزيتك',wLast10:'آخر 10 امتحانات',wLine:'خط النجاح 80%',wDue:'مراجعة اليوم',wDueN:n=>arN(n,AQ),wPass:'نجحت',wFail:'لم تنجح'});
-Object.assign(T.en,{wdS:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],inDays:n=>n===0?'Today':n===1?'Tomorrow':'In '+n+' days',todayS:'Today',backClock:'Back to the clock',nextK:'Next',verNow:'Current version',pqAll:'All questions',pqSome:'Set a number',pqOf:n=>'out of '+n,pqAllSub:s=>s?'Every question in this section, shuffled':'Every question in this section, in order',pqGo:n=>'Start '+T.en.qn(n),ordRand:'Random order',ordSeq:'In order',pqMax:n=>'Maximum '+n,
+Object.assign(T.en,{shotT:'Share image',shotSub:'The picture you send after an exam',shotNew:'New',shotOld:'Classic',shotPrev:'Preview',shotNone:'Take a mock exam first to see the picture',datePast:d=>'Your last date has passed ('+d+')',ordT:'Shuffle questions',wdS:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],inDays:n=>n===0?'Today':n===1?'Tomorrow':'In '+n+' days',todayS:'Today',backClock:'Back to the clock',nextK:'Next',verNow:'Current version',pqAll:'All questions',pqSome:'Set a number',pqOf:n=>'out of '+n,pqAllSub:s=>s?'Every question in this section, shuffled':'Every question in this section, in order',pqGo:n=>'Start '+T.en.qn(n),ordRand:'Random order',ordSeq:'In order',pqMax:n=>'Maximum '+n,
 pickYear:'Choose the year',pickMonth:'Choose the month',typeTime:'Type the time',wLeaveT:'Leave this practice?',wLeaveD:'You’re in the middle of a practice. Leave it?',wLeaveK:'Keep practising',wLeaveExam:'Start the exam',wLeaveRev:'Start the review',practiceT:'Practice',practiceSub:'How questions are shown',confirmT:'Confirm before checking',confirmD:'Pick your answer, then tap “Submit answer”, like in the exam.',origT:'Show original question number',origD:'The question’s number in the organized guide and in the original file, in practice and exams.',
  done:'Done',clearD:'Clear date',pickTime:'Choose the reminder time',am:'AM',pm:'PM',amS:'AM',pmS:'PM',hourL:'Hour',minL:'Minutes',prevM:'Previous month',nextM:'Next month',
  shareFailH:'Getting closer!',shareNeed:n=>n===1?'Just 1 more to pass':'Just '+n+' more to pass',shareTextF:p=>'I scored '+p+'% on the Lebanese driving license mock exam with 961Drive, and I’m practising to pass 💪 🇱🇧🚗',shareImgFail:'Share as image',
- prGood:'👏 Well done!',prMid:'Good, keep practising',prLow:'That’s OK, practice makes the difference',prSub:(a,n)=>a+' correct out of '+n,again:'Practise again',modeL:{practice:'Practice',review:'Today’s review',wrong:'My mistakes',fav:'Favorites'},
+ prGood:'Well done!',prMid:'Good, keep practising',prLow:'That’s OK, practice makes the difference',prSub:(a,n)=>a+' correct out of '+n,again:'Practise again',modeL:{practice:'Practice',review:'Today’s review',wrong:'My mistakes',fav:'Favorites'},
  wReady:'Readiness',wLast:'Last exam',wPassed:'Passed',wBest:'Best score',wStart:'Start exam',wExam:'Exam',wReview:'Review',wToday:'Exam today!',wIn:n=>n===1?'Tomorrow':'in '+n+' days',wInL:'Exam in',wDays:n=>n+(n===1?' day':' days'),wNone:'No exams yet',wNoneS:'One mock exam is enough to see how ready you are',wFirst:'Start your first exam',wFirstS:'to see your readiness',wLast10:'Last 10 exams',wLine:'Pass line 80%',wDue:'Today’s review',wDueN:n=>n+(n===1?' question':' questions'),wPass:'Passed',wFail:'Not passed'});
-Object.assign(T.fr,{wdS:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],inDays:n=>n===0?'Aujourd’hui':n===1?'Demain':'Dans '+n+' jours',todayS:'Auj.',backClock:'Revenir à l’horloge',nextK:'Suivant',verNow:'Version actuelle',pqAll:'Toutes les questions',pqSome:'Nombre choisi',pqOf:n=>'sur '+n,pqAllSub:s=>s?'Toutes les questions de la section, mélangées':'Toutes les questions de la section, dans l’ordre',pqGo:n=>'Lancer '+T.fr.qn(n),ordRand:'Ordre aléatoire',ordSeq:'Dans l’ordre',pqMax:n=>'Maximum '+n,
+Object.assign(T.fr,{shotT:'Image à partager',shotSub:'L’image envoyée après un examen',shotNew:'Nouvelle',shotOld:'Classique',shotPrev:'Aperçu',shotNone:'Passez d’abord un examen blanc pour voir l’image',datePast:d=>'La date précédente est passée ('+d+')',ordT:'Mélanger les questions',wdS:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],inDays:n=>n===0?'Aujourd’hui':n===1?'Demain':'Dans '+n+' jours',todayS:'Auj.',backClock:'Revenir à l’horloge',nextK:'Suivant',verNow:'Version actuelle',pqAll:'Toutes les questions',pqSome:'Nombre choisi',pqOf:n=>'sur '+n,pqAllSub:s=>s?'Toutes les questions de la section, mélangées':'Toutes les questions de la section, dans l’ordre',pqGo:n=>'Lancer '+T.fr.qn(n),ordRand:'Ordre aléatoire',ordSeq:'Dans l’ordre',pqMax:n=>'Maximum '+n,
 pickYear:'Choisir l’année',pickMonth:'Choisir le mois',typeTime:'Saisir l’heure',wLeaveT:'Quitter l’entraînement ?',wLeaveD:'Vous êtes en plein entraînement. Le quitter ?',wLeaveK:'Continuer',wLeaveExam:'Commencer l’examen',wLeaveRev:'Commencer la révision',practiceT:'Entraînement',practiceSub:'Affichage des questions',confirmT:'Valider avant la correction',confirmD:'Choisissez votre réponse, puis touchez « Valider la réponse », comme à l’examen.',origT:'Afficher le numéro d’origine',origD:'Le numéro de la question dans le guide organisé et dans le fichier original, à l’entraînement et à l’examen.',
  done:'OK',clearD:'Effacer la date',pickTime:'Heure du rappel',am:'matin',pm:'après-midi',amS:'AM',pmS:'PM',hourL:'Heure',minL:'Minutes',prevM:'Mois précédent',nextM:'Mois suivant',
  shareFailH:'Je m’en rapproche !',shareNeed:n=>n===1?'Plus qu’une bonne réponse pour réussir':'Plus que '+n+' bonnes réponses pour réussir',shareTextF:p=>'J’ai obtenu '+p+' % à l’examen blanc du permis libanais avec 961Drive, et je m’entraîne pour réussir 💪 🇱🇧🚗',shareImgFail:'Partager en image',
- prGood:'👏 Bravo !',prMid:'Bien, continuez à vous entraîner',prLow:'Pas grave, l’entraînement fait la différence',prSub:(a,n)=>a+' bonnes réponses sur '+n,again:'Recommencer',modeL:{practice:'Entraînement',review:'Révision du jour',wrong:'Mes erreurs',fav:'Favoris'},
+ prGood:'Bravo !',prMid:'Bien, continuez à vous entraîner',prLow:'Pas grave, l’entraînement fait la différence',prSub:(a,n)=>a+' bonnes réponses sur '+n,again:'Recommencer',modeL:{practice:'Entraînement',review:'Révision du jour',wrong:'Mes erreurs',fav:'Favoris'},
  wReady:'Préparation',wLast:'Dernier examen',wPassed:'Réussis',wBest:'Meilleur score',wStart:'Commencer',wExam:'Examen',wReview:'Réviser',wToday:'Examen aujourd’hui !',wIn:n=>n===1?'Demain':'dans '+n+' jours',wInL:'Examen dans',wDays:n=>n+(n===1?' jour':' jours'),wNone:'Aucun examen pour l’instant',wNoneS:'Un examen blanc suffit pour voir votre niveau',wFirst:'Premier examen',wFirstS:'pour voir votre niveau',wLast10:'10 derniers examens',wLine:'Seuil 80 %',wDue:'Révision du jour',wDueN:n=>n+(n===1?' question':' questions'),wPass:'Réussi',wFail:'Non réussi'});
 
 const ACC={teal:['#097c87','#e3f4f6','#72d9e1','#08262b','#183a40'],blue:['#2563eb','#eaf1ff','#8db6ff','#102448','#24364f'],purple:['#7c3aed','#efe7ff','#c2a4ff','#24133c','#3a2d4c'],green:['#17844f','#e8f7ef','#77dda3','#102d1d','#1f3d2e'],rose:['#be365b','#ffeaf0','#ff9eb7','#461423','#482533'],amber:['#a55f09','#fff3df','#ffc978','#3e2a0b','#48381f']};
@@ -1222,7 +1269,7 @@ let ap={mode:'system',accent:'teal',size:5};try{ap={...ap,...JSON.parse(localSto
 if(!ACC[ap.accent])ap.accent='teal';
 const mq=window.matchMedia('(prefers-color-scheme: dark)');
 /* Android app: light status-bar icons on the dark theme, dark icons on the light theme */
-function sysBars(dark){try{const SBp=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.StatusBar;if(SBp){SBp.setBackgroundColor({color:dark?'#0d171d':'#f4f7f9'}).catch(()=>{});SBp.setStyle({style:dark?'DARK':'LIGHT'}).catch(()=>{})}}catch(e){}try{const SB=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SystemBars;if(SB&&SB.setStyle)SB.setStyle({style:dark?'DARK':'LIGHT'}).catch(()=>{})}catch(e){}}
+function sysBars(dark){try{const W=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.WidgetBridge;if(W&&W.setBg)W.setBg({color:dark?'#0d171d':'#f4f7f9'}).catch(()=>{})}catch(e){}try{const SBp=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.StatusBar;if(SBp){SBp.setBackgroundColor({color:dark?'#0d171d':'#f4f7f9'}).catch(()=>{});SBp.setStyle({style:dark?'DARK':'LIGHT'}).catch(()=>{})}}catch(e){}try{const SB=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SystemBars;if(SB&&SB.setStyle)SB.setStyle({style:dark?'DARK':'LIGHT'}).catch(()=>{})}catch(e){}}
 function applyAppearance(){
   const dark=ap.mode==='dark'||(ap.mode==='system'&&mq.matches),r=document.documentElement,a=ACC[ap.accent];
   r.dataset.theme=dark?'dark':'light';
@@ -1237,9 +1284,10 @@ const FSZ={phone:[.85,.88,.92,.96,1,1.06,1.12,1.18,1.25],wide:[.9,.98,1.06,1.13,
 const fsZoom=v=>(wide()?FSZ.wide:FSZ.phone)[v-1];
 addEventListener('resize',()=>{const z=String(fsZoom(fsLevel())),r=document.documentElement;if(r.style.zoom!==z){r.style.zoom=z;r.style.setProperty('--z',z)}});
 mq.addEventListener&&mq.addEventListener('change',()=>{if(ap.mode==='system')applyAppearance()});
-const APP_VERSION='1.8.2';
+const APP_VERSION='1.8.3';
 const CHANGES={
 ar:[
+['1.8.3','5 تشرين الأول 2026',['لوحة المفاتيح: نافذة الوقت تلتصق تماماً فوق اللوحة، لا تنقطع ولا تبقى معلّقة بعد إغلاقها، ولا وميض رمادي. وعند إغلاق اللوحة ترجع للساعة مع ما كتبته.','عجلة الدقائق: يمكنك اختيار أي دقيقة (46، 47، 48…) مثل ساعة أندرويد، والرقم الذي تكتبه يظهر محدّداً.','النوافذ تنزلق وهي صلبة دون أن يظهر النص خلفها. «ما الجديد» وقائمة أخطائي تفتح على ثلثي الشاشة: اسحب للأعلى لملء الشاشة وللأسفل لترجع.','صورة المشاركة: اختر في الإعدادات بين التصميم الجديد والكلاسيكي (مع معاينة)، والتصميمان يعرضان نتيجة الأقسام الثلاثة. الشريط في العربية يمتلئ من اليمين.','التاريخ: الأسهم تنزلق مثل السحب، لا فراغ عند عدم الاختيار، والموعد القديم لم يعد يظهر «بعد -7 أيام».','نافذة التدريب بدون فراغ، ومفتاح «ترتيب عشوائي» صار داخلها.','مسافات أوضح في الصفحة الرئيسية والإعدادات، وأيقونات التطبيق بدل الإيموجي.']],
 ['1.8.2','5 تشرين الأول 2026',['اختر عدد الأسئلة قبل التدريب: عند الضغط على أي قسم أو «كل الأسئلة» تظهر نافذة لتختار كل الأسئلة أو عدداً محدّداً (10، 20، 30، 50 أو اكتب العدد). الأسئلة التي أخطأت فيها أو لم ترَها تأتي أولاً، والتطبيق يتذكّر اختيارك.','اختيار التاريخ مثل تقويم سامسونج: كل يوم في مربع، اليوم بإطار، الأيام الماضية باهتة، وتحت التاريخ «بعد … يوماً». اسحب النافذة للأعلى لترى كم يبعد كل يوم.','اسحب يميناً أو يساراً لتغيير الشهر، والشهر التالي يتبع إصبعك.','اختيار الوقت أبسط: حجم ثابت، والسحب للأسفل يغلقه. اضغط مرة ثانية على الساعة أو الدقائق لتكتبها بالأرقام، والنافذة ترتفع فوق لوحة المفاتيح.','«ما الجديد»: عنوان ثابت مع زر إغلاق، وكل إصدار في بطاقة.','قائمة أخطائك أثناء الاختبار تفتح من الأسفل مع زر إغلاق.','أسماء أيام الأسبوع أوضح، والأزرار تتلوّن قليلاً عند الضغط عليها.','سيارة / دراجة نارية / شاحنة على سطر واحد دائماً.']],
 ['1.8.1','5 تشرين الأول 2026',['اختيار تاريخ جديد: اضغط على الشهر لاختيار السنة ثم الشهر ثم اليوم، مع أيام الشهرين المجاورين باهتة. والضغط على اليوم صار يعمل على كل الهواتف.','اختيار وقت جديد بتصميم الساعة: الساعة ثم الدقائق، مع زر ص/م وزر لكتابة الوقت بالأرقام.','النوافذ السفلية (التاريخ، الوقت، ما الجديد) تتحرّك بإصبعك: اسحب للأعلى لتكبر، وللأسفل لتُغلق، والصفحة خلفها لا تتحرّك.','حركة «تذكير بالتدرّب» أنعم: بدون وميض، وبطاقات الأوقات تنزلق عند ×1/×2/×3.','أيقونات السيارة والدراجة والشاحنة أكبر.','الودجت لم يعد يُقصّ، ويتبع الوضع الداكن/الفاتح للهاتف فوراً، والرسوم بشكلها الصحيح.','سؤال «ترك التدريب؟» قبل بدء امتحان من الودجت أثناء التدريب.','إصلاحات صغيرة: الأزرار المنزلقة لا تختفي عند الضغط، لا تكرار لعدد الأخطاء في نتيجة التدريب، ولا زر مشاركة لامتحان بلا إجابات.']],
 ['1.8.0','4 تشرين الأول 2026',['ودجت على الشاشة الرئيسية: جاهزيتك، آخر امتحان، الأيام المتبقية والمراجعة، مع زر «ابدأ امتحاناً». تصميم مختلف لكل حجم، وبلون الواجهة الذي تختاره.','خيار جديد في الإعدادات: «تأكيد الإجابة قبل التصحيح»، فيصبح التدريب مثل الامتحان: تختار ثم تضغط «تأكيد الإجابة».','خيار جديد: «إظهار رقم السؤال الأصلي» في التدريب والامتحان، مثل صفحة الدروس.','مشاركة الامتحان كصورة حتى لو لم تنجح، وصور المشاركة صارت بلون الواجهة الذي تختاره.','شاشة نتيجة جديدة بعد التدريب، بنفس تصميم نتيجة الامتحان.','اختيار التاريخ ووقت التذكير صار من داخل التطبيق، ويعمل على الهاتف والتابلت.','كل الأزرار المتجاورة (السيارة/الدراجة/الشاحنة، ×1/×2/×3، الفلاتر…) صار الاختيار فيها ينزلق بسلاسة، وكل الحركات في التطبيق صارت بنفس السرعة والأسلوب.','التابلت: لوحة «ما الجديد» أعرض، أحرف أ ب ج في وسط دوائرها، وأرقام ترتيب الأقسام لم تعد فوق الأيقونات.']],
@@ -1247,13 +1295,14 @@ ar:[
 ['1.6.1','4 تشرين الأول 2026',['الإعدادات: أزرار اللغة والمظهر وعدد التذكيرات والألوان صارت بنفس الترتيب في كل اللغات، وزر التشغيل يعمل بنفس الاتجاه دائماً.','حركة سلسة في الإعدادات: الاختيار ينزلق إلى الزر الجديد، وبطاقات الأوقات تظهر وتختفي بنعومة، والصفحة لا تقفز عند أي تغيير.','بطاقات سجل الامتحانات أبسط وأسهل للقراءة: النتيجة والوقت والأقسام في 3 أسطر، وأزرار التفاصيل والمشاركة والحذف في الأسفل.','صفحة «تقدّمي» بدون تكرار: الإحصائيات والرسم البياني صارت في سجل الامتحانات فقط، وسهم «تدرّب على…» بعد النص.','لم يعد يظهر «التذكير القادم: اليوم» بعد أن تتدرّب، ولم تعد تظهر نقطة في دائرة 0%، والساعة 5 مساءً صارت «بعد الظهر».']],
 ['1.6.0','4 تشرين الأول 2026',['سجل الامتحانات: كل امتحاناتك مع النتيجة والوقت ودقّتك في كل قسم، مع فلتر نجحت / لم تنجح، ومشاركة أو حذف أي امتحان.','صفحة تفاصيل لكل امتحان: أجوبتك سؤالاً بسؤال (الخاطئة بالأحمر والصحيحة بالأخضر) وزر لإعادة الأسئلة الخاطئة. الأجوبة متاحة للامتحانات الجديدة فقط.','أسئلة «اختر كافة الاحتمالات التي تنطبق»: يمكنك الآن اختيار إجابة أو أكثر ثم تأكيدها، وتُحسب صحيحة فقط إذا اخترت الإجابات الصحيحة كلها.','خيار جديد في إعداد الامتحان: «السماح بالإيقاف المؤقت». عند إيقافه يستمر الوقت حتى لو خرجت من التطبيق، مثل الامتحان الحقيقي.','تصميم جديد للإعدادات: بطاقات أوضح، تذكير بزر تشغيل وأوقات صباحاً / بعد الظهر / مساءً، ونسخة احتياطية بزرّين.','صفحة «تقدّمي» تعرض آخر 3 امتحانات مع زر لعرض السجل كاملاً.','تصحيح أخطاء إملائية ولغوية في الأسئلة الإنكليزية، وإصلاح اتجاه علامة % في النص العربي.']],
 ['1.5.1','3 تشرين الأول 2026',['إصلاح التذكيرات: قناة إشعارات خاصة بأولوية عالية، وزر «إرسال تذكير تجريبي»، وسطر يعرض موعد التذكير القادم.','إذا لم تكن «المنبّهات والتذكيرات» مسموحة، يظهر زر لتفعيلها كي تصل التذكيرات في وقتها.','النسخة الاحتياطية تحفظ الآن المراجعة الذكية والسلسلة وموعد الامتحان وإعدادات التذكير.','دائرة الجاهزية أدق: الامتحان الأطول له وزن أكبر من الامتحان القصير.','الأيقونة الحقيقية في أعلى الصفحة وعلى صورة المشاركة.','خانة موعد الامتحان تعرض «اختر التاريخ» عندما تكون فارغة.','لون شريط الحالة يطابق المظهر على هواتف أندرويد الأقدم.']],
-['1.5.0','3 تشرين الأول 2026',['مراجعة ذكية: السؤال الذي تخطئ فيه يعود بعد يوم، ثم 3 أيام، ثم 7 أيام، حتى تتقنه.','تذكير بالتدرّب: من مرة إلى 3 مرات يومياً، في الأوقات التي تختارها، ورسالة مختلفة كل مرة.','موعد امتحانك: عدّ تنازلي في الصفحة الرئيسية.','سلسلة الأيام 🔥: عدد الأيام المتتالية التي تدرّبت فيها.','شارك نتيجتك: صورة جاهزة لواتساب وإنستغرام بعد النجاح في الامتحان التجريبي.','إصلاح: مؤقّت الامتحان يتوقف عند الخروج من التطبيق أو إطفاء الشاشة، وتظهر شاشة إيقاف عند العودة. يمكنك أيضاً الضغط على المؤقّت لإيقافه.']],
+['1.5.0','3 تشرين الأول 2026',['مراجعة ذكية: السؤال الذي تخطئ فيه يعود بعد يوم، ثم 3 أيام، ثم 7 أيام، حتى تتقنه.','تذكير بالتدرّب: من مرة إلى 3 مرات يومياً، في الأوقات التي تختارها، ورسالة مختلفة كل مرة.','موعد امتحانك: عدّ تنازلي في الصفحة الرئيسية.','سلسلة الأيام: عدد الأيام المتتالية التي تدرّبت فيها.','شارك نتيجتك: صورة جاهزة لواتساب وإنستغرام بعد النجاح في الامتحان التجريبي.','إصلاح: مؤقّت الامتحان يتوقف عند الخروج من التطبيق أو إطفاء الشاشة، وتظهر شاشة إيقاف عند العودة. يمكنك أيضاً الضغط على المؤقّت لإيقافه.']],
 ['1.4.2','3 تشرين الأول 2026',['الأيقونة أكبر وأوضح: الأرزة والسيارة تملآن شكل الأيقونة بالكامل وبدقة عالية.','دائرة الجاهزية لم تعد تدور في كل مرة تعود فيها إلى الصفحة الرئيسية؛ تتحرك مرة واحدة عند فتح التطبيق فقط أو عندما تتغيّر نتيجتك.']],
 ['1.4.1','3 تشرين الأول 2026',['أيقونة جديدة أكبر وأوضح: أرزة لبنانية وسيارة تملآن الأيقونة.','زر الرجوع في الصفحة الرئيسية يخرج من التطبيق بضغطة واحدة.','دائرة الجاهزية لم تعد تتحرك في كل مرة تعود فيها إلى الصفحة الرئيسية، بل فقط عندما تتغيّر نتيجتك.','اضغط على رقم الإصدار في الإعدادات لرؤية سجل التغييرات.']],
 ['1.4.0','3 تشرين الأول 2026',['صفحة رئيسية جديدة: إحصائياتي، ثم الامتحان التجريبي، ثم التعلّم، ثم التدريب.','دائرة "جاهزيتك للامتحان" تعرض معدل آخر 3 امتحانات وكم ينقصك للنجاح.','بطاقات الأقسام تعرض دقّتك، وعلامة "الأضعف" على القسم الذي تحتاج إليه أكثر.','شعار 961Drive مع الأرزة في أعلى الصفحة.']],
 ['1.3.1','3 تشرين الأول 2026',['اسم التطبيق الجديد: 961Drive.','زر الرجوع في أندرويد يعود داخل التطبيق بدل إغلاقه.','العنوان لم يعد قريباً من الكاميرا، ولا يظهر المحتوى خلف شريط الحالة.','إصلاح الشريط الأحمر في "دقّتك في كل قسم"، وألوان جديدة: أخضر وأصفر وأحمر.','فتح ملفات PDF مباشرة في عارض PDF.','إصلاح الأزرار المقطوعة عند تكبير الخط.']],
 ['1.3.0','3 تشرين الأول 2026',['أول نسخة من تطبيق أندرويد.','أيقونة الأرزة والسيارة.','مشاركة ملفات PDF والنسخة الاحتياطية من التطبيق.']]],
 en:[
+['1.8.3','5 October 2026',['Keyboard: the time sheet now sits right on top of the keyboard — no cut-off top, no floating sheet after closing it, no grey flash. Closing the keyboard takes you back to the clock with what you typed.','Minute clock: pick any minute (46, 47, 48…) like the Android clock, and the number you type over shows as selected.','Sheets slide in solid, without the text behind showing through. “What’s new” and the mistakes list open at two thirds of the screen: swipe up for full screen, down to go back.','Share picture: choose the New or Classic design in Settings (with a preview); both show your 3 section scores. Bars fill from the right in Arabic.','Date: the arrows slide like a swipe, no empty gap when nothing is picked, and a past date no longer shows “In -7 days”.','The practice sheet has no empty gap, and the “Shuffle” switch is now inside it.','Cleaner spacing on the home screen and in Settings, and app icons instead of emojis.']],
 ['1.8.2','5 October 2026',['Choose how many questions to practise: tapping a section or “All questions” opens a sheet where you pick all of them or a set number (10, 20, 30, 50, or type it). Questions you got wrong or haven’t seen come first, and your choice is remembered.','The date picker now looks like the Samsung calendar: each day in a box, today outlined, past days faded, and “In … days” under the date. Pull the sheet up to see how far away every day is.','Swipe left or right to change the month — the next month follows your finger.','A simpler time picker: fixed size, swipe down to close. Tap the hour or minutes again to type it, and the sheet sits right on top of the keyboard.','“What’s new”: a header that stays put with a close button, and each version in its own card.','The list of your mistakes during a quiz now opens from the bottom with a close button.','Clearer weekday names, and buttons light up slightly while you press them.','Car / Motorcycle / Truck always fit on one line.']],
 ['1.8.1','5 October 2026',['New date picker: tap the month to choose the year, then the month, then the day, with the neighbouring months’ days faded. Tapping a day now works on every phone.','New clock-style time picker: hour then minutes, with an AM/PM switch and a button to type the time.','Bottom panels (date, time, what’s new) follow your finger: swipe up to expand, down to close, and the page behind stays still.','Smoother “Practice reminder” animation: no flash, and the time cards slide between ×1/×2/×3.','Bigger car, motorcycle and truck icons.','The widget no longer gets cut off, follows your phone’s dark/light mode instantly, and its charts keep their shape.','“Leave this practice?” before starting an exam from the widget mid-practice.','Small fixes: sliding pills don’t vanish when pressed, no repeated wrong count on the practice result, and no Share button for an exam with no answers.']],
 ['1.8.0','4 October 2026',['Home-screen widget: your readiness, last exam, days left and reviews, with a “Start exam” button. A different design for each size, in your accent color.','New setting: “Confirm before checking”, so practice works like the exam: pick an answer, then tap “Submit answer”.','New setting: “Show original question number” in practice and exams, like the Lessons page.','Share an exam as an image even if you didn’t pass, and share images now use your accent color.','New result screen after practice, with the same design as the exam result.','The exam date and reminder times are now picked inside the app, and work on phones and tablets.','Every group of side-by-side buttons (car/motorcycle/truck, ×1/×2/×3, filters…) now slides smoothly, and all animations share the same speed and style.','Tablets: a wider “What’s new” panel, A B C letters centered in their circles, and section-order numbers no longer cover the icons.']],
@@ -1261,13 +1310,14 @@ en:[
 ['1.6.1','4 October 2026',['Settings: the language, appearance, reminder and color buttons now stay in the same order in every language, and the switch always works the same way.','Smooth settings: the highlight slides to the new choice, reminder times appear and disappear smoothly, and the page no longer jumps.','Simpler exam history cards: score, time and sections in 3 lines, with Details, Share and Delete buttons at the bottom.','Progress page without repetition: stats and the chart now live only in the exam history, and the “Practice…” arrow comes after the text.','No more “Next reminder: today” after you practised, no dot in a 0% ring, and 5 PM now counts as afternoon.']],
 ['1.6.0','4 October 2026',['Exam history: every exam with its score, time and accuracy per section, a Passed / Not passed filter, and share or delete for each exam.','Exam details page: your answers question by question (wrong in red, correct in green) and a button to retry the wrong ones. Answers are available for new exams only.','“Select all that apply” questions: you can now pick one or more answers and submit; it counts as correct only if you pick exactly the right answers.','New exam setup option: “Allow pausing”. When off, the timer keeps running even if you leave the app, just like the real exam.','Redesigned settings: clearer cards, a reminder switch with Morning / Afternoon / Evening times, and side-by-side backup buttons.','The Progress page shows your last 3 exams with a button to open the full history.','Fixed spelling and grammar in the English questions, and the direction of % in Arabic text.']],
 ['1.5.1','3 Oct 2026',['Reminders fixed: a dedicated high-priority notification channel, a “Send a test reminder” button, and a line showing when the next reminder is.','If “Alarms & reminders” isn’t allowed, a button appears to allow it so reminders arrive on time.','Backups now include smart review, streak, exam date and reminder settings.','More accurate readiness ring: longer exams count more than short ones.','The real app icon at the top of the home screen and on the share picture.','The exam date box shows “Pick a date” when empty.','The status bar matches the theme on older Android phones.']],
-['1.5.0','3 Oct 2026',['Smart review: a question you get wrong comes back after 1 day, then 3, then 7, until you master it.','Study reminders: 1 to 3 times a day, at times you choose, with a different message each time.','Exam date: a countdown on the home screen.','Daily streak 🔥: how many days in a row you practised.','Share your result: a ready-made picture for WhatsApp and Instagram after you pass a mock exam.','Fix: the exam timer now stops when you leave the app or turn the screen off, and a pause screen appears when you come back. You can also tap the timer to pause.']],
+['1.5.0','3 Oct 2026',['Smart review: a question you get wrong comes back after 1 day, then 3, then 7, until you master it.','Study reminders: 1 to 3 times a day, at times you choose, with a different message each time.','Exam date: a countdown on the home screen.','Daily streak: how many days in a row you practised.','Share your result: a ready-made picture for WhatsApp and Instagram after you pass a mock exam.','Fix: the exam timer now stops when you leave the app or turn the screen off, and a pause screen appears when you come back. You can also tap the timer to pause.']],
 ['1.4.2','3 Oct 2026',['Sharper, bigger icon: the cedar and car now fill the whole icon shape in high resolution.','The readiness ring no longer spins every time you return to the home screen; it animates once when the app opens, or when your score changes.']],
 ['1.4.1','3 Oct 2026',['New, bigger app icon: a Lebanese cedar and a car that fill the icon.','Back on the home screen now leaves the app with one press.','The readiness ring no longer re-animates every time you return home, only when your score changes.','Tap the version number in Settings to see this changelog.']],
 ['1.4.0','3 Oct 2026',['New home screen: My stats, then Mock exam, then Learning, then Practice.','“Exam readiness” ring shows your last 3 exams’ average and how far you are from passing.','Section cards show your accuracy, with a “Weakest” tag on the section to focus on.','961Drive logo with the cedar at the top.']],
 ['1.3.1','3 Oct 2026',['New app name: 961Drive.','Android back goes back inside the app instead of closing it.','The title is no longer next to the camera, and content no longer shows behind the status bar.','Fixed the red bar in “Accuracy by section”; bars are now teal, amber or red.','PDFs open directly in a PDF viewer.','Fixed buttons cut off at large text sizes.']],
 ['1.3.0','3 Oct 2026',['First Android app.','Cedar-and-car app icon.','Share PDFs and backups from the app.']]],
 fr:[
+['1.8.3','5 octobre 2026',['Clavier : la fenêtre de l’heure se place juste au-dessus du clavier — plus de haut coupé, plus de fenêtre flottante après fermeture, plus d’éclair gris. Fermer le clavier ramène à l’horloge avec ce que vous avez tapé.','Horloge des minutes : choisissez n’importe quelle minute (46, 47, 48…) comme l’horloge Android, et le nombre en cours de saisie apparaît sélectionné.','Les fenêtres glissent, opaques, sans laisser voir le texte derrière. « Nouveautés » et la liste d’erreurs s’ouvrent aux deux tiers de l’écran : glissez vers le haut pour le plein écran, vers le bas pour revenir.','Image à partager : choisissez Nouvelle ou Classique dans les Paramètres (avec aperçu) ; les deux montrent vos 3 sections. En arabe, les barres se remplissent depuis la droite.','Date : les flèches glissent comme un balayage, plus d’espace vide sans sélection, et une date passée n’affiche plus « Dans -7 jours ».','La fenêtre d’entraînement n’a plus d’espace vide, et l’option « Mélanger » est à l’intérieur.','Espacements plus nets à l’accueil et dans les Paramètres, et des icônes à la place des emojis.']],
 ['1.8.2','5 octobre 2026',['Choisissez le nombre de questions : en touchant une section ou « Toutes les questions », une fenêtre vous laisse tout prendre ou un nombre précis (10, 20, 30, 50 ou à saisir). Les questions ratées ou jamais vues passent en premier, et votre choix est mémorisé.','Le sélecteur de date ressemble au calendrier Samsung : chaque jour dans une case, aujourd’hui encadré, les jours passés estompés, et « Dans … jours » sous la date. Tirez la fenêtre vers le haut pour voir l’écart de chaque jour.','Glissez à gauche ou à droite pour changer de mois — le mois suivant suit votre doigt.','Un sélecteur d’heure plus simple : taille fixe, glissez vers le bas pour fermer. Touchez encore l’heure ou les minutes pour les saisir ; la fenêtre se place juste au-dessus du clavier.','« Nouveautés » : un en-tête fixe avec un bouton de fermeture, et chaque version dans sa carte.','La liste de vos erreurs pendant un quiz s’ouvre maintenant depuis le bas, avec un bouton de fermeture.','Noms des jours plus clairs, et les boutons s’éclairent légèrement quand vous appuyez.','Voiture / Moto / Camion toujours sur une seule ligne.']],
 ['1.8.1','5 octobre 2026',['Nouveau choix de date : touchez le mois pour choisir l’année, puis le mois, puis le jour, avec les jours des mois voisins estompés. Toucher un jour fonctionne sur tous les téléphones.','Nouveau choix d’heure en forme d’horloge : l’heure puis les minutes, avec AM/PM et un bouton pour saisir l’heure.','Les panneaux du bas (date, heure, nouveautés) suivent votre doigt : glissez vers le haut pour agrandir, vers le bas pour fermer, et la page derrière ne bouge plus.','Animation plus fluide du « Rappel d’entraînement » : sans flash, et les cartes d’heure glissent entre ×1/×2/×3.','Icônes voiture, moto et camion plus grandes.','Le widget n’est plus coupé, suit instantanément le mode sombre/clair du téléphone, et ses graphiques gardent leur forme.','« Quitter l’entraînement ? » avant de lancer un examen depuis le widget en plein entraînement.','Petites corrections : les boutons glissants ne disparaissent plus à l’appui, plus de nombre d’erreurs en double dans le résultat, et plus de bouton Partager pour un examen sans réponse.']],
 ['1.8.0','4 octobre 2026',['Widget pour l’écran d’accueil : votre préparation, le dernier examen, les jours restants et les révisions, avec un bouton « Commencer ». Un design différent pour chaque taille, dans votre couleur.','Nouveau réglage : « Valider avant la correction », pour s’entraîner comme à l’examen : choisir, puis toucher « Valider la réponse ».','Nouveau réglage : « Afficher le numéro d’origine » à l’entraînement et à l’examen, comme dans les Leçons.','Partagez un examen en image même non réussi, et les images de partage prennent votre couleur.','Nouvel écran de résultat après l’entraînement, avec le même design que celui de l’examen.','La date d’examen et l’heure des rappels se choisissent dans l’application, sur téléphone comme sur tablette.','Tous les groupes de boutons (voiture/moto/camion, ×1/×2/×3, filtres…) glissent en douceur, et toutes les animations ont la même vitesse et le même style.','Tablettes : panneau « Nouveautés » plus large, lettres A B C centrées dans leurs cercles, et les numéros d’ordre des sections ne couvrent plus les icônes.']],
@@ -1275,7 +1325,7 @@ fr:[
 ['1.6.1','4 octobre 2026',['Paramètres : les boutons de langue, d’apparence, de rappels et de couleur gardent le même ordre dans toutes les langues, et l’interrupteur fonctionne toujours dans le même sens.','Paramètres fluides : la sélection glisse vers le nouveau choix, les horaires apparaissent et disparaissent en douceur, et la page ne saute plus.','Cartes d’historique plus simples : score, heure et sections sur 3 lignes, avec Détails, Partager et Supprimer en bas.','Page Progrès sans répétition : statistiques et graphique uniquement dans l’historique, et la flèche « S’entraîner… » après le texte.','Plus de « Prochain rappel : aujourd’hui » après l’entraînement, plus de point dans un anneau à 0 %, et 17 h compte comme l’après-midi.']],
 ['1.6.0','4 octobre 2026',['Historique des examens : chaque examen avec son score, sa durée et la précision par section, un filtre Réussis / Non réussis, et partager ou supprimer chaque examen.','Page de détails : vos réponses question par question (fausses en rouge, justes en vert) et un bouton pour refaire les questions ratées. Réponses disponibles pour les nouveaux examens uniquement.','Questions « cochez toutes les bonnes réponses » : vous pouvez choisir une ou plusieurs réponses puis valider ; c’est juste seulement si vous choisissez exactement les bonnes.','Nouvelle option dans la configuration : « Autoriser la pause ». Désactivée, le chrono continue même si vous quittez l’appli, comme à l’examen réel.','Paramètres repensés : cartes plus claires, interrupteur des rappels avec horaires Matin / Après-midi / Soir, et boutons de sauvegarde côte à côte.','La page Progrès affiche vos 3 derniers examens avec un bouton vers l’historique complet.','Corrections d’orthographe et de grammaire dans les questions en anglais, et du sens du % dans le texte arabe.']],
 ['1.5.1','3 oct. 2026',['Rappels corrigés : un canal de notifications prioritaire, un bouton « Envoyer un rappel test » et une ligne indiquant le prochain rappel.','Si « Alarmes et rappels » n’est pas autorisé, un bouton permet de l’activer pour des rappels à l’heure.','Les sauvegardes incluent la révision intelligente, la série, la date d’examen et les rappels.','Cercle de préparation plus juste : les examens longs comptent plus que les courts.','La vraie icône en haut de l’accueil et sur l’image de partage.','La case de date affiche « Choisir une date » quand elle est vide.','La barre d’état suit le thème sur les anciens téléphones Android.']],
-['1.5.0','3 oct. 2026',['Révision intelligente : une question ratée revient après 1 jour, puis 3, puis 7, jusqu’à ce que vous la maîtrisiez.','Rappels d’entraînement : 1 à 3 fois par jour, aux heures choisies, avec un message différent à chaque fois.','Date d’examen : un compte à rebours sur l’accueil.','Série 🔥 : le nombre de jours d’entraînement d’affilée.','Partagez votre résultat : une image prête pour WhatsApp et Instagram après un examen blanc réussi.','Correction : le chrono de l’examen s’arrête quand vous quittez l’application ou éteignez l’écran, et un écran de pause s’affiche au retour. Touchez le chrono pour mettre en pause.']],
+['1.5.0','3 oct. 2026',['Révision intelligente : une question ratée revient après 1 jour, puis 3, puis 7, jusqu’à ce que vous la maîtrisiez.','Rappels d’entraînement : 1 à 3 fois par jour, aux heures choisies, avec un message différent à chaque fois.','Date d’examen : un compte à rebours sur l’accueil.','Série : le nombre de jours d’entraînement d’affilée.','Partagez votre résultat : une image prête pour WhatsApp et Instagram après un examen blanc réussi.','Correction : le chrono de l’examen s’arrête quand vous quittez l’application ou éteignez l’écran, et un écran de pause s’affiche au retour. Touchez le chrono pour mettre en pause.']],
 ['1.4.2','3 oct. 2026',['Icône plus grande et plus nette : le cèdre et la voiture remplissent toute la forme de l’icône.','Le cercle de préparation ne tourne plus à chaque retour à l’accueil ; il s’anime une fois à l’ouverture ou quand votre score change.']],
 ['1.4.1','3 oct. 2026',['Nouvelle icône plus grande : un cèdre libanais et une voiture qui remplissent l’icône.','Le bouton Retour sur l’accueil quitte l’application en un seul appui.','Le cercle de préparation ne se ré-anime plus à chaque retour à l’accueil, seulement quand votre score change.','Touchez le numéro de version dans les Paramètres pour voir cet historique.']],
 ['1.4.0','3 oct. 2026',['Nouvel accueil : Mes stats, puis Examen blanc, puis Apprentissage, puis Entraînement.','Le cercle « Votre niveau » montre la moyenne de vos 3 derniers examens et l’écart avec la réussite.','Les cartes de section affichent votre précision, avec l’étiquette « Le plus faible ».','Logo 961Drive avec le cèdre en haut.']],
@@ -1287,7 +1337,7 @@ let S={list:[],i:0,ok:0,bad:0,wrong:[],ans:{},shuffle:true,mode:'practice',need:
 let screen='home',lastPct=0,armed=false,tt,armT,tmr=null;
 let store={wrong:[],wa:{},favorites:[]};
 /* v1.8: practice preferences */
-let PR={confirm:false,orig:false};try{PR={...PR,...JSON.parse(localStorage.getItem('qcm_prefs')||'{}')}}catch(e){}
+let PR={confirm:false,orig:false,shot:'new'};try{PR={...PR,...JSON.parse(localStorage.getItem('qcm_prefs')||'{}')}}catch(e){}
 const savePR=()=>{try{localStorage.setItem('qcm_prefs',JSON.stringify(PR))}catch(e){}};
 try{for(const [k,f] of [['wrong','qcm_wrong'],['wa','qcm_wa'],['favorites','qcm_favorites']]){const v=localStorage.getItem(f);if(v)store[k]=JSON.parse(v)}}catch(e){}
 Object.keys(store.wa).forEach(c=>{if(typeof store.wa[c]==='number')store.wa[c]={l:'ar',k:store.wa[c]}});
@@ -1524,9 +1574,9 @@ function initNative(){
 
 /* ---------- study reminders (Android app: local notifications, no internet needed) ---------- */
 const REM_MSG={
-ar:[['عشر دقائق تدريب اليوم تقرّبك من الرخصة 🚗',null,null],['عندك {w} أسئلة غلط بتستنّاك، يلا نصلّحهم ✍️','w','wrong'],['{r} أسئلة جاهزة للمراجعة اليوم 🔁','r','review'],['آخر امتحان: {s}%. جرّب امتحان تجريبي جديد وشوف إذا تحسّنت 📈','s','exam'],['أضعف قسم عندك: {k}. خمس دقائق عليه بتفرق كتير 💪','k',null],['باقي {d} أيام على امتحانك! امتحان تجريبي اليوم؟ ⏳','d','exam'],['🔥 {st} أيام متتالية! لا تخسر السلسلة اليوم','st',null],['الإشارات بتنتسى بسرعة… راجعها شوي 🚦',null,null],['امتحان تجريبي كامل = 15 دقيقة. عندك وقت؟ ⏱️',null,'exam'],['السواقة الآمنة بتبلّش بالدرس 📘 يلا سؤالين؟',null,null],['خليك جاهز للرخصة 🇱🇧 تدريب صغير هلّق؟',null,null],['كل سؤال بتحلّو اليوم هو سؤال ما رح يفاجئك بالامتحان ✅',null,null]],
-en:[['10 minutes of practice today gets you closer to your license 🚗',null,null],['{w} wrong answers are waiting for you. Let’s fix them ✍️','w','wrong'],['{r} questions are ready for review today 🔁','r','review'],['Last exam: {s}%. Try a new mock exam and see if you improved 📈','s','exam'],['Your weakest section: {k}. Five minutes on it makes a big difference 💪','k',null],['{d} days until your exam! Mock exam today? ⏳','d','exam'],['🔥 {st}-day streak! Don’t break it today','st',null],['Road signs are easy to forget… a quick review? 🚦',null,null],['A full mock exam takes 15 minutes. Got time? ⏱️',null,'exam'],['Safe driving starts with studying 📘 A couple of questions?',null,null],['Stay ready for your license 🇱🇧 Quick practice now?',null,null],['Every question you solve today won’t surprise you in the exam ✅',null,null]],
-fr:[['10 minutes d’entraînement aujourd’hui vous rapprochent du permis 🚗',null,null],['{w} erreurs vous attendent. On les corrige ? ✍️','w','wrong'],['{r} questions à réviser aujourd’hui 🔁','r','review'],['Dernier examen : {s} %. Un nouvel examen blanc pour voir vos progrès ? 📈','s','exam'],['Votre section la plus faible : {k}. Cinq minutes dessus font la différence 💪','k',null],['Plus que {d} jours avant votre examen ! Un examen blanc aujourd’hui ? ⏳','d','exam'],['🔥 {st} jours d’affilée ! Ne cassez pas la série aujourd’hui','st',null],['Les panneaux s’oublient vite… une petite révision ? 🚦',null,null],['Un examen blanc complet = 15 minutes. Vous avez le temps ? ⏱️',null,'exam'],['La conduite sûre commence par l’étude 📘 Quelques questions ?',null,null],['Restez prêt pour le permis 🇱🇧 Un petit entraînement ?',null,null],['Chaque question résolue aujourd’hui ne vous surprendra pas à l’examen ✅',null,null]]};
+ar:[['عشر دقائق تدريب اليوم تقرّبك من الرخصة 🚗',null,null],['عندك {w} أسئلة غلط بتستنّاك، يلا نصلّحهم ✍️','w','wrong'],['{r} أسئلة جاهزة للمراجعة اليوم 🔁','r','review'],['آخر امتحان: {s}%. جرّب امتحان تجريبي جديد وشوف إذا تحسّنت 📈','s','exam'],['أضعف قسم عندك: {k}. خمس دقائق عليه بتفرق كتير 💪','k',null],['باقي {d} أيام على امتحانك! امتحان تجريبي اليوم؟ ⏳','d','exam'],['🔥 {st} أيام متتالية! لا تخسر السلسلة اليوم','st',null],['الإشارات بتنتسى بسرعة… راجعها شوي 🚦',null,null],['امتحان تجريبي كامل = 15 دقيقة. عندك وقت؟ ⏱️',null,'exam'],['السواقة الآمنة بتبلّش بالدرس 📘 يلا سؤالين؟',null,null],['خليك جاهز للرخصة 🇱🇧 تدريب صغير هلّق؟',null,null],['كل سؤال بتحلّو اليوم هو سؤال ما رح يفاجئك بالامتحان',null,null]],
+en:[['10 minutes of practice today gets you closer to your license 🚗',null,null],['{w} wrong answers are waiting for you. Let’s fix them ✍️','w','wrong'],['{r} questions are ready for review today 🔁','r','review'],['Last exam: {s}%. Try a new mock exam and see if you improved 📈','s','exam'],['Your weakest section: {k}. Five minutes on it makes a big difference 💪','k',null],['{d} days until your exam! Mock exam today? ⏳','d','exam'],['🔥 {st}-day streak! Don’t break it today','st',null],['Road signs are easy to forget… a quick review? 🚦',null,null],['A full mock exam takes 15 minutes. Got time? ⏱️',null,'exam'],['Safe driving starts with studying 📘 A couple of questions?',null,null],['Stay ready for your license 🇱🇧 Quick practice now?',null,null],['Every question you solve today won’t surprise you in the exam',null,null]],
+fr:[['10 minutes d’entraînement aujourd’hui vous rapprochent du permis 🚗',null,null],['{w} erreurs vous attendent. On les corrige ? ✍️','w','wrong'],['{r} questions à réviser aujourd’hui 🔁','r','review'],['Dernier examen : {s} %. Un nouvel examen blanc pour voir vos progrès ? 📈','s','exam'],['Votre section la plus faible : {k}. Cinq minutes dessus font la différence 💪','k',null],['Plus que {d} jours avant votre examen ! Un examen blanc aujourd’hui ? ⏳','d','exam'],['🔥 {st} jours d’affilée ! Ne cassez pas la série aujourd’hui','st',null],['Les panneaux s’oublient vite… une petite révision ? 🚦',null,null],['Un examen blanc complet = 15 minutes. Vous avez le temps ? ⏱️',null,'exam'],['La conduite sûre commence par l’étude 📘 Quelques questions ?',null,null],['Restez prêt pour le permis 🇱🇧 Un petit entraînement ?',null,null],['Chaque question résolue aujourd’hui ne vous surprendra pas à l’examen',null,null]]};
 const saveRem=()=>{try{localStorage.setItem('qcm_rem',JSON.stringify(REM))}catch(e){}};
 const LN=()=>isNative()&&window.Capacitor.Plugins.LocalNotifications;
 async function setRemN(n){
@@ -1549,9 +1599,9 @@ async function updRemStatus(){
   try{
     const pend=(await P.getPending()).notifications.filter(x=>x.id>=1000).map(x=>new Date(x.schedule&&x.schedule.at)).filter(d=>!isNaN(d)&&!(activeToday()&&dayN(d.getTime())===dayN())).sort((a,b)=>a-b);
     let s='';
-    if(activeToday())s=t().remSkipToday+' ';
-    if(pend.length){const d=pend[0],dd=dayN(d.getTime())-dayN();s+=t().remNext((dd===0?t().today:dd===1?t().tomorrow:fmtDate(d.getTime()))+' '+fmtTime(d))}
-    el.textContent=s;
+    if(activeToday())s+=`<span class="rl ok">${ic('check')}<span>${esc(t().remSkipToday)}</span></span>`;
+    if(pend.length){const d=pend[0],dd=dayN(d.getTime())-dayN();s+=`<span class="rl">${ic('clock')}<span>${esc(t().remNext((dd===0?t().today:dd===1?t().tomorrow:fmtDate(d.getTime()))+' '+fmtTime(d)))}</span></span>`}
+    el.innerHTML=s;
   }catch(e){}
   try{
     const ex=$('rexact');if(!ex||!P.checkExactNotificationSetting)return;
@@ -1602,37 +1652,65 @@ function routeFromNotif(go){if(go==='review'&&dueList().length)startReview();els
 
 /* ---------- share your result: a picture card for WhatsApp / Instagram (v1.8: pass + not passed, in your accent color) ---------- */
 const hexMix=(a,b,k)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('')};
-async function shareResult(h){
+/* v1.8.3: two designs — "new" (your accent colour) and "classic" (the original teal card with the app icon), both with the 3 section scores */
+async function drawShare(h,style){
   try{await document.fonts.ready}catch(e){}
-  const p=pctOf(h),ok=hPass(h),n=h.n,acc=ACC[ap.accent]||ACC.teal,A0=acc[0];
+  const p=pctOf(h),ok=hPass(h),n=h.n,old=style==='old',acc=old?['#14a3ad']:(ACC[ap.accent]||ACC.teal),A0=acc[0];
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),rtl=L==='ar',F="'Tajawal',Tahoma,sans-serif",NF='system-ui,sans-serif';
   const dir=d=>{x.direction=d?'rtl':'ltr'};
-  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,hexMix(A0,'#ffffff',.08));g.addColorStop(.5,hexMix(A0,'#0b151b',.45));g.addColorStop(1,hexMix(A0,'#071014',.82));x.fillStyle=g;x.fillRect(0,0,W,H);
-  const rg=x.createRadialGradient(W/2,640,0,W/2,640,560);rg.addColorStop(0,'rgba(255,255,255,.16)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
   const rr=(X0,Y0,w,hh,r)=>{x.beginPath();x.moveTo(X0+r,Y0);x.arcTo(X0+w,Y0,X0+w,Y0+hh,r);x.arcTo(X0+w,Y0+hh,X0,Y0+hh,r);x.arcTo(X0,Y0+hh,X0,Y0,r);x.arcTo(X0,Y0,X0+w,Y0,r);x.closePath()};
-  /* logo tile */
-  const S=150,X0=W/2-S/2,Y0=64;x.save();rr(X0,Y0,S,S,40);x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=30;x.fillStyle='rgba(255,255,255,.16)';x.fill();x.restore();
-  try{const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MARK.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" ').replace(/currentColor/g,'#ffffff'));await im.decode();x.drawImage(im,X0+18,Y0+18,S-36,S-36)}catch(e){}
-  x.textAlign='center';dir(0);x.fillStyle='#fff';x.font=`800 58px ${NF}`;x.fillText('961Drive',W/2,292);
-  dir(rtl);x.font=`700 56px ${F}`;x.fillStyle='#ffffff';x.fillText(ok?t().sharePass:t().shareFailH,W/2,400);
-  /* ring */
-  const cx=W/2,cy=650,R=180,arc=ok?'#7cf0a6':'#ffc46b';x.lineWidth=34;x.lineCap='round';x.strokeStyle='rgba(255,255,255,.16)';x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.stroke();
-  if(p>0){x.strokeStyle=arc;x.beginPath();x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*p/100);x.stroke()}
-  dir(0);x.fillStyle='#fff';x.font=`800 112px ${NF}`;x.fillText(p+'%',cx,cy+30);
-  x.font=`700 44px ${NF}`;x.fillStyle='rgba(255,255,255,.75)';x.fillText(h.ok+' / '+n,cx,cy+92);
-  /* pass mark or how many were missing */
-  const pill=ok?t().passAt(h.need+'/'+n):t().shareNeed(Math.max(1,h.need-h.ok));
-  dir(rtl);x.font=`700 38px ${F}`;const pw=x.measureText(pill).width+70;x.save();rr(W/2-pw/2,cy+R+50,pw,74,37);x.fillStyle=ok?'rgba(124,240,166,.18)':'rgba(255,196,107,.18)';x.fill();x.restore();
-  x.fillStyle=arc;x.fillText(pill,W/2,cy+R+100);
-  /* sections */
+  const arc=ok?'#7cf0a6':'#ffc46b';
+  let cy,R,top;
+  if(old){
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#14a3ad');g.addColorStop(.55,'#0a6f79');g.addColorStop(1,'#043940');x.fillStyle=g;x.fillRect(0,0,W,H);
+    const rg=x.createRadialGradient(W/2,560,0,W/2,560,520);rg.addColorStop(0,'rgba(255,255,255,.18)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
+    try{const im=new Image();im.src=ICON_URI;await im.decode();const S=180,X0=W/2-S/2,Y0=60,r=44;x.save();rr(X0,Y0,S,S,r);x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=30;x.fillStyle='#0a6f79';x.fill();x.shadowBlur=0;x.clip();x.drawImage(im,X0,Y0,S,S);x.restore()}catch(e){}
+    x.textAlign='center';dir(0);x.fillStyle='#fff';x.font=`800 62px ${NF}`;x.fillText('961Drive',W/2,302);
+    dir(rtl);x.font=`700 54px ${F}`;x.fillStyle='#eafffb';x.fillText(ok?t().sharePass:t().shareFailH,W/2,410);
+    cy=650;R=185;x.lineWidth=34;x.lineCap='round';x.strokeStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(W/2,cy,R,0,Math.PI*2);x.stroke();
+    if(p>0){x.strokeStyle=arc;x.beginPath();x.arc(W/2,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*p/100);x.stroke()}
+    dir(0);x.fillStyle='#fff';x.font=`800 116px ${NF}`;x.fillText(p+'%',W/2,cy+40);
+    x.font=`700 52px ${NF}`;x.fillStyle='#d6f5f2';x.fillText(h.ok+' / '+n,W/2,cy+R+95);
+    top=cy+R+140;
+  }else{
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,hexMix(A0,'#ffffff',.08));g.addColorStop(.5,hexMix(A0,'#0b151b',.45));g.addColorStop(1,hexMix(A0,'#071014',.82));x.fillStyle=g;x.fillRect(0,0,W,H);
+    const rg=x.createRadialGradient(W/2,640,0,W/2,640,560);rg.addColorStop(0,'rgba(255,255,255,.16)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
+    const S=150,X0=W/2-S/2,Y0=64;x.save();rr(X0,Y0,S,S,40);x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=30;x.fillStyle='rgba(255,255,255,.16)';x.fill();x.restore();
+    try{const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MARK.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" ').replace(/currentColor/g,'#ffffff'));await im.decode();x.drawImage(im,X0+18,Y0+18,S-36,S-36)}catch(e){}
+    x.textAlign='center';dir(0);x.fillStyle='#fff';x.font=`800 58px ${NF}`;x.fillText('961Drive',W/2,292);
+    dir(rtl);x.font=`700 56px ${F}`;x.fillStyle='#ffffff';x.fillText(ok?t().sharePass:t().shareFailH,W/2,400);
+    cy=650;R=180;x.lineWidth=34;x.lineCap='round';x.strokeStyle='rgba(255,255,255,.16)';x.beginPath();x.arc(W/2,cy,R,0,Math.PI*2);x.stroke();
+    if(p>0){x.strokeStyle=arc;x.beginPath();x.arc(W/2,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*p/100);x.stroke()}
+    dir(0);x.fillStyle='#fff';x.font=`800 112px ${NF}`;x.fillText(p+'%',W/2,cy+30);
+    x.font=`700 44px ${NF}`;x.fillStyle='rgba(255,255,255,.75)';x.fillText(h.ok+' / '+n,W/2,cy+92);
+    /* pass mark or how many were missing */
+    const pill=ok?t().passAt(h.need+'/'+n):t().shareNeed(Math.max(1,h.need-h.ok));
+    dir(rtl);x.font=`700 38px ${F}`;const pw=x.measureText(pill).width+70;x.save();rr(W/2-pw/2,cy+R+50,pw,74,37);x.fillStyle=ok?'rgba(124,240,166,.18)':'rgba(255,196,107,.18)';x.fill();x.restore();
+    x.fillStyle=arc;x.fillText(pill,W/2,cy+R+100);
+    top=1010;
+  }
+  /* the 3 sections — in Arabic the first one is on the right and the bars fill from the right */
   const ds=secOf(h),cs=SECT.filter(s=>ds[s]&&ds[s][1]);
-  if(cs.length){const top=1010,cw=280,gap=30,tw=cs.length*cw+(cs.length-1)*gap;let order=rtl?[...cs].reverse():cs;
+  if(cs.length){const cw=280,gap=30,tw=cs.length*cw+(cs.length-1)*gap,order=rtl?[...cs].reverse():cs,bw=cw-80;
     order.forEach((s,i)=>{const X=W/2-tw/2+i*(cw+gap),[a,m]=ds[s],q=a/m;x.save();rr(X,top,cw,150,30);x.fillStyle='rgba(255,255,255,.1)';x.fill();x.restore();
       dir(rtl);x.textAlign='center';x.font=`700 34px ${F}`;x.fillStyle='rgba(255,255,255,.8)';x.fillText(t().cats[s],X+cw/2,top+50);
       dir(0);x.font=`800 46px ${NF}`;x.fillStyle='#fff';x.fillText(a+'/'+m,X+cw/2,top+103);
-      x.save();rr(X+40,top+122,cw-80,10,5);x.fillStyle='rgba(255,255,255,.18)';x.fill();if(q>0){rr(X+40,top+122,Math.max(10,(cw-80)*q),10,5);x.fillStyle=q>=.8?'#7cf0a6':q>=.6?'#ffd27a':'#ff9db0';x.fill()}x.restore()})}
-  dir(rtl);x.textAlign='center';x.font=`500 38px ${F}`;x.fillStyle='rgba(255,255,255,.85)';x.fillText(t().shareFoot,W/2,H-108);
-  x.font=`500 32px ${F}`;x.fillStyle='rgba(255,255,255,.6)';x.fillText(fmtDate(h.d||Date.now()),W/2,H-56);
+      x.save();rr(X+40,top+122,bw,10,5);x.fillStyle='rgba(255,255,255,.18)';x.fill();
+      if(q>0){const fw=Math.max(10,bw*q);rr(rtl?X+40+bw-fw:X+40,top+122,fw,10,5);x.fillStyle=q>=.8?'#7cf0a6':q>=.6?'#ffd27a':'#ff9db0';x.fill()}x.restore()})}
+  dir(rtl);x.textAlign='center';x.font=`500 38px ${F}`;x.fillStyle='rgba(255,255,255,.85)';x.fillText(t().shareFoot,W/2,H-100);
+  x.font=`500 32px ${F}`;x.fillStyle='rgba(255,255,255,.6)';x.fillText(fmtDate(h.d||Date.now()),W/2,H-50);
+  return cv;
+}
+/* settings: see what your share picture looks like (your last exam) */
+async function previewShare(){
+  const h=hist[hist.length-1];if(!h){toast(t().shotNone);return}
+  const st=PR.shot==='old'?'old':'new',cv=await drawShare(h,st);
+  openSheet(`<div class="chhd"><div class="shgrip"></div><div class="chrow"><b>${t().shotT}</b><button type="button" class="shx" id="pkc" aria-label="${t().close}">${ic('x')}</button></div><small>${st==='old'?t().shotOld:t().shotNew}</small></div>
+   <img class="shprev" alt="" src="${cv.toDataURL('image/png')}">
+   <div class="pkb one"><button type="button" class="pri" id="shgo">${ic('share')}${t().shareRes}</button></div>`,b=>{$('pkc').onclick=()=>closeOv();$('shgo').onclick=()=>{closeOv(true);shareResult(h)}},{cls:'chl shp',noFull:true});
+}
+async function shareResult(h){
+  const p=pctOf(h),ok=hPass(h),cv=await drawShare(h,PR.shot==='old'?'old':'new');
   const b64=cv.toDataURL('image/png').split(',')[1],txt=ok?t().shareText(p):t().shareTextF(p);
   if(isNative()){
     try{const P=window.Capacitor.Plugins,r=await P.Filesystem.writeFile({path:'961Drive-result.png',data:b64,directory:'CACHE'});await P.Share.share({title:'961Drive',text:txt,url:r.uri,dialogTitle:t().shareRes})}
@@ -1698,7 +1776,7 @@ function home(){
   <div class="sect">${t().secExam}</div>
   <section class="hero">
     <div class="exh"><span class="tile">${ic('exam')}</span><span><b>${isOfficial()?t().offShort:t().customExam}</b><small class="exs">${ic(EX.veh,'vi')}<span>${t().veh[EX.veh]} • ${EX.ord==='sec'?EX.so.map(x=>t().cats[x]).join(L==='ar'?' ← ':' → '):t().ordMix}</span></small></span></div>
-    ${tot?`<div class="pills"><span class="pill">${ic('All')}${t().qn(tot)}</span><span class="pill">${ic('clock')}${t().mins(examSecs(tot))}</span><span class="pill">${ic('check')}${t().passPill(passNeed(tot)+'/'+tot)}</span>${EX.dup?`<span class="pill">${ic('redo')}${t().dupPill2(Math.min(EX.dupN,dupMax()))}</span>`:''}${EX.pause===false?`<span class="pill">⏱️ ${t().noPause}</span>`:''}</div>`:`<p class="note">${t().pickOne}</p>`}
+    ${tot?`<div class="pills"><span class="pill">${ic('All')}${t().qn(tot)}</span><span class="pill">${ic('clock')}${t().mins(examSecs(tot))}</span><span class="pill">${ic('check')}${t().passPill(passNeed(tot)+'/'+tot)}</span>${EX.dup?`<span class="pill">${ic('redo')}${t().dupPill2(Math.min(EX.dupN,dupMax()))}</span>`:''}${EX.pause===false?`<span class="pill">${ic('nopause')}${t().noPause}</span>`:''}</div>`:`<p class="note">${t().pickOne}</p>`}
     <div class="exb"><button class="pri" id="examBtn" type="button" ${tot?'':'disabled'}>${ic('play','f')}${t().officialExam}</button><button class="sq" id="exCust" type="button" aria-label="${t().customize}" title="${t().customize}">${ic('tune')}</button></div>
     ${hist.length?`<button class="hxhb" id="histBtn" type="button">${ic('history','hi')}<span>${t().histTitle}</span><span class="hc">${hist.length}</span>${ic(L==='ar'?'back':'fwd','chev')}</button>`:''}
   </section>
@@ -1708,14 +1786,12 @@ function home(){
   <div class="sect">${t().practiceTitle}</div>
   ${vehSeg(PV,'pv')}
   <div class="menu">${['Law','Safety','Signs','All'].map(c=>{const a=c==='All'?null:acc[c];return `<button class="card" data-c="${c}" type="button"><span class="ctop"><span class="tile">${ic(c)}</span>${c===weak?`<span class="wk">${t().weakest}</span>`:''}</span><span><b>${t().cats[c]}</b><small class="pc">${t().qn(pool(c,PV).length)}</small></span>${a!==null?`<span class="cbar"><i style="--w:${a}%" class="${barLv(a)}"></i></span><small class="cacc">${t().accShort(a)}</small>`:''}</button>`}).join('')}</div>
-  <label class="row"><span>${t().shuffle}</span><span class="tg"><input type="checkbox" id="sh" ${S.shuffle?'checked':''}><i></i></span></label>
 `;
   enter();window.scrollTo(0,0);
   if(rd!==null&&rd!==ringLast&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const f=$('rf');if(f&&f.animate)f.animate([{strokeDasharray:from+' '+C},{strokeDasharray:dash+' '+C}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'})}
   ringLast=rd;
   $('gear').onclick=()=>settingsPage();
-  const go=l=>{S.shuffle=$('sh').checked;S.mode='practice';start(S.shuffle?shuf(l):l)};
-  app.querySelectorAll('.card').forEach(b=>b.onclick=()=>{const mix=$('sh').checked;practiceSheet(b.dataset.c,mix,l=>{S.shuffle=mix;S.mode='practice';start(l)})});
+  app.querySelectorAll('.card').forEach(b=>b.onclick=()=>{practiceSheet(b.dataset.c,PMIX,l=>{S.shuffle=PMIX;S.mode='practice';start(l)})});
   app.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{PV=b.dataset.pv;savePV();app.querySelectorAll('[data-pv]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});app.querySelectorAll('.card').forEach(cd=>{cd.querySelector('.pc').textContent=t().qn(pool(cd.dataset.c,PV).length)})});
   $('favBtn').onclick=()=>listPage('fav');
   $('wrongBtn').onclick=()=>listPage('wrong');
@@ -1794,7 +1870,7 @@ function remPanel(){
   ${coll('remBody',`<div class="sxsub">${t().remHow}</div>
   <div class="sxp" id="remN" role="group">${[1,2,3].map(n=>`<button type="button" data-rn="${n}" class="${REM.n===n?'on':''}" aria-pressed="${REM.n===n}"><bdi dir="ltr">×${n}</bdi></button>`).join('')}</div>
   <div class="sxtimes" id="sxtimes" style="grid-template-columns:${remCols(REM.n)}">${timeCards()}</div>
-  <div class="sxstat" id="rstat">${ic('clock')}<span class="rnx" id="rnext"></span></div><div id="rexact"></div>
+  <div class="sxstat" id="rstat"><span class="rnx" id="rnext"></span></div><div id="rexact"></div>
   <div class="sxchips"><button type="button" class="sxchip" id="remTest">${ic('send')}${t().remTestShort}</button><button type="button" class="sxchip" id="remHelpB">${ic('info')}${t().remNoGet}</button></div>`,on)}</section>`;
 }
 function bindTimes(){
@@ -1823,30 +1899,46 @@ const p2=n=>String(n).padStart(2,'0');
 let shFull=false,shOpts={};var shClose=null;
 function openSheet(html,bind,opts){
   const s=$('sheet'),b=$('shbox');shOpts=opts||{};b.className='shbox'+(shOpts.cls?' '+shOpts.cls:'');b.innerHTML=html;b.scrollTop=0;
-  shFull=false;b.style.transform='';b.style.transition='';b.style.removeProperty('--ex');s.style.removeProperty('--sd');shClose=shOpts.onClose||null;
+  shFull=false;shNormH=0;b.style.transform='';b.style.transition='';b.style.height='';b.style.removeProperty('--ex');s.style.removeProperty('--sd');shClose=shOpts.onClose||null;
   openOv(s);bind(b);
 }
-function setFull(on){if(shOpts.noFull)on=false;shFull=on;$('shbox').classList.toggle('full',on)}
+/* full screen and back, with the height gliding (not jumping) */
+let shNormH=0;
+const satPx=()=>{let p=$('satp');if(!p){p=document.createElement('div');p.id='satp';p.style.cssText='position:fixed;top:0;left:0;width:1px;height:var(--sat);visibility:hidden;pointer-events:none';document.body.appendChild(p)}return p.offsetHeight};
+const fullH=()=>window.innerHeight-satPx()-12;
+function setFull(on,fromH){
+  if(shOpts.noFull)on=false;const box=$('shbox');
+  if(shOpts.exp||noMotion()||matchMedia('(min-width:700px)').matches){shFull=on;box.classList.toggle('full',on);return}
+  const h0=fromH||box.offsetHeight;if(on&&!shFull)shNormH=box.offsetHeight;
+  shFull=on;box.style.transition='none';box.classList.toggle('full',on);box.style.height='';const h1=on?fullH():(shNormH||box.offsetHeight);
+  box.style.height=h0+'px';void box.offsetHeight;box.style.transition='';box.style.height=h1+'px';
+  clearTimeout(box._ht);box._ht=setTimeout(()=>{box.style.height=''},360);
+}
 /* v1.8.2: keyboard height → sheets sit right on top of the on-screen keyboard */
-const KB={h:0,nat:-1,h0:0};
+const KB={h:0,nat:-1,ever:false};
+/* the app (Android) tells us how much of the page the keyboard really covers; the browser fallback uses visualViewport */
 function kbApply(){
-  const vv=window.visualViewport,ih=window.innerHeight;
-  const vk=vv?Math.max(0,ih-vv.height-vv.offsetTop):0;
-  /* if Android resized the page for the keyboard, the sheet is already above it */
-  const nk=KB.nat>0?Math.max(0,KB.nat-Math.max(0,KB.h0-ih)):0;
-  let k=Math.round(Math.max(vk,nk));if(k<60)k=0;
-  if(k!==KB.h){KB.h=k;$('sheet').style.setProperty('--kb',k+'px');$('sheet').classList.toggle('kbup',k>0)}
+  let k;
+  if(KB.ever)k=Math.max(0,KB.nat);
+  else{const vv=window.visualViewport;k=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0}
+  k=Math.round(k);if(k<40)k=0;
+  if(k===KB.h)return;
+  const was=KB.h;KB.h=k;$('sheet').style.setProperty('--kb',k+'px');$('sheet').classList.toggle('kbup',k>0);
+  /* keyboard closed (back button / hide key) while typing: leave typing mode */
+  if(was>0&&k===0){const a=document.activeElement;if(a&&a.classList&&a.classList.contains('hnum'))setTimeout(()=>{if(KB.h===0&&document.activeElement===a)a.blur()},120)}
 }
 (function(){
-  KB.h0=window.innerHeight;
   const vv=window.visualViewport;if(vv){vv.addEventListener('resize',kbApply);vv.addEventListener('scroll',kbApply)}
-  window.addEventListener('resize',()=>{if(!KB.nat||KB.nat<=0){if(!document.activeElement||!/INPUT|TEXTAREA/.test(document.activeElement.tagName))KB.h0=window.innerHeight}kbApply()});
-  try{const W=isNative()&&window.Capacitor.Plugins.WidgetBridge;if(W&&W.addListener)W.addListener('ime',r=>{KB.nat=+r.h||0;kbApply()})}catch(e){}
+  try{const W=isNative()&&window.Capacitor.Plugins.WidgetBridge;if(W&&W.addListener)W.addListener('ime',r=>{KB.ever=true;KB.nat=+r.h||0;kbApply()})}catch(e){}
 })();
-/* old Android has no live keyboard events: ask a few times right after the keyboard is asked for */
+/* also ask the app directly while a number field is in use (covers old Android and missed events) */
+let kbT=null;
 function kbPoll(){
-  let n=0;const W=isNative()&&window.Capacitor&&window.Capacitor.Plugins.WidgetBridge;
-  const tick=()=>{kbApply();if(W&&W.ime)W.ime().then(r=>{if(r&&r.h>=0){KB.nat=r.h;kbApply()}}).catch(()=>{});if(++n<12)setTimeout(tick,120)};tick();
+  clearTimeout(kbT);let n=0;const W=isNative()&&window.Capacitor&&window.Capacitor.Plugins.WidgetBridge;
+  const tick=()=>{kbApply();if(W&&W.ime)W.ime().then(r=>{if(r&&r.h>=0){KB.ever=true;KB.nat=r.h;kbApply()}}).catch(()=>{});
+    const a=document.activeElement,typing=a&&a.classList&&a.classList.contains('hnum');
+    if(++n<10||typing)kbT=setTimeout(tick,n<10?120:400)};
+  tick();
 }
 /* a hidden number field that drives a big custom box (time, question count) */
 function numField(onDigits,onEnter,hint){
@@ -1856,34 +1948,45 @@ function numField(onDigits,onEnter,hint){
   i.addEventListener('focus',kbPoll);i.addEventListener('blur',()=>setTimeout(kbPoll,50));
   return i;
 }
-/* drag the sheet with your finger: down = close, up = bigger (or the calendar grows). Taps still work as taps. */
+/* drag the sheet with your finger.
+   Lists: up = full screen first (then the list scrolls), down = back to the normal size, down again = close.
+   Calendar: up/down = taller/shorter day boxes. Time & practice sheets: fixed size, down = close. Taps stay taps. */
 (function(){
-  const box=$('shbox'),sh=$('sheet');let y0=0,x0=0,t0=0,dy=0,mode=0,h=0,startFull=false,ex=0;const EXR=170;
+  const box=$('shbox'),sh=$('sheet');let y0=0,x0=0,t0=0,dy=0,mode=0,h=0,startFull=false,ex=0,grow=false;const EXR=170;
   const canScroll=()=>box.scrollHeight>box.clientHeight+2;
   const set=v=>{box.style.transform=v?`translateY(${v}px)`:'';sh.style.setProperty('--sd',Math.max(0,Math.min(1,1-v/Math.max(h,1))))};
   const setEx=v=>{ex=v;box.style.setProperty('--ex',v.toFixed(3))};
-  const begin=(cy,cx)=>{y0=cy;x0=cx;t0=Date.now();dy=0;h=box.offsetHeight;startFull=shFull;ex=shFull?1:0};
+  let scr=false;const begin=(cy,cx)=>{y0=cy;x0=cx;t0=Date.now();dy=0;h=box.offsetHeight;startFull=shFull;ex=shFull?1:0;grow=false;scr=canScroll()};
   const move=d=>{
     dy=d;
     if(shOpts.exp){ /* the calendar: pulling up makes the day boxes taller, pulling down shrinks them, then closes */
       if(!startFull){if(dy<0){setEx(Math.min(1,-dy/EXR));set(dy<-EXR?(dy+EXR)*.12:0)}else{setEx(0);set(dy)}}
       else{if(dy>0){const e=1-dy/EXR;if(e>=0){setEx(e);set(0)}else{setEx(0);set(dy-EXR)}}else{setEx(1);set(dy*.12)}}
       return}
-    if(dy<0)set(dy*(startFull||shOpts.noFull?.12:.45));else set(dy);
+    const canGrow=scr&&!shOpts.noFull&&!matchMedia('(min-width:700px)').matches;
+    if(!startFull&&dy<0&&canGrow){grow=true;box.style.height=Math.min(fullH(),h-dy)+'px';set(0);return}
+    if(startFull&&dy>0){const nh=h-dy,mn=shNormH||h*.6;if(nh>=mn){box.style.height=nh+'px';set(0)}else{box.style.height=mn+'px';set((mn-nh)*.2)}return}
+    if(dy<0)set(dy*.12);else set(dy);
   };
   const end=()=>{
     if(mode!==1){mode=0;return}
     mode=0;const v=dy/Math.max(1,Date.now()-t0);
     box.style.transition='';box.classList.remove('drg');
-    let closing=false;const close=()=>{closing=true;box.style.transform=`translateY(${h+40}px)`;sh.style.setProperty('--sd',0);setTimeout(()=>{closeOv();sh.style.removeProperty('--sd')},220)};
+    let closing=false;const close=()=>{closing=true;box.style.transform=`translateY(${box.offsetHeight+40}px)`;sh.style.setProperty('--sd',0);setTimeout(()=>{closeOv();sh.style.removeProperty('--sd')},220)};
+    const cur=box.offsetHeight;
     if(shOpts.exp){
       if(!startFull){if(dy<0){if(-dy>EXR*.3||v<-.4)setFull(true)}else if(dy>h*.33||v>.6)close()}
       else if(dy>EXR+h*.3||(dy>EXR&&v>.6))close();else if(dy>EXR*.3||v>.5)setFull(false);
       box.style.removeProperty('--ex');if(!closing)set(0);
-    }else if(dy>0){
-      if(startFull){if(dy>h*.6||v>1.2)close();else if(dy>50||v>.4){setFull(false);set(0)}else set(0)}
-      else if(dy>h*.33||v>.6)close();else set(0);
-    }else if(!startFull&&!shOpts.noFull&&(dy<-50||v<-.5)){setFull(true);set(0)}
+    }else if(grow){
+      if(dy<-50||v<-.5){shNormH=h;setFull(true,cur)}
+      else{box.style.height=h+'px';setTimeout(()=>{if(!shFull)box.style.height=''},360)}
+      set(0);
+    }else if(startFull&&dy>0){
+      /* from full screen, a swipe down only goes back to the normal size */
+      if(dy>50||v>.4)setFull(false,cur);else{box.style.height=h+'px';setTimeout(()=>{box.style.height=''},360)}
+      set(0);
+    }else if(dy>0){if(dy>h*.33||v>.6)close();else set(0)}
     else set(0);
     if(!closing)sh.style.removeProperty('--sd');
     /* a drag is not a tap */
@@ -1895,17 +1998,20 @@ function numField(onDigits,onEnter,hint){
     if(mode===0){
       if(Math.abs(d)<8&&Math.abs(dx)<8)return;
       if(Math.abs(dx)>Math.abs(d)||e.target.closest('.nodrag')){mode=-1;return}
-      /* scrollable content scrolls first; the sheet only moves when the list is at the top */
-      if(canScroll()&&(d<0||box.scrollTop>0)&&!shOpts.exp){mode=-1;return}
-      mode=1;box.style.transition='none';box.classList.add('drg');
+      if(!shOpts.exp&&canScroll()){
+        /* a list: up grows the sheet to full screen first, then scrolls; down moves the sheet only from the top of the list */
+        if(d<0&&(shFull||shOpts.noFull||matchMedia('(min-width:700px)').matches)){mode=-1;return}
+        if(d>0&&box.scrollTop>0){mode=-1;return}
+      }
+      mode=1;box.style.transition='none';box.classList.add('drg');begin(tc.clientY,tc.clientX);
     }
     if(mode!==1)return;
-    e.preventDefault();move(d);
+    e.preventDefault();move(tc.clientY-y0);
   },{passive:false});
   box.addEventListener('touchend',end);box.addEventListener('touchcancel',end);
   /* mouse / pen (tablets with a keyboard, desktop) */
   box.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;begin(e.clientY,e.clientX);
-    if(!e.target.closest('.shgrip,.pkh'))return;mode=1;box.style.transition='none';box.classList.add('drg');box.setPointerCapture(e.pointerId)});
+    if(!e.target.closest('.shgrip,.pkh,.chhd'))return;mode=1;box.style.transition='none';box.classList.add('drg');box.setPointerCapture(e.pointerId)});
   box.addEventListener('pointermove',e=>{if(mode!==1||e.pointerType==='touch')return;move(e.clientY-y0)});
   box.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')end()});
 })();
@@ -1914,6 +2020,7 @@ function numField(onDigits,onEnter,hint){
 function pickDate(cur,onSet){
   const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   let sel=null;if(cur){const [y,m,d]=cur.split('-').map(Number);if(y)sel=new Date(y,m-1,d)}
+  let oldPast=null;if(sel&&sel<t0){oldPast=sel;sel=null}
   let vm=new Date((sel||t0).getFullYear(),(sel||t0).getMonth(),1),view='d';
   const wd=t().wdS;
   const mn=[...Array(12)].map((_,i)=>new Date(2024,i,1).toLocaleDateString(LOC(),{month:'long'}));
@@ -1928,7 +2035,9 @@ function pickDate(cur,onSet){
    <div class="pkb"><button type="button" class="pri sec" id="pkc">${t().cancel}</button><button type="button" class="pri" id="pko">${ic('check')}${t().done}</button></div>`,b=>{
     const body=$('pkbody');
     const sync=()=>{$('pkv').textContent=head();$('pko').disabled=!sel;
-      const r=$('pkrel'),show=!!sel&&view==='d';r.textContent=show?t().inDays(dd(sel)):' ';r.classList.toggle('off',!show);
+      const r=$('pkrel'),past=!sel&&!!oldPast&&view==='d',show=(!!sel||past)&&view==='d';
+      if(show)r.textContent=past?t().datePast(oldPast.toLocaleDateString(LOC(),{day:'numeric',month:'long'})):t().inDays(dd(sel));
+      r.classList.toggle('off',!show);r.classList.toggle('past',past);
       $('pkml').textContent=view==='d'?vm.toLocaleDateString(LOC(),{month:'long',year:'numeric'}):String(vm.getFullYear());
       $('pkym').classList.toggle('op',view!=='d');
       const showArrows=view==='d';$('pkp').style.visibility=$('pkx').style.visibility=showArrows?'':'hidden';
@@ -1948,10 +2057,22 @@ function pickDate(cur,onSet){
     const draw=dir=>{const h0=body.offsetHeight;body.innerHTML=view==='y'?years():view==='m'?months():days();sync();anim(dir);
       /* smooth height change (5 vs 6 week rows, or grid views) */
       if(!noMotion()&&h0){const h1=body.offsetHeight;if(h1!==h0){body.style.height=h0+'px';void body.offsetHeight;body.style.transition='height var(--m2) var(--ease)';body.style.height=h1+'px';setTimeout(()=>{body.style.height='';body.style.transition=''},320)}}};
-    const goMonth=(n,dir)=>{if(n<minM)return;vm=n;draw(dir)};
+    const mlab=d=>d.toLocaleDateString(LOC(),{month:'long',year:'numeric'});
+    /* arrows and grey days slide the month exactly like a swipe does */
+    let busy=false;
+    const slideTo=(tm,dir)=>{const str=$('pkstr');if(busy)return;if(view!=='d'||noMotion()||!str){vm=tm;draw(dir);return}
+      busy=true;const right=(dir>0)===(L!=='ar'),w=str.offsetWidth;
+      const nb=document.createElement('div');nb.className='pknb';nb.innerHTML=grid(tm);nb.style.left=right?'calc(100% + 14px)':'calc(-100% - 14px)';str.appendChild(nb);
+      /* the viewport grows/shrinks to the new month's rows while it slides (5 or 6 weeks) */
+      const vp=$('pkvp'),h0=vp.offsetHeight,h1=nb.offsetHeight;if(h0!==h1){vp.style.height=h0+'px';void vp.offsetHeight;vp.style.transition='height .3s cubic-bezier(.2,.8,.2,1)';vp.style.height=h1+'px'}
+      str.style.transition='none';str.style.transform='';void str.offsetWidth;
+      str.style.transition='transform .3s cubic-bezier(.2,.8,.2,1)';str.style.transform=`translateX(${right?-(w+14):w+14}px)`;
+      $('pkml').textContent=mlab(tm);$('pkp').disabled=tm<=minM;
+      setTimeout(()=>{vm=tm;draw(null);busy=false},300)};
+    const goMonth=(n,dir)=>{if(n<minM)return;slideTo(n,dir)};
     body.addEventListener('click',e=>{const x=e.target.closest('button');if(!x||x.disabled)return;
       if(x.dataset.ts){const d=new Date(+x.dataset.ts);sel=d;
-        if(d.getMonth()!==vm.getMonth()){const dir=d>vm?1:-1;vm=new Date(d.getFullYear(),d.getMonth(),1);draw(dir)}
+        if(d.getMonth()!==vm.getMonth()){const dir=d>vm?1:-1;slideTo(new Date(d.getFullYear(),d.getMonth(),1),dir);const k=$('pkml').textContent;sync();$('pkml').textContent=k;return}
         else{body.querySelectorAll('[data-ts]').forEach(y=>{const o=y===x;y.classList.toggle('on',o);y.setAttribute('aria-pressed',o)});sync()}
         tickTxt('pkv',head());return}
       if(x.dataset.y){vm=new Date(+x.dataset.y,vm.getMonth(),1);if(vm<minM)vm=new Date(minM);view='m';draw(0);return}
@@ -1966,15 +2087,20 @@ function pickDate(cur,onSet){
       const dir=(dx<0)===(L!=='ar')?1:-1;
       if(dx!==0&&dir!==sw.dir){if(sw.nb)sw.nb.remove();sw.nb=null;sw.dir=dir;sw.tm=null;
         const tm=new Date(vm.getFullYear(),vm.getMonth()+dir,1);
-        if(tm>=minM){const w=document.createElement('div');w.className='pknb';w.innerHTML=grid(tm);w.style.left=dx<0?'calc(100% + 14px)':'calc(-100% - 14px)';str.appendChild(w);sw.nb=w;sw.tm=tm}}
+        const vp=$('pkvp');vp.style.transition='';vp.style.height='';
+        if(tm>=minM){const w=document.createElement('div');w.className='pknb';w.innerHTML=grid(tm);w.style.left=dx<0?'calc(100% + 14px)':'calc(-100% - 14px)';str.appendChild(w);sw.nb=w;sw.tm=tm;
+          /* a taller neighbour (6 weeks) is not cut off while you drag */
+          const ch=str.offsetHeight,nh=w.offsetHeight;if(nh>ch){vp.style.transition='height .2s ease';vp.style.height=nh+'px'}}}
       sw.dx=sw.tm?dx:dx*.22;str.style.transition='none';str.style.transform=`translateX(${sw.dx}px)`;
+      $('pkml').textContent=mlab(sw.tm&&Math.abs(dx)>str.offsetWidth*.5?sw.tm:vm);
     },{passive:true});
     const swEnd=()=>{if(!sw||sw.ax!==1){sw=null;return}const s=sw;sw=null;const str=$('pkstr');if(!str)return;
       const w=str.offsetWidth,v=Math.abs(s.dx)/Math.max(1,Date.now()-s.t);
       str.style.transition='transform .26s var(--ease)';
       if(Math.abs(s.dx)>8){const k=ev=>{ev.stopPropagation();ev.preventDefault()};window.addEventListener('click',k,{capture:true,once:true});setTimeout(()=>window.removeEventListener('click',k,{capture:true}),350)}
-      if(s.tm&&(Math.abs(s.dx)>w*.22||v>.45)){str.style.transform=`translateX(${s.dx<0?-(w+14):w+14}px)`;setTimeout(()=>{vm=s.tm;draw(null)},250)}
-      else{str.style.transform='';setTimeout(()=>{if(s.nb)s.nb.remove()},270)}};
+      const vp=$('pkvp');
+      if(s.tm&&(Math.abs(s.dx)>w*.22||v>.45)){if(s.nb){vp.style.transition='height .26s var(--ease)';vp.style.height=s.nb.offsetHeight+'px'}str.style.transform=`translateX(${s.dx<0?-(w+14):w+14}px)`;setTimeout(()=>{vm=s.tm;draw(null)},250)}
+      else{str.style.transform='';$('pkml').textContent=mlab(vm);vp.style.transition='height .26s var(--ease)';vp.style.height=str.offsetHeight+'px';setTimeout(()=>{vp.style.height='';vp.style.transition=''},280);setTimeout(()=>{if(s.nb)s.nb.remove()},270)}};
     body.addEventListener('touchend',swEnd);body.addEventListener('touchcancel',swEnd);
     $('pkym').onclick=()=>{view=view==='d'?'y':'d';draw(0)};
     $('pkp').onclick=()=>goMonth(new Date(vm.getFullYear(),vm.getMonth()-1,1),-1);
@@ -1995,22 +2121,26 @@ function pickTime(cur,onSet){
   openSheet(`<div class="shgrip"></div><div class="pkh pkh1"><small id="tptl">${t().pickTime}</small></div>
    <div class="tpr" dir="ltr"><div class="tpf"><button type="button" class="tpb" id="tph"></button><small>${t().hourL}</small></div><b class="tpc">:</b><div class="tpf"><button type="button" class="tpb" id="tpm"></button><small>${t().minL}</small></div>
     <div class="tpap" role="group"><button type="button" data-ap="0">${t().amS}</button><button type="button" data-ap="1">${t().pmS}</button></div></div>
-   <div class="tpdw" id="tpdw"><div class="tpd nodrag" id="tpd" dir="ltr"><svg class="tph" viewBox="0 0 ${R*2} ${R*2}" aria-hidden="true"><line id="tpl" x1="${R}" y1="${R}" x2="${R}" y2="${R-r}"/><circle cx="${R}" cy="${R}" r="4"/></svg><div id="tpn"></div></div></div>
+   <div class="tpdw" id="tpdw"><div class="tpd nodrag" id="tpd" dir="ltr"><svg class="tph" viewBox="0 0 ${R*2} ${R*2}" aria-hidden="true"><line id="tpl" x1="${R}" y1="${R}" x2="${R}" y2="${R-r}"/><circle cx="${R}" cy="${R}" r="4"/><g id="tpsel" class="tpsel"><circle class="tpsk" r="7"/><circle class="tpsd" r="2.4"/></g></svg><div id="tpn"></div></div></div>
    <button type="button" class="tpback" id="tpback">${ic('clock')}<span>${t().backClock}</span></button>
    <div class="pkb"><button type="button" class="pri sec" id="pkc">${t().cancel}</button><button type="button" class="pri" id="pko">${ic('check')}${t().done}</button></div>`,b=>{
     const tpn=$('tpn'),line=$('tpl'),dial=$('tpd');
     const nums=()=>{const vals=mode==='h'?[12,1,2,3,4,5,6,7,8,9,10,11]:[0,5,10,15,20,25,30,35,40,45,50,55],cur=mode==='h'?h12():m;
       tpn.innerHTML=vals.map((x,i)=>{const [px,py]=pos(i);return `<button type="button" data-n="${x}" class="${x===cur?'on':''}" style="left:${px/(R*2)*100}%;top:${py/(R*2)*100}%"><bdi>${mode==='h'?x:p2(x)}</bdi></button>`}).join('')};
-    const hand=()=>{const ang=mode==='h'?(h12()%12)*30:m*6,a=(ang-90)*Math.PI/180;line.setAttribute('x2',R+r*Math.cos(a));line.setAttribute('y2',R+r*Math.sin(a));
-      tpn.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.n===(mode==='h'?h12():m)))};
-    const boxTxt=(el,val,act)=>{if(kb&&act){el.innerHTML=buf?`<span>${buf}</span><i class="cur"></i>`:`<i class="cur"></i><span class="ph">${val}</span>`}else el.textContent=val};
+    /* every minute can be picked (like the stock Android clock): between two labels a small ring with a dot sits on the hand */
+    const hand=()=>{const ang=mode==='h'?(h12()%12)*30:m*6,a=(ang-90)*Math.PI/180,x2=R+r*Math.cos(a),y2=R+r*Math.sin(a);line.setAttribute('x2',x2);line.setAttribute('y2',y2);
+      const cur=mode==='h'?h12():m,lab=mode==='h'||m%5===0;
+      const sg=$('tpsel');sg.setAttribute('transform',`translate(${x2} ${y2})`);sg.classList.toggle('on',!lab);
+      tpn.querySelectorAll('button').forEach(x=>x.classList.toggle('on',lab&&+x.dataset.n===cur))};
+    /* typing: the current value looks selected (typing replaces it), the cursor sits after it */
+    const boxTxt=(el,val,act)=>{if(kb&&act){el.innerHTML=buf?`<span>${buf}</span><i class="cur"></i>`:`<span class="selv">${val}</span><i class="cur"></i>`}else el.textContent=val};
     const sync=()=>{boxTxt($('tph'),p2(h12()),mode==='h');boxTxt($('tpm'),p2(m),mode==='m');$('tph').classList.toggle('on',mode==='h');$('tpm').classList.toggle('on',mode==='m');
       $('tph').classList.toggle('ed',kb&&mode==='h');$('tpm').classList.toggle('ed',kb&&mode==='m');
       b.querySelectorAll('[data-ap]').forEach(x=>{const o=+x.dataset.ap===(pm()?1:0);x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});
       if(!kb)hand()};
     const setMode=md=>{if(md===mode){sync();return}mode=md;buf='';if(!kb&&!noMotion()){tpn.classList.remove('tpz');void tpn.offsetWidth;tpn.classList.add('tpz')}if(!kb)nums();sync();if(kb)inp.setAttribute('enterkeyhint',mode==='h'?'next':'done')};
     const fromPoint=(cx,cy,final)=>{const rc=dial.getBoundingClientRect(),x=cx-rc.left-rc.width/2,y=cy-rc.top-rc.height/2;let a=Math.atan2(y,x)*180/Math.PI+90;if(a<0)a+=360;
-      if(mode==='h'){let k=Math.round(a/30)%12;const hh=k===0?12:k;h=pm()?(hh%12)+12:hh%12}else{m=(Math.round(a/6/5)*5)%60}
+      if(mode==='h'){let k=Math.round(a/30)%12;const hh=k===0?12:k;h=pm()?(hh%12)+12:hh%12}else{m=Math.round(a/6)%60}
       sync();if(final&&mode==='h')setTimeout(()=>setMode('m'),180)};
     let drag=false;
     dial.addEventListener('pointerdown',e=>{drag=true;dial.setPointerCapture(e.pointerId);fromPoint(e.clientX,e.clientY,false);e.preventDefault()});
@@ -2032,10 +2162,12 @@ function pickTime(cur,onSet){
         }
       }
       sync()};
-    const inp=numField(digits,()=>{if(mode==='h'){if(buf){setH(+buf||12);buf=''}setMode('m')}else{if(buf){m=Math.min(59,+buf);buf=''}$('pko').click()}},'next');
+    const inp=numField(digits,()=>{if(mode==='h'){if(buf){setH(+buf||12);buf=''}setMode('m')}else{if(buf){m=Math.min(59,+buf);buf=''}setKb(false)}},'next');
     b.appendChild(inp);
-    const setKb=on=>{kb=on;buf='';b.classList.toggle('tpkb',on);$('tptl').textContent=on?t().typeTime:t().pickTime;
-      if(on){inp.setAttribute('enterkeyhint',mode==='h'?'next':'done');inp.focus({preventScroll:true})}else{inp.blur();nums()}sync()};
+    /* keyboard hidden (back button or the keyboard's hide key): go back to the clock with what you typed */
+    inp.addEventListener('blur',()=>setTimeout(()=>{if(kb&&inp.isConnected&&document.activeElement!==inp&&ovEl===$('sheet')){if(buf){if(mode==='h')setH(+buf||12);else m=Math.min(59,+buf)}setKb(false)}},220));
+    const setKb=on=>{if(kb===on&&!on)return;kb=on;buf='';b.classList.toggle('tpkb',on);$('tptl').textContent=on?t().typeTime:t().pickTime;
+      if(on){inp.setAttribute('enterkeyhint',mode==='h'?'next':'done');inp.focus({preventScroll:true})}else{if(document.activeElement===inp)inp.blur();nums()}sync()};
     const tapBox=md=>{if(kb){if(md!==mode)setMode(md);inp.focus({preventScroll:true});return}if(md===mode){setKb(true);return}setMode(md)};
     $('tph').onclick=()=>tapBox('h');$('tpm').onclick=()=>tapBox('m');
     $('tpback').onclick=()=>{setKb(false);setMode('h')};
@@ -2047,6 +2179,7 @@ function pickTime(cur,onSet){
 }
 
 /* ---------- v1.8.2: practice — all the questions, or a number you choose ---------- */
+let PMIX=true;try{PMIX=localStorage.getItem('qcm_shuf')!=='0'}catch(e){}
 let PQ={all:true,n:20};try{const x=JSON.parse(localStorage.getItem('qcm_pq')||'null');if(x&&typeof x==='object')PQ={all:x.all!==false,n:Math.max(1,+x.n||20)}}catch(e){}
 const savePQ=()=>{try{localStorage.setItem('qcm_pq',JSON.stringify(PQ))}catch(e){}};
 /* wrong answers first, then questions you have never answered, then the rest */
@@ -2059,20 +2192,23 @@ function pickSome(list,n,mix){
 function practiceSheet(c,mix,go){
   const list=pool(c,PV),tot=list.length;if(!tot){toast(t().emptyCat);return}
   let all=PQ.all,n=Math.min(PQ.n,tot),typing=false,buf='';
-  const sub=`${t().veh[PV]} · ${mix?t().ordRand:t().ordSeq}`;
-  openSheet(`<div class="shgrip"></div><div class="pkh pqh"><span class="tile">${ic(c)}</span><div><b>${t().cats[c]}</b><small>${sub}</small></div></div>
+  const sub=()=>`${t().veh[PV]} · ${mix?t().ordRand:t().ordSeq}`;
+  openSheet(`<div class="shgrip"></div><div class="pkh pqh"><span class="tile">${ic(c)}</span><div><b>${t().cats[c]}</b><small id="pqsub">${sub()}</small></div></div>
    <div class="seg pqseg" role="group"><button type="button" data-pa="1">${t().pqAll}</button><button type="button" data-pa="0">${t().pqSome}</button></div>
    <div class="pqbody" id="pqbody">
-    <div class="pqv pqva"><div class="pqall"><span class="tile">${ic('All')}</span><div><b>${t().qn(tot)}</b><small>${t().pqAllSub(mix)}</small></div></div></div>
+    <div class="pqv pqva"><div class="pqall"><span class="tile">${ic('All')}</span><div><b>${t().qn(tot)}</b><small id="pqas">${t().pqAllSub(mix)}</small></div></div></div>
     <div class="pqv pqvn"><div class="pqn"><button type="button" class="pqst" id="pqm" aria-label="−">${ic('minus')}</button><button type="button" class="pqbox" id="pqbox" dir="ltr"></button><button type="button" class="pqst" id="pqp" aria-label="+">${ic('plus')}</button></div>
      <div class="pqof" id="pqof">${t().pqOf(tot)}</div>
      <div class="pqch" id="pqch">${[10,20,30,50].map(x=>`<button type="button" data-pn="${x}"${x>tot?' disabled':''}><bdi>${x}</bdi></button>`).join('')}</div></div>
    </div>
+   <label class="sxtog pqmix"><span>${t().ordT}</span><span class="tg"><input type="checkbox" id="pqmx" ${mix?'checked':''} aria-label="${t().ordT}"><i></i></span></label>
    <div class="pkb one"><button type="button" class="pri" id="pqgo">${ic('play','f')}<span id="pqgl"></span></button></div>`,b=>{
     const seg=b.querySelector('.pqseg'),box=$('pqbox');
     const sync=()=>{
       seg.querySelectorAll('button').forEach(x=>{const o=(x.dataset.pa==='1')===all;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});
-      $('pqbody').classList.toggle('some',!all);
+      const pb=$('pqbody');pb.classList.toggle('some',!all);
+      /* the sheet glides to the height of the chosen view (no empty gap) */
+      const av=pb.querySelector(all?'.pqva':'.pqvn'),nh=av.offsetHeight;if(pb._h!==nh){if(pb._h&&!noMotion()){pb.style.height=pb._h+'px';void pb.offsetHeight}pb.style.height=nh+'px';pb._h=nh}
       box.innerHTML=typing?(buf?`<span>${buf}</span><i class="cur"></i>`:`<i class="cur"></i><span class="ph">${n}</span>`):`<span>${n}</span>`;box.classList.toggle('ed',typing);
       $('pqm').disabled=n<=1;$('pqp').disabled=n>=tot;
       $('pqch').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.pn===n));
@@ -2080,7 +2216,7 @@ function practiceSheet(c,mix,go){
     const setN=x=>{const c2=Math.max(1,Math.min(tot,x));if(x>tot){$('pqof').textContent=t().pqMax(tot);$('pqof').classList.add('warn');setTimeout(()=>{const o=$('pqof');if(o){o.textContent=t().pqOf(tot);o.classList.remove('warn')}},1600)}n=c2;sync()};
     const inp=numField(d=>{if(d==='\b')buf=buf.slice(0,-1);else{buf=(buf+d).replace(/^0+/,'').slice(0,3);if(+buf>tot){setN(+buf);buf=String(tot)}}if(buf)n=Math.max(1,Math.min(tot,+buf));sync()},()=>{inp.blur()});
     b.appendChild(inp);
-    inp.addEventListener('blur',()=>{if(!typing)return;typing=false;if(buf)setN(+buf);buf='';sync()});
+    inp.addEventListener('blur',()=>{if(!typing||!inp.isConnected)return;typing=false;if(buf)setN(+buf);buf='';sync()});
     box.onclick=()=>{if(typing){inp.focus({preventScroll:true});return}typing=true;buf='';sync();inp.focus({preventScroll:true})};
     seg.querySelectorAll('button').forEach(x=>x.onclick=()=>{all=x.dataset.pa==='1';if(all&&typing)inp.blur();sync()});
     /* − / + : tap, or hold to keep counting */
@@ -2089,6 +2225,7 @@ function practiceSheet(c,mix,go){
       ['pointerup','pointerleave','pointercancel'].forEach(k=>el.addEventListener(k,stop))};
     hold($('pqm'),-1);hold($('pqp'),1);
     $('pqch').querySelectorAll('button').forEach(x=>x.onclick=()=>{if(typing)inp.blur();setN(+x.dataset.pn)});
+    $('pqmx').onchange=e=>{mix=e.target.checked;PMIX=mix;try{localStorage.setItem('qcm_shuf',mix?'1':'0')}catch(x){}$('pqsub').textContent=sub();$('pqas').textContent=t().pqAllSub(mix)};
     $('pqgo').onclick=()=>{if(typing&&buf)setN(+buf);typing=false;buf='';PQ={all,n};savePQ();closeOv(true);go(all?(mix?shuf(list):list):pickSome(list,n,mix))};
     sync();
   },{cls:'pq',noFull:true});
@@ -2110,6 +2247,8 @@ function settingsPage(anim){
   <section class="sxc">${sxHead('book',t().practiceT,t().practiceSub)}
    <label class="sxtog"><span>${t().confirmT}</span><span class="tg"><input type="checkbox" id="pfC" ${PR.confirm?'checked':''} aria-label="${t().confirmT}"><i></i></span></label><p class="sxhint">${t().confirmD}</p>
    <label class="sxtog"><span>${t().origT}</span><span class="tg"><input type="checkbox" id="pfO" ${PR.orig?'checked':''} aria-label="${t().origT}"><i></i></span></label><p class="sxhint">${t().origD}</p></section>
+  <section class="sxc">${sxHead('share',t().shotT,t().shotSub)}${pills([['new',t().shotNew,'palette'],['old',t().shotOld,'history']],PR.shot==='old'?'old':'new','shot')}
+   <div class="sxchips"><button type="button" class="sxchip" id="shotPrev">${ic('eye')}${t().shotPrev}</button></div></section>
   <section class="sxc">${sxHead('cal',t().exDateT,t().exDateSub)}<div class="sxdate" id="sxdate"></div></section>
   ${isNative()?remPanel():''}
   <section class="sxc">${sxHead('cloud',t().backup,t().bkSub)}
@@ -2120,6 +2259,7 @@ function settingsPage(anim){
   app.querySelectorAll('.sxp').forEach(g=>sxInd(g,true));
   $('sb').onclick=home;
   $('verBtn').onclick=openChangelog;
+  $('shotPrev').onclick=()=>previewShare();
   drawDate();
   $('pfC').onchange=e=>{PR.confirm=e.target.checked;savePR()};$('pfO').onchange=e=>{PR.orig=e.target.checked;savePR()};
   const ro=$('remOn');if(ro)ro.onchange=()=>setRemN(ro.checked?(REM.lastN||2):0);
@@ -2136,6 +2276,7 @@ function settingsPage(anim){
   app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
     const k=b.dataset.k,v=b.dataset.v;
     if(k==='l'){if(v===L)return;sxPick(b.parentElement,b);setTimeout(()=>vt(()=>setLang(v)),noMotion()?0:260);return}
+    if(k==='shot'){if((PR.shot==='old'?'old':'new')===v)return;sxPick(b.parentElement,b);PR.shot=v;savePR();return}
     if(k==='m'){if(ap.mode===v)return;sxPick(b.parentElement,b);setTimeout(()=>vt(()=>{ap.mode=v;applyAppearance()}),noMotion()?0:200);return}
     if(ap.accent===v)return;
     app.querySelectorAll('[data-k="a"]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
@@ -2391,7 +2532,7 @@ function examResult(h,keep){
   const list=RF==='wrong'?bad:RF==='right'?good:A;
   const sub=ok?t().resPassS:answered?t().resFailS(h.need-h.ok):t().resNoneS;
   let html=top1(backBtn('rsb'),t().result)+`
-  <div class="rz" style="--c:${c}"><div class="hl">${ok?t().resPassH:t().resFailH}</div><div class="sl">${sub}</div>
+  <div class="rz" style="--c:${c}"><div class="hl">${ok?ic('trophy','hli'):''}${ok?t().resPassH:t().resFailH}</div><div class="sl">${sub}</div>
   <div class="rg"><svg viewBox="0 0 156 156" aria-hidden="true"><circle cx="78" cy="78" r="${R}" stroke="var(--surface)"/>${p>0?`<circle id="rzarc" cx="78" cy="78" r="${R}" stroke="${c}" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}"/>`:''}</svg><div class="in"><b>${h.ok}/${h.n}</b><small>${p}%</small></div></div>
   <div class="chips"><span class="k">${ic('trophy')}${t().passPill(ltr(h.need+'/'+h.n))}</span>${h.used?`<span>${ic('clock')}${t().usedOf(mmss(h.used),mmss(examSecs(h.n)))}</span>`:''}<span>${ic(h.v||'car')}${t().veh[h.v||'car']}</span>${h.tu?`<span class="k">${ic('clock')}${t().timeUpNote(un)}</span>`:''}</div>
   ${SECT.some(s=>ds[s]&&ds[s][1])?`<hr><div class="sx">${SECT.filter(s=>ds[s]&&ds[s][1]).map(s=>{const [a,n]=ds[s],q=a/n*100;return `<div><b>${a}/${n}</b><small>${t().cats[s]}</small><i style="--w:${q}%" class="${barLv(q)}"></i></div>`}).join('')}</div>`:''}</div>
@@ -2423,7 +2564,7 @@ function practiceResult(keep){
   const ds={};A.forEach(x=>{const c=x.q.cat;ds[c]=ds[c]||[0,0];ds[c][1]++;if(x.ok)ds[c][0]++});const cs=SECT.filter(c=>ds[c]);
   const md=t().modeL[S.mode==='review'?'review':'practice'];
   let html=top1(backBtn('rsb'),t().result)+`
-  <div class="rz pr" style="--c:var(--brand)"><div class="hl">${p>=80?t().prGood:p>=50?t().prMid:t().prLow}</div><div class="sl">${t().prSub(S.ok,n)}</div>
+  <div class="rz pr" style="--c:var(--brand)"><div class="hl">${p>=80?ic('trophy','hli'):''}${p>=80?t().prGood:p>=50?t().prMid:t().prLow}</div><div class="sl">${t().prSub(S.ok,n)}</div>
   <div class="rg"><svg viewBox="0 0 156 156" aria-hidden="true"><circle cx="78" cy="78" r="${R}" stroke="var(--surface)"/>${p>0?`<circle id="rzarc" cx="78" cy="78" r="${R}" stroke="var(--brand)" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}"/>`:''}</svg><div class="in"><b>${S.ok}/${n}</b><small>${p}%</small></div></div>
   <div class="chips"><span class="k">${ic(S.mode==='review'?'rev':'book')}${md}</span></div>
   ${cs.length>1?`<hr><div class="sx">${cs.map(s=>{const [a,m]=ds[s],q=a/m*100;return `<div><b>${a}/${m}</b><small>${t().cats[s]}</small><i style="--w:${q}%" class="${barLv(q)}"></i></div>`}).join('')}</div>`:''}</div>
@@ -2564,7 +2705,7 @@ function drawLessons(anim){
 }
 
 /* ---------- backup / restore ---------- */
-const BK_KEYS=['qcm_wrong','qcm_wa','qcm_favorites','qcm_exam','qcm_examseen','qcm_history','qcm_appearance','qcm_lang','qcm_srs','qcm_days','qcm_examdate','qcm_rem','qcm_pveh','qcm_prefs','qcm_ansd','qcm_pq'];
+const BK_KEYS=['qcm_wrong','qcm_wa','qcm_favorites','qcm_exam','qcm_examseen','qcm_history','qcm_appearance','qcm_lang','qcm_srs','qcm_days','qcm_examdate','qcm_rem','qcm_pveh','qcm_prefs','qcm_ansd','qcm_pq','qcm_shuf'];
 function saveBackup(){
   const data={app:'lebanese-driving-quiz',v:1,date:new Date().toISOString(),keys:{}};
   try{BK_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)data.keys[k]=v})}catch(e){}
@@ -2672,7 +2813,7 @@ function examDetail(h,from,keep){
   let html=top1(backBtn('dxb',DO==='progress'?t().progress:t().backHist),`${t().examN(h.no)}`,`${fmtDate(h.d)} · ${hTime(h.d)}`)+`
   <div class="hxdh" style="--c:${c}"><div class="hxdr"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="${R}" stroke="var(--surface)"/>${p>0?`<circle cx="66" cy="66" r="${R}" stroke="${c}" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}"/>`:''}</svg><div class="in"><b>${h.ok}/${h.n}</b><small>${p}%</small></div></div>
   <span class="hxpill">${ic(ok?'check':'x')}${(ok?t().passPillD:t().failPillD)(h.need+'/'+h.n)}</span>
-  <div class="hxmeta">${h.used?`<span>${ic('clock')}${t().usedOf(mmss(h.used),mmss(examSecs(h.n)))}</span>`:''}<span>${ic('exam')}${h.off?t().fmtOff:t().customExam}</span><span>${ic(h.v||'car')}${t().veh[h.v||'car']}</span>${h.tu?`<span class="r">${ic('clock')}${t().tagTimeUp}</span>`:''}${h.np?`<span>⏱️ ${t().noPause}</span>`:''}</div></div>
+  <div class="hxmeta">${h.used?`<span>${ic('clock')}${t().usedOf(mmss(h.used),mmss(examSecs(h.n)))}</span>`:''}<span>${ic('exam')}${h.off?t().fmtOff:t().customExam}</span><span>${ic(h.v||'car')}${t().veh[h.v||'car']}</span>${h.tu?`<span class="r">${ic('clock')}${t().tagTimeUp}</span>`:''}${h.np?`<span>${ic('nopause')}${t().noPause}</span>`:''}</div></div>
   ${SECT.some(s=>DS[s]&&DS[s][1])?`<section class="panel hxdsec"><div class="pt">${t().secTitle}</div>${SECT.filter(s=>DS[s]&&DS[s][1]).map(s=>{const [a,n]=DS[s],q=Math.round(a/n*100);return `<div class="sbar"><span class="sn">${t().cats[s]}</span><span class="st"><i style="--w:${q}%" class="${barLv(q)}"></i></span><b>${a}/${n}</b></div>`}).join('')}</section>`:''}
   <div class="hxdact">${wrongQs.length?`<button class="hxdbtn p full" id="dxr" type="button">${ic('redo')}${t().redoWrongN(wrongQs.length)}</button>`:''}${hasAns(h)?`<button class="hxdbtn" id="dxs" type="button">${ic('share')}${t().shareRes2}</button>`:''}<button class="hxdbtn d${hasAns(h)?'':' full'}" id="dxd" type="button">${ic('trash')}${t().delExam}</button></div>
   <div class="hxdsub">${t().yourAnswers}</div>`;

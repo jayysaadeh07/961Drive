@@ -4,6 +4,16 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## Unreleased
 
+## 1.8.3 — 2026-10-05
+
+- Keyboard: the time sheet now sits right on top of the keyboard — no cut-off top, no floating sheet after closing it, no grey flash. Closing the keyboard takes you back to the clock with what you typed.
+- Minute clock: pick any minute (46, 47, 48…) like the Android clock, and the number you type over shows as selected.
+- Sheets slide in solid, without the text behind showing through. “What’s new” and the mistakes list open at two thirds of the screen: swipe up for full screen, down to go back.
+- Share picture: choose the New or Classic design in Settings (with a preview); both show your 3 section scores. Bars fill from the right in Arabic.
+- Date: the arrows slide like a swipe, no empty gap when nothing is picked, and a past date no longer shows “In -7 days”.
+- The practice sheet has no empty gap, and the “Shuffle” switch is now inside it.
+- Cleaner spacing on the home screen and in Settings, and app icons instead of emojis.
+
 ## 1.8.2 — 2026-10-05
 
 - Choose how many questions to practise: tapping a section or “All questions” opens a sheet where you pick all of them or a set number (10, 20, 30, 50, or type it). Questions you got wrong or haven’t seen come first, and your choice is remembered.
