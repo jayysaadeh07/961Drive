@@ -4,6 +4,17 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## Unreleased
 
+## 1.8.1 — 2026-10-05
+
+- New date picker: tap the month to choose the year, then the month, then the day, with the neighbouring months’ days faded. Tapping a day now works on every phone.
+- New clock-style time picker: hour then minutes, with an AM/PM switch and a button to type the time.
+- Bottom panels (date, time, what’s new) follow your finger: swipe up to expand, down to close, and the page behind stays still.
+- Smoother “Practice reminder” animation: no flash, and the time cards slide between ×1/×2/×3.
+- Bigger car, motorcycle and truck icons.
+- The widget no longer gets cut off, follows your phone’s dark/light mode instantly, and its charts keep their shape.
+- “Leave this practice?” before starting an exam from the widget mid-practice.
+- Small fixes: sliding pills don’t vanish when pressed, no repeated wrong count on the practice result, and no Share button for an exam with no answers.
+
 ## 1.8.0 — 2026-10-04
 
 - Home-screen widget: your readiness, last exam, days left and reviews, with a “Start exam” button. A different design for each size, in your accent color.
