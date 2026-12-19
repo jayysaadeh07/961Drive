@@ -4,6 +4,16 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## Unreleased
 
+## 1.5.1 — 2026-10-03
+
+- Reminders fixed: a dedicated high-priority notification channel, a “Send a test reminder” button, and a line showing when the next reminder is.
+- If “Alarms & reminders” isn’t allowed, a button appears to allow it so reminders arrive on time.
+- Backups now include smart review, streak, exam date and reminder settings.
+- More accurate readiness ring: longer exams count more than short ones.
+- The real app icon at the top of the home screen and on the share picture.
+- The exam date box shows “Pick a date” when empty.
+- The status bar matches the theme on older Android phones.
+
 ## 1.5.0 — 2026-10-03
 
 - Smart review: a question you get wrong comes back after 1 day, then 3, then 7, until you master it.
