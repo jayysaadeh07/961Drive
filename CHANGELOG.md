@@ -4,6 +4,17 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 ## Unreleased
 
+## 1.8.2 — 2026-10-05
+
+- Choose how many questions to practise: tapping a section or “All questions” opens a sheet where you pick all of them or a set number (10, 20, 30, 50, or type it). Questions you got wrong or haven’t seen come first, and your choice is remembered.
+- The date picker now looks like the Samsung calendar: each day in a box, today outlined, past days faded, and “In … days” under the date. Pull the sheet up to see how far away every day is.
+- Swipe left or right to change the month — the next month follows your finger.
+- A simpler time picker: fixed size, swipe down to close. Tap the hour or minutes again to type it, and the sheet sits right on top of the keyboard.
+- “What’s new”: a header that stays put with a close button, and each version in its own card.
+- The list of your mistakes during a quiz now opens from the bottom with a close button.
+- Clearer weekday names, and buttons light up slightly while you press them.
+- Car / Motorcycle / Truck always fit on one line.
+
 ## 1.8.1 — 2026-10-05
 
 - New date picker: tap the month to choose the year, then the month, then the day, with the neighbouring months’ days faded. Tapping a day now works on every phone.
