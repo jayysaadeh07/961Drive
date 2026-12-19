@@ -8,6 +8,15 @@ Versions follow [Semantic Versioning](https://semver.org/). Dates below come fro
 
 - Added an iPhone and iPad IPA to the GitHub release after the original Android launch. It requires signing during sideloading. Home screen widgets remain Android-only.
 
+### Install on iPhone or iPad (iOS 15+)
+
+1. Set up [AltStore Classic](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows) or [SideStore](https://sidestore.io/) on your device. If you use AltStore Classic, keep AltServer running on your computer and connect both devices to the same Wi-Fi network.
+2. On your iPhone or iPad, [download 961Drive v1.8.4](https://github.com/jayysaadeh07/961Drive/releases/download/v1.8.4/961Drive-v1.8.4.ipa) in Safari. Find `961Drive-v1.8.4.ipa` in **Files → Downloads**.
+3. Open AltStore Classic or SideStore, go to **My Apps**, tap **+** and choose the IPA. Wait for the app to sign and install 961Drive.
+4. Open **961Drive** from your Home Screen. Check **My Apps** for the expiry date and refresh before it expires.
+
+### Other changes
+
 **GitHub edition** — Replaced Dubai with Tajawal in the interface and widgets. Split study data into separate JavaScript files and prepared a signed Android release.
 
 - The home screen and the calendar now count in months and days: “5 months and 10 days until your exam” instead of “161 days”, using real calendar months. Prefer days only? Turn off “Count in months and days” in Settings.

@@ -30,9 +30,10 @@
 
 The iOS 15+ sideload build is available for **1.8.4 only**. It passed build and packaging checks. Testing on a physical device is still pending. Home screen widgets are Android-only.
 
-1. Set up [AltStore Classic](https://faq.altstore.io/altstore-classic/your-altstore) or [SideStore](https://sidestore.io/).
-2. Download the [1.8.4 IPA](https://github.com/jayysaadeh07/961Drive/releases/download/v1.8.4/961Drive-v1.8.4.ipa) to Files.
-3. In the sideloading app, open **My Apps**, tap **+** and select the IPA. The app signs it for your device. Follow its refresh instructions to keep the installation active.
+1. Set up [AltStore Classic](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows) or [SideStore](https://sidestore.io/) on your device. If you use AltStore Classic, keep AltServer running on your computer and connect both devices to the same Wi-Fi network.
+2. On your iPhone or iPad, [download 961Drive v1.8.4](https://github.com/jayysaadeh07/961Drive/releases/download/v1.8.4/961Drive-v1.8.4.ipa) in Safari. Find `961Drive-v1.8.4.ipa` in **Files → Downloads**.
+3. Open AltStore Classic or SideStore, go to **My Apps**, tap **+** and choose the IPA. Wait for the app to sign and install 961Drive.
+4. Open **961Drive** from your Home Screen. Check **My Apps** for the expiry date and refresh before it expires.
 
 The [iOS project](ios) was added after the original Android tag. See the [exact build source](https://github.com/jayysaadeh07/961Drive/tree/287fcc20057fca9c53152d4681b6b555de489a3b) and [Xcode build](https://github.com/jayysaadeh07/961Drive/actions/runs/50498788344).
 
