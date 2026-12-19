@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_label">961Drive</string>
+    <string name="w_desc">Your readiness, last exam and days left — start an exam in one tap</string>
+    <string name="w_cd_label">961Drive · Countdown</string>
+    <string name="w_cd_desc">Only the time left until your exam</string>
+</resources>

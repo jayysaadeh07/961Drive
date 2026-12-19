@@ -1,0 +1,47 @@
+# Signing and local configuration
+keys/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.pk8
+*.der
+*.idsig
+*.env
+.env.*
+*.local
+local.properties
+key.properties
+keystore.properties
+signing.properties
+secrets.*
+*password*
+*credentials*
+google-services.json
+service-account*.json
+.npmrc
+# Dependencies and output
+node_modules/
+.gradle/
+.kotlin/
+build/
+out/
+dist/
+.cxx/
+.externalNativeBuild/
+.cache/
+coverage/
+*.apk
+*.aab
+*.apks
+*.log
+*.zip
+# Editors and Windows
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+Desktop.ini
+.DS_Store

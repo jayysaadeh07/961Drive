@@ -1,0 +1,19 @@
+{
+  "appId": "com.jay.lebanesedriving",
+  "appName": "961Drive",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DEFAULT"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon",
+      "iconColor": "#0f97a2"
+    }
+  }
+}

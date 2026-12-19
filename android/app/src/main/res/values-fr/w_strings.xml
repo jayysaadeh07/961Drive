@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_desc">Votre niveau, le dernier examen et les jours restants — lancez un examen d’un geste</string>
+    <string name="w_cd_label">961Drive · Compte à rebours</string>
+    <string name="w_cd_desc">Seulement le temps restant avant votre examen</string>
+</resources>
